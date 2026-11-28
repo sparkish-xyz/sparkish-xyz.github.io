@@ -73,6 +73,16 @@ for (const locale of locales) {
       expect(landingHtml).not.toMatch(prohibited);
       expect(landingHtml).not.toMatch(removedPencilKit);
 
+      // Verify STILL app icon metadata and loaded navigation emblem
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/still/assets/app-icon.png');
+      await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/still/assets/app-icon.png');
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', origin + '/still/assets/app-icon.png');
+      expect((await request.get('/still/assets/app-icon.png')).ok()).toBe(true);
+      const brandIcon = page.locator('.brand img');
+      await expect(brandIcon).toHaveAttribute('src', '/still/assets/app-icon-128.webp');
+      expect((await request.get('/still/assets/app-icon-128.webp')).ok()).toBe(true);
+      await expect.poll(() => brandIcon.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+
       // Verify all 6 official release screenshots are rendered and loaded
       const screenImgs = page.locator('.hero-stage img, .screens-trio img, .export-shot img');
       await expect(screenImgs).toHaveCount(6);
@@ -180,9 +190,17 @@ test('interactive EXIF filter and share mode tabs respond to pointer and keyboar
 test('STILL media files match recorded provenance hashes', () => {
   const provenance = JSON.parse(readFileSync('still/assets/provenance.json', 'utf8')) as {
     sourceCommit: string;
-    sources: Record<string, { sha256: string }>;
+    appIconApproval: { sourceSha256: string; ownerApproval: { item: string; responseId: string } };
+    sources: Record<string, { sha256: string; source_sha256?: string }>;
   };
   expect(provenance.sourceCommit).toBe('167702a');
+  const iconPng = provenance.sources['app-icon.png']!;
+  const iconWebp = provenance.sources['app-icon-128.webp']!;
+  expect(iconPng.sha256).toBe(iconPng.source_sha256);
+  expect(iconWebp.source_sha256).toBe(iconPng.sha256);
+  expect(provenance.appIconApproval.sourceSha256).toBe(iconPng.sha256);
+  expect(provenance.appIconApproval.ownerApproval.item).toBe('#126');
+  expect(provenance.appIconApproval.ownerApproval.responseId).toBe('e1114');
   for (const [name, entry] of Object.entries(provenance.sources)) {
     const hash = createHash('sha256').update(readFileSync('still/assets/' + name)).digest('hex');
     expect(hash, name).toBe(entry.sha256);
