@@ -6,8 +6,9 @@ const locales = ['ko', 'en', 'ja'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
 const contact = 'mailto:alarmcrew.support@gmail.com';
-const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0/i;
+const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc/i;
 const removedPencilKit = /PencilKit|그리기|마크업|drawing|markup|描画|マークアップ/i;
+const misleadingSampleLibrary = /샘플\s*보관함|기본\s*샘플|내장\s*샘플|샘플\s*12장|보관함\s*소스|12\s*bundled\s*samples?|12-photo\s*Sample\s*Library|Sample\s*Library|12\s*samples\s*included|Library\s*Source|サンプルライブラリ|12枚の内蔵サンプル|内蔵サンプル|サンプル12枚|ライブラリソース/i;
 const expectedScreenshots = [
   '/still/assets/screenshots/ipad-02-viewer.webp',
   '/still/assets/screenshots/iphone-01-photos.webp',
@@ -41,14 +42,18 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
   const cover = await (await request.get('/still/')).text();
   expect(cover).not.toMatch(prohibited);
   expect(cover).not.toMatch(removedPencilKit);
+  expect(cover).not.toMatch(misleadingSampleLibrary);
   for (const locale of locales) {
     expect(cover).toContain('href="/still/' + locale + '/"');
     for (const suffix of ['', ...docs.map(doc => doc + '/')]) {
       expect(sitemap).toContain('<loc>' + origin + '/still/' + locale + '/' + suffix + '</loc>');
     }
   }
-  expect(summary).toMatch(/STILL 0\.3\.0[\s\S]*release preparation/);
-  expect(summary).not.toMatch(removedPencilKit);
+  const stillSection = summary.slice(summary.indexOf('## STILL'), summary.indexOf('## Product guides'));
+  expect(stillSection).toMatch(/STILL 0\.3\.0[\s\S]*release preparation/);
+  expect(stillSection).not.toMatch(prohibited);
+  expect(stillSection).not.toMatch(removedPencilKit);
+  expect(stillSection).not.toMatch(misleadingSampleLibrary);
   const hub = await (await request.get('/')).text();
   const graph = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]!)['@graph'];
   const app = graph.find((node: { '@type': string }) => node['@type'] === 'ItemList').itemListElement
@@ -72,6 +77,7 @@ for (const locale of locales) {
       const landingHtml = await page.content();
       expect(landingHtml).not.toMatch(prohibited);
       expect(landingHtml).not.toMatch(removedPencilKit);
+      expect(landingHtml).not.toMatch(misleadingSampleLibrary);
 
       // Verify STILL app icon metadata and loaded navigation emblem
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/still/assets/app-icon.png');
@@ -128,6 +134,7 @@ for (const locale of locales) {
         const docHtml = await page.content();
         expect(docHtml).not.toMatch(prohibited);
         expect(docHtml).not.toMatch(removedPencilKit);
+        expect(docHtml).not.toMatch(misleadingSampleLibrary);
         if (kind === 'privacy') {
           const body = page.locator('.document-body');
           await expect(body).toContainText('Byunghak Ko');
@@ -154,7 +161,7 @@ for (const locale of locales) {
         await page.keyboard.press('Tab');
         await expect(page.locator('.skip')).toBeFocused();
         const metrics = await page.evaluate(() => {
-          const controls = Array.from(document.querySelectorAll('.hero-actions a, .langs a, .footlinks a, .brand'));
+          const controls = Array.from(document.querySelectorAll('.hero-actions a, .langs a, .footlinks a, .brand, .mode-tabs button'));
           const pair = document.querySelector('.release-pair')!.getBoundingClientRect();
           const heroShell = document.querySelector('.hero')!.getBoundingClientRect();
           return {
@@ -167,6 +174,20 @@ for (const locale of locales) {
         expect(metrics.pairOverhang, `${locale} ${width}px release-pair right edge`).toBeLessThanOrEqual(1);
         expect(metrics.wraps, `${locale} ${width}px wraps`).toEqual([]);
       }
+      // Verify desktop hero (1280x800) keeps headline, lead, actions, and real screens visible above the fold
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/still/' + locale + '/');
+      const aboveFold = await page.evaluate(() => {
+        const h1 = document.querySelector('h1')!.getBoundingClientRect();
+        const lead = document.querySelector('.lead')!.getBoundingClientRect();
+        const actions = document.querySelector('.hero-actions')!.getBoundingClientRect();
+        const stage = document.querySelector('.hero-stage')!.getBoundingClientRect();
+        return { h1Bottom: h1.bottom, leadBottom: lead.bottom, actionsBottom: actions.bottom, stageBottom: stage.bottom };
+      });
+      expect(aboveFold.h1Bottom, `${locale} 1280x800 h1`).toBeLessThanOrEqual(800);
+      expect(aboveFold.leadBottom, `${locale} 1280x800 lead`).toBeLessThanOrEqual(800);
+      expect(aboveFold.actionsBottom, `${locale} 1280x800 actions`).toBeLessThanOrEqual(800);
+      expect(aboveFold.stageBottom, `${locale} 1280x800 hero screens`).toBeLessThanOrEqual(800);
     });
   });
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STILL | 촬영 정보로 찾고 사진 카드로 공유하는 iOS 사진 갤러리</title>
-  <meta name="description" content="회원가입 없이 iPhone과 iPad에서 원본 비율로 감상하고, 촬영 정보로 찾고, 파일 GPS와 카드 위치 문구를 따로 정해 공유하는 한국어 사진 갤러리 STILL.">
+  <title>STILL | 촬영 정보로 찾고 정밀 편집해 사진 카드로 공유하는 iOS 사진 갤러리</title>
+  <meta name="description" content="촬영 정보(EXIF)로 사진을 찾아 톤 커브·색상 믹서·부분 노출로 다듬고, 파일 GPS와 카드 위치 문구를 따로 정해 공유하는 한국어 iPhone·iPad 사진 갤러리 STILL.">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://sparking.win/still/ko/">
   <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/">
@@ -13,13 +13,13 @@
   <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sparking.win/still/ko/">
-  <meta property="og:title" content="STILL | 촬영 정보로 찾고 사진 카드로 공유하는 iOS 사진 갤러리">
-  <meta property="og:description" content="원본 비율 감상, EXIF 촬영 정보 탐색, 비파괴 편집, 위치 설정 분리 공유를 지원하는 한국어 iPhone · iPad 사진 갤러리 STILL.">
+  <meta property="og:title" content="STILL | 촬영 정보로 찾고 정밀 편집해 사진 카드로 공유하는 iOS 사진 갤러리">
+  <meta property="og:description" content="EXIF 촬영 정보 탐색, 톤 커브·색상 믹서·부분 노출 비파괴 편집, 위치 설정 분리 사진 카드 공유를 지원하는 한국어 iPhone·iPad 사진 갤러리 STILL.">
   <meta property="og:image" content="https://sparking.win/still/assets/app-icon.png">
   <link rel="icon" href="/still/assets/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/still/assets/app-icon.png">
   <link rel="stylesheet" href="/still/assets/still.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | 촬영 정보로 찾고 사진 카드로 공유하는 iOS 사진 갤러리","description":"회원가입 없이 iPhone과 iPad에서 원본 비율로 감상하고, 촬영 정보로 찾고, 파일 GPS와 카드 위치 문구를 따로 정해 공유하는 한국어 사진 갤러리 STILL.","url":"https://sparking.win/still/ko/","inLanguage":"ko","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS, iPadOS (출시 준비 중)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | 촬영 정보로 찾고 정밀 편집해 사진 카드로 공유하는 iOS 사진 갤러리","description":"촬영 정보(EXIF)로 사진을 찾아 톤 커브·색상 믹서·부분 노출로 다듬고, 파일 GPS와 카드 위치 문구를 따로 정해 공유하는 한국어 iPhone·iPad 사진 갤러리 STILL.","url":"https://sparking.win/still/ko/","inLanguage":"ko","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS, iPadOS (출시 준비 중)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
   <script type="module" src="/assets/site-analytics.js"></script>
 </head>
 <body>
@@ -29,9 +29,9 @@
       <a class="brand" href="/still/ko/" aria-label="STILL 홈"><img src="/still/assets/app-icon-128.webp" width="30" height="30" alt="">STILL</a>
       <div class="nav-group">
         <nav class="section-nav" aria-label="페이지 탐색">
-          <a href="#screens">앱 화면</a>
+          <a href="#screens">EXIF 탐색</a>
           <a href="#craft">정밀 편집</a>
-          <a href="#sharing">공유와 개인정보</a>
+          <a href="#sharing">사진 카드</a>
         </nav>
         <nav class="langs" aria-label="페이지 언어">
           <a href="/still/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a>
@@ -46,12 +46,17 @@
     <section class="hero-band" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
-          <h1 id="hero-title"><span>방해 없이 머무는</span><span>나만의 사진 보관함.</span></h1>
-          <p class="lead">카메라와 초점거리로 지난 사진을 다시 찾고, 한 장씩 크게 감상하고, 위치 설정을 나눠 공유하는 한국어 iPhone · iPad 사진 갤러리입니다.</p>
+          <h1 id="hero-title"><span>촬영 정보로 찾고,</span><span>사진 카드로 남기다.</span></h1>
+          <p class="lead">EXIF로 사진을 찾아 톤 커브·색상 믹서·부분 노출로 다듬고, 위치 설정을 나눠 사진 카드로 공유하는 한국어 iPhone·iPad 갤러리입니다.</p>
           <div class="hero-actions">
             <a class="btn" href="#screens">실제 화면 보기</a>
             <a class="btn-quiet" href="#release">출시 준비 현황</a>
           </div>
+          <ol class="hero-flow" aria-label="핵심 기능 흐름">
+            <li><a href="#screens"><span class="step-num">01</span><span class="step-label">EXIF 탐색과 감상</span></a></li>
+            <li><a href="#craft"><span class="step-num">02</span><span class="step-label">톤 커브·HSL 편집</span></a></li>
+            <li><a href="#sharing"><span class="step-num">03</span><span class="step-label">사진 카드·GPS 분리</span></a></li>
+          </ol>
         </div>
         <figure class="hero-stage">
           <div class="release-pair">
@@ -63,7 +68,7 @@
             </div>
           </div>
           <figcaption class="stage-caption">
-            <span>STILL 0.3.0 출시 후보 실제 화면 (iPad · iPhone)</span>
+            <span>STILL 0.3.0 실제 앱 화면 (iPad, iPhone)</span>
             <span>iOS 출시 준비 중</span>
           </figcaption>
         </figure>
@@ -73,8 +78,8 @@
     <section class="screens-band" id="screens" aria-labelledby="screens-title">
       <div class="shell">
         <header class="section-head">
-          <h2 id="screens-title">iPhone과 iPad에서 보는 실제 앱 화면</h2>
-          <p>첫 실행에서는 사진 접근 권한 없이 기본 샘플 12장으로 모든 탭을 둘러볼 수 있습니다. 내 사진은 설정에서 기기 보관함 전체 접근 또는 제한 접근을 선택해 엽니다.</p>
+          <h2 id="screens-title">촬영 정보로 찾고 원본 구도로 감상합니다</h2>
+          <p>기기 사진 보관함(전체 접근 또는 선택한 사진만 허용하는 제한 접근)을 PhotoKit으로 바로 엽니다. 원본을 복제하지 않고 날짜별 그리드, 원본 비율 뷰어, 촬영 정보별 모아보기를 오갑니다.</p>
         </header>
         <div class="screens-trio">
           <figure class="screen-card">
@@ -82,8 +87,8 @@
               <img loading="lazy" src="/still/assets/screenshots/iphone-02-viewer.webp" width="720" height="1566" alt="STILL iPhone 단일 사진 뷰어: 제목 고요가 머무는 곳과 24 mm, f/2.8, 1/500 s, ISO 64 EXIF 표시">
             </div>
             <figcaption class="screen-meta">
-              <h3>원본 비율 뷰어 · iPhone</h3>
-              <p>사진에 이름과 짧은 설명을 붙여 정리하고, 초점거리·조리개·셔터·ISO를 한눈에 확인합니다.</p>
+              <h3>원본 비율 뷰어 (iPhone)</h3>
+              <p>사진에 제목과 메모를 남기고 초점거리·조리개·셔터·ISO를 한눈에 봅니다.</p>
             </figcaption>
           </figure>
           <figure class="screen-card">
@@ -91,8 +96,8 @@
               <img loading="lazy" src="/still/assets/screenshots/iphone-03-albums.webp" width="720" height="1566" alt="STILL iPhone 앨범 탭: 즐겨찾기, 내 앨범 4종, 하단 촬영 정보별 모아보기 필터 칩">
             </div>
             <figcaption class="screen-meta">
-              <h3>앨범과 촬영 정보 모아보기 · iPhone</h3>
-              <p>즐겨찾기와 내 앨범 아래로 카메라 기종·초점거리·조리개·ISO별 자동 분류를 바로 엽니다.</p>
+              <h3>앨범과 EXIF 모아보기 (iPhone)</h3>
+              <p>즐겨찾기와 앨범 아래로 카메라 기종·초점거리·조리개·ISO별 자동 분류를 엽니다.</p>
             </figcaption>
           </figure>
           <figure class="screen-card">
@@ -100,10 +105,143 @@
               <img loading="lazy" src="/still/assets/screenshots/ipad-01-photos.webp" width="1080" height="1440" alt="STILL iPad 사진 탭: 6열 사진 그리드, 상단 사진·앨범·검색 탭과 RAW·LIVE 배지">
             </div>
             <figcaption class="screen-meta">
-              <h3>넓은 타임라인 그리드 · iPad</h3>
-              <p>전체 사진·월·연 단위 탐색과 RAW·LIVE 배지, 필터를 iPad 큰 화면 비율에 맞춰 배치합니다.</p>
+              <h3>넓은 타임라인 그리드 (iPad)</h3>
+              <p>전체 사진·월·연 단위 탐색과 RAW·LIVE 배지, 필터를 iPad 화면에 맞춰 배치합니다.</p>
             </figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft-band" id="craft" aria-labelledby="craft-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="craft-title">톤 커브, 색상 믹서, 부분 노출까지 비파괴로</h2>
+          <p>기본 조절·필터·자르기에 정밀 편집 3종을 더했습니다. 모든 편집은 기기 안에서 비파괴로 저장하며, 작업 중 원본과 바로 비교하고 언제든 되돌릴 수 있습니다.</p>
+        </header>
+
+        <div class="edit-studio">
+          <div class="edit-screens">
+            <figure class="screen-card">
+              <div class="screen-frame">
+                <img loading="lazy" src="/still/assets/edit/ipad-tone-curve.webp" width="1080" height="1440" alt="STILL iPad 정밀 편집 화면: 어두운 톤, 중간 톤, 밝은 톤 3구간 톤 커브 조절">
+              </div>
+              <figcaption class="screen-meta">
+                <h3>3구간 톤 커브 (iPad)</h3>
+                <p>어두운 톤·중간 톤·밝은 톤을 나눠 명암 곡선을 미세하게 다듬습니다.</p>
+              </figcaption>
+            </figure>
+            <figure class="screen-card">
+              <div class="screen-frame">
+                <img loading="lazy" src="/still/assets/edit/iphone-hsl.webp" width="720" height="1566" alt="STILL iPhone 정밀 편집 화면: 6개 색상 믹서의 색조, 채도, 명도 HSL 조절">
+              </div>
+              <figcaption class="screen-meta">
+                <h3>6색상 믹서 HSL (iPhone)</h3>
+                <p>6개 색상별로 색조·채도·명도를 따로 조절해 원하는 색감을 만듭니다.</p>
+              </figcaption>
+            </figure>
+            <figure class="screen-card">
+              <div class="screen-frame">
+                <img loading="lazy" src="/still/assets/edit/iphone-partial-exposure.webp" width="720" height="1566" alt="STILL iPhone 부분 노출 보정 화면: 점선 원형 영역의 위치와 반경을 조절하는 편집 화면">
+              </div>
+              <figcaption class="screen-meta">
+                <h3>부분 노출 보정 (iPhone)</h3>
+                <p>영역의 위치와 반경을 옮겨 부드러운 경계로 밝기를 조절합니다.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="edit-proof">
+            <div class="edit-proof-copy">
+              <h3>편집 전후 실제 내보내기 비교</h3>
+              <p>STILL에서 3구간 톤 커브, 6색상 믹서, 부분 노출 보정을 적용해 내보낸 원본과 편집 사본입니다. 화면을 회전해도 편집값이 유지되며 원본 공유, 편집 사본 공유, 다시 열기와 원본 복원을 지원합니다.</p>
+              <div class="spec-figures">
+                <span>원본 비교</span>
+                <span>회전 시 편집값 유지</span>
+                <span>원본·사본 공유</span>
+              </div>
+            </div>
+            <div class="before-after-pair" aria-label="STILL 편집 전후 내보내기 결과 비교">
+              <figure class="proof-plate">
+                <div class="proof-thumb">
+                  <img loading="lazy" src="/still/assets/edit/before-original.webp" width="439" height="587" alt="STILL 편집 전 원본 사진: 창가 커튼과 나무 의자">
+                </div>
+                <figcaption class="proof-caption">
+                  <span>편집 전 원본</span>
+                  <span>원본 유지</span>
+                </figcaption>
+              </figure>
+              <figure class="proof-plate">
+                <div class="proof-thumb">
+                  <img loading="lazy" src="/still/assets/edit/after-copy.webp" width="439" height="587" alt="STILL 편집 후 사본 사진: 톤 커브, 색상 믹서, 부분 노출 보정이 적용된 결과">
+                </div>
+                <figcaption class="proof-caption">
+                  <span>편집 후 사본</span>
+                  <span>편집 적용</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <ul class="craft-pillars" aria-label="핵심 감상 및 보관함 설계">
+          <li class="pillar-item">
+            <h3>원본 비율 감상과 슬라이드쇼</h3>
+            <p>사진을 자르지 않고 원본 구도로 열며, 화면 채움 전환, 한 번의 탭으로 UI 숨기기, 3초·5초·8초 슬라이드쇼를 지원합니다.</p>
+          </li>
+          <li class="pillar-item">
+            <h3>기기 사진 보관함 직접 연동</h3>
+            <p>전체 접근 또는 선택한 사진만 허용하는 제한 접근으로 기기 보관함을 바로 엽니다. 앨범에 추가해도 원본은 복제되지 않으며 iCloud 사진은 PhotoKit으로 내려받습니다.</p>
+          </li>
+          <li class="pillar-item">
+            <h3>온디바이스 사진 제목 추천</h3>
+            <p>사진 제목과 한 줄 설명은 기기(<code>UserDefaults</code>)에 보관하며, 제목 추천은 Apple Vision과 Apple Foundation Models로 기기 안에서만 처리합니다.</p>
+          </li>
+          <li class="pillar-item">
+            <h3>선택한 사진 중심의 빠른 상세 열기</h3>
+            <p>목록에서 사진을 탭하면 전체 보관함을 다시 계산하지 않고 선택한 사진에 맞춰 상세 뷰어로 빠르게 전환합니다.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sharing-band" id="sharing" aria-labelledby="sharing-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="sharing-title">파일 GPS와 카드 위치 문구를 따로 정합니다</h2>
+          <p>내보낼 때 임시 파일을 만들어 iOS 시스템 공유 시트로 전달합니다. 파일에 남는 GPS 위치 메타데이터와 사진 카드에 인쇄되는 촬영 장소 문구는 서로 독립된 설정입니다.</p>
+        </header>
+
+        <div class="sharing-split">
+          <div class="export-stage" data-export-stage data-mode="photoCard">
+            <div class="mode-tabs" role="tablist" aria-label="공유 방식별 위치 설정 확인">
+              <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="copy" data-summary-label="공유용 사본 (JPEG)" data-summary-detail="파일 GPS 기본 제외, 카드 문구 없음">공유용 사본</button>
+              <button class="chip" type="button" role="tab" aria-selected="true" tabindex="0" data-mode="photoCard" data-summary-label="사진 카드 (JPEG)" data-summary-detail="파일 GPS 기본 제외, 카드 위치 문구 별도 토글">사진 카드</button>
+              <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="original" data-summary-label="원본 그대로" data-summary-detail="원본 형식 유지, 촬영 위치 포함 가능">원본 그대로</button>
+            </div>
+            <figure class="export-shot">
+              <img loading="lazy" src="/still/assets/screenshots/ipad-03-card.webp" width="1080" height="1440" alt="STILL iPad 사진 공유 화면: 사진 카드 미리보기와 카드에 촬영 정보 표시, 카드에 촬영 장소 표시(파일 GPS와 별도), 파일 위치 메타데이터 포함 스위치">
+            </figure>
+            <p class="export-summary">
+              <strong data-export-label>사진 카드 (JPEG)</strong>
+              <span data-export-detail>파일 GPS 기본 제외, 카드 위치 문구 별도 토글</span>
+            </p>
+          </div>
+
+          <dl class="mode-list">
+            <div class="mode-item">
+              <dt>사진 카드 (JPEG)</dt>
+              <dd>사진과 촬영 정보를 한 장의 카드로 만듭니다. <strong>카드에 촬영 장소 표시(문구)</strong>와 <strong>파일 위치 메타데이터(GPS)</strong>를 각각 독립적으로 켜고 끌 수 있습니다.</dd>
+            </div>
+            <div class="mode-item">
+              <dt>공유용 사본 (JPEG)</dt>
+              <dd>현재 편집본을 JPEG 사본으로 내보내며 원본은 보관함에 그대로 남습니다. 파일 GPS 위치 메타데이터는 선택 항목이며 기본값은 제외(꺼짐)입니다.</dd>
+            </div>
+            <div class="mode-item">
+              <dt>원본 그대로</dt>
+              <dd>원본 파일 형식과 저장된 메타데이터를 그대로 전달합니다. 원본 파일에는 촬영 위치가 남을 수 있습니다.</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -111,11 +249,11 @@
     <section class="gallery-band" id="exif-gallery" aria-labelledby="exif-title">
       <div class="shell">
         <header class="section-head">
-          <h2 id="exif-title">카메라와 초점거리로 다시 꺼내 보는 사진</h2>
-          <p>사진 탭의 조합 필터, 앨범 탭의 촬영 정보별 모아보기, 검색 탭의 EXIF 칩으로 기종과 렌즈, 조리개, ISO별 사진을 바로 모읍니다. 없는 촬영 정보는 추정하지 않고 ‘정보 없음’으로 표시합니다.</p>
+          <h2 id="exif-title">웹에서 미리 보는 EXIF 필터 동작</h2>
+          <p>실제 배포 앱은 기기 사진 보관함을 바로 엽니다. 아래 6장은 카메라 기종·초점거리·RAW 조건으로 모아 보는 필터 동작을 보여주기 위한 웹페이지 예시이며, 기록되지 않은 촬영 정보는 추정하지 않고 ‘정보 없음’으로 표시합니다.</p>
         </header>
         <div class="filter-bar">
-          <div class="filter-chips" role="group" aria-label="샘플 사진 EXIF 필터" data-exif-filters>
+          <div class="filter-chips" role="group" aria-label="웹 미리보기 예시 사진 EXIF 필터" data-exif-filters>
             <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 보기</button>
             <button class="chip" type="button" data-filter="sony" aria-pressed="false">SONY ILCE-7M2</button>
             <button class="chip" type="button" data-filter="iphone" aria-pressed="false">iPhone 16 Pro</button>
@@ -123,12 +261,12 @@
             <button class="chip" type="button" data-filter="24mm" aria-pressed="false">24 mm</button>
             <button class="chip" type="button" data-filter="raw" aria-pressed="false">RAW</button>
           </div>
-          <p class="filter-status" role="status" data-exif-status data-template="샘플 {n} / {total}장">샘플 6 / 6장</p>
+          <p class="filter-status" role="status" data-exif-status data-template="웹 예시 {n} / {total}장">웹 예시 6 / 6장</p>
         </div>
         <div class="contact-grid">
           <article class="contact-card" data-exif-card data-tags="sony 24mm raw">
             <div class="contact-thumb">
-              <img loading="lazy" src="/still/assets/sample/sparks-lake.webp" width="439" height="587" alt="Sparks Lake 호수 반영 샘플 사진">
+              <img loading="lazy" src="/still/assets/sample/sparks-lake.webp" width="439" height="587" alt="Sparks Lake 호수 반영 웹 미리보기 예시 사진">
               <span class="media-flag">RAW</span>
             </div>
             <div class="contact-meta">
@@ -143,7 +281,7 @@
           </article>
           <article class="contact-card" data-exif-card data-tags="iphone 48mm">
             <div class="contact-thumb">
-              <img loading="lazy" src="/still/assets/sample/cascade-mist.webp" width="439" height="587" alt="안개 낀 Cascade Range 산맥 샘플 사진">
+              <img loading="lazy" src="/still/assets/sample/cascade-mist.webp" width="439" height="587" alt="안개 낀 Cascade Range 산맥 웹 미리보기 예시 사진">
             </div>
             <div class="contact-meta">
               <h3 class="contact-title">안개의 결</h3>
@@ -157,7 +295,7 @@
           </article>
           <article class="contact-card" data-exif-card data-tags="iphone 24mm live">
             <div class="contact-thumb">
-              <img loading="lazy" src="/still/assets/sample/bend-forest.webp" width="439" height="587" alt="햇빛이 드는 Bend 숲길 샘플 사진">
+              <img loading="lazy" src="/still/assets/sample/bend-forest.webp" width="439" height="587" alt="햇빛이 드는 Bend 숲길 웹 미리보기 예시 사진">
               <span class="media-flag">LIVE</span>
             </div>
             <div class="contact-meta">
@@ -172,7 +310,7 @@
           </article>
           <article class="contact-card" data-exif-card data-tags="iphone 24mm">
             <div class="contact-thumb">
-              <img loading="lazy" src="/still/assets/sample/pacific-coast.webp" width="439" height="587" alt="Pacific Coast 해안 절벽 샘플 사진">
+              <img loading="lazy" src="/still/assets/sample/pacific-coast.webp" width="439" height="587" alt="Pacific Coast 해안 절벽 웹 미리보기 예시 사진">
             </div>
             <div class="contact-meta">
               <h3 class="contact-title">파도가 남긴 선</h3>
@@ -186,7 +324,7 @@
           </article>
           <article class="contact-card" data-exif-card data-tags="fuji 35mm">
             <div class="contact-thumb">
-              <img loading="lazy" src="/still/assets/sample/seoul-light.webp" width="439" height="587" alt="커튼 너머 오후 햇살이 드는 서울 실내 의자 샘플 사진">
+              <img loading="lazy" src="/still/assets/sample/seoul-light.webp" width="439" height="587" alt="커튼 너머 오후 햇살이 드는 서울 실내 의자 웹 미리보기 예시 사진">
             </div>
             <div class="contact-meta">
               <h3 class="contact-title">오후 네 시의 빛</h3>
@@ -200,7 +338,7 @@
           </article>
           <article class="contact-card" data-exif-card data-tags="sony 24mm raw">
             <div class="contact-thumb">
-              <img loading="lazy" src="/still/assets/sample/sand-dunes.webp" width="439" height="587" alt="바람결이 남은 Great Sand Dunes 모래 능선 샘플 사진">
+              <img loading="lazy" src="/still/assets/sample/sand-dunes.webp" width="439" height="587" alt="바람결이 남은 Great Sand Dunes 모래 능선 웹 미리보기 예시 사진">
               <span class="media-flag">RAW</span>
             </div>
             <div class="contact-meta">
@@ -217,167 +355,11 @@
       </div>
     </section>
 
-    <section class="craft-band" id="craft" aria-labelledby="craft-title">
-      <div class="shell craft-layout">
-        <div class="craft-intro">
-          <h2 id="craft-title">감상부터 비파괴 편집, 기기 내 보관까지</h2>
-          <p>사진을 외부 서버로 보내지 않고 기기 안에서 다룹니다. 시스템 사진 보관함과 자연스럽게 연동하며 언제든 원본으로 되돌릴 수 있습니다.</p>
-        </div>
-        <ol class="spec-rows">
-          <li class="spec-row">
-            <h3>원본 비율 감상과 슬라이드쇼</h3>
-            <div class="spec-row-body">
-              <p>사진을 자르지 않고 원본 구도 그대로 한 장씩 감상합니다. 화면 채움 전환, 한 번의 탭으로 UI 숨기기, 3초·5초·8초 간격 슬라이드쇼를 지원합니다.</p>
-              <div class="spec-figures">
-                <span>원본 비율 기본</span>
-                <span>3s / 5s / 8s</span>
-              </div>
-            </div>
-          </li>
-          <li class="spec-row">
-            <h3>정밀 비파괴 편집과 원본 비교</h3>
-            <div class="spec-row-body">
-              <p>3구간 톤 커브(어두운 톤·중간 톤·밝은 톤), 6개 색상별 색조·채도·명도(HSL) 믹서, 위치·반경과 부드러운 경계를 조절하는 부분 노출 보정, 기본 조절·필터·자르기를 비파괴로 저장합니다. 편집 중 원본 비교가 가능하며, iPhone·iPad·Duo의 화면 회전(0°·90°·180°)에서도 편집값이 유지됩니다.</p>
-              <div class="spec-figures">
-                <span>3구간 톤 커브</span>
-                <span>6색상 HSL</span>
-                <span>부분 노출 보정</span>
-                <span>원본 비교 · 복원</span>
-              </div>
-            </div>
-          </li>
-          <li class="spec-row">
-            <h3>원본을 복제하지 않는 보관함 연동</h3>
-            <div class="spec-row-body">
-              <p>권한 없이 기본 샘플 12장으로 먼저 둘러본 뒤, 설정에서 기기 보관함 전체 접근 또는 제한 접근을 선택합니다. 앨범에 추가해도 원본은 복제되지 않으며 iCloud 사진은 PhotoKit으로 내려받습니다.</p>
-              <div class="spec-figures">
-                <span>샘플 12장 기본 체험</span>
-                <span>PhotoKit 직접 연동</span>
-              </div>
-            </div>
-          </li>
-          <li class="spec-row">
-            <h3>온디바이스 사진 제목과 한 줄 설명</h3>
-            <div class="spec-row-body">
-              <p>사진 제목과 짧은 설명은 기기(<code>UserDefaults</code>)에 보관합니다. 제목 추천은 Apple Vision과 Apple Foundation Models를 사용해 기기 안에서만 이미지와 촬영 정보를 처리합니다.</p>
-              <div class="spec-figures">
-                <span>Apple Vision</span>
-                <span>Foundation Models</span>
-                <span>온디바이스 처리</span>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="shell edit-studio">
-        <div class="edit-screens">
-          <figure class="screen-card">
-            <div class="screen-frame">
-              <img loading="lazy" src="/still/assets/edit/ipad-tone-curve.webp" width="1080" height="1440" alt="STILL iPad 정밀 편집 화면: 어두운 톤, 중간 톤, 밝은 톤 3구간 톤 커브 조절">
-            </div>
-            <figcaption class="screen-meta">
-              <h3>3구간 톤 커브 · iPad</h3>
-              <p>어두운 톤·중간 톤·밝은 톤을 나눠 명암 곡선을 미세하게 다듬습니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="screen-card">
-            <div class="screen-frame">
-              <img loading="lazy" src="/still/assets/edit/iphone-hsl.webp" width="720" height="1566" alt="STILL iPhone 정밀 편집 화면: 6개 색상 믹서의 색조, 채도, 명도 HSL 조절">
-            </div>
-            <figcaption class="screen-meta">
-              <h3>6색상 믹서 (HSL) · iPhone</h3>
-              <p>6개 색상별로 색조·채도·명도를 따로 조절해 원하는 색감을 만듭니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="screen-card">
-            <div class="screen-frame">
-              <img loading="lazy" src="/still/assets/edit/iphone-partial-exposure.webp" width="720" height="1566" alt="STILL iPhone 부분 노출 보정 화면: 점선 원형 영역의 위치와 반경을 조절하는 편집 화면">
-            </div>
-            <figcaption class="screen-meta">
-              <h3>부분 노출 보정 · iPhone</h3>
-              <p>원하는 영역으로 위치를 옮기고 반경을 조절해 경계를 부드럽게 밝히거나 어둡게 보정합니다.</p>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="edit-proof">
-          <div class="edit-proof-copy">
-            <h3>편집 중 원본 비교와 전후 내보내기 결과</h3>
-            <p>STILL에서 3구간 톤 커브·색상 믹서·부분 노출 보정을 적용한 뒤 내보낸 실제 원본과 편집 사본입니다. 편집 중 원본과 바로 비교할 수 있으며, 화면 회전과 기기 전환(iPhone·iPad·Duo)에서도 편집값이 유지되고 원본 공유·편집 사본 공유·다시 열기·원본 복원을 지원합니다.</p>
-            <div class="spec-figures">
-              <span>원본 비교</span>
-              <span>회전 시 편집값 유지</span>
-              <span>원본 · 사본 공유</span>
-            </div>
-          </div>
-          <div class="before-after-pair" aria-label="STILL 편집 전후 내보내기 결과 비교">
-            <figure class="proof-plate">
-              <div class="proof-thumb">
-                <img loading="lazy" src="/still/assets/edit/before-original.webp" width="439" height="587" alt="STILL 편집 전 원본 사진: 창가 커튼과 나무 의자">
-              </div>
-              <figcaption class="proof-caption">
-                <span>편집 전 · 원본</span>
-                <span>원본 유지</span>
-              </figcaption>
-            </figure>
-            <figure class="proof-plate">
-              <div class="proof-thumb">
-                <img loading="lazy" src="/still/assets/edit/after-copy.webp" width="439" height="587" alt="STILL 편집 후 사본 사진: 톤 커브, 색상 믹서, 부분 노출 보정이 적용된 결과">
-              </div>
-              <figcaption class="proof-caption">
-                <span>편집 후 · 사본</span>
-                <span>편집 적용</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sharing-band" id="sharing" aria-labelledby="sharing-title">
-      <div class="shell sharing-split">
-        <div class="sharing-copy">
-          <h2 id="sharing-title">파일 GPS와 카드 위치 문구를 따로 정합니다</h2>
-          <p>내보낼 때 임시 파일을 만들어 사용자가 시스템 공유 시트에서 직접 선택한 앱이나 상대방에게 전달합니다. 파일에 남는 GPS 위치 메타데이터와 사진 카드에 인쇄되는 위치 문구는 서로 별도 설정입니다.</p>
-          <dl class="mode-list">
-            <div class="mode-item">
-              <dt>공유용 사본 (JPEG)</dt>
-              <dd>현재 편집본을 JPEG 사본으로 내보냅니다. 원본은 보관함에 그대로 남으며, 파일 위치 메타데이터(GPS) 포함 여부를 선택할 수 있고 기본값은 꺼짐(제외)입니다.</dd>
-            </div>
-            <div class="mode-item">
-              <dt>사진 카드 (JPEG)</dt>
-              <dd>사진과 촬영 정보를 한 장의 이미지로 만듭니다. <strong>카드에 촬영 장소 표시(문구)</strong>와 <strong>파일 위치 메타데이터(GPS)</strong>를 각각 독립적으로 켜고 끌 수 있습니다.</dd>
-            </div>
-            <div class="mode-item">
-              <dt>원본 그대로</dt>
-              <dd>원본 파일 형식과 저장된 메타데이터를 그대로 전달합니다. 원본 파일에는 촬영 위치가 남을 수 있습니다.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="export-stage" data-export-stage data-mode="photoCard">
-          <div class="mode-tabs" role="tablist" aria-label="공유 방식별 위치 설정 확인">
-            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="copy" data-summary-label="공유용 사본 (JPEG)" data-summary-detail="파일 GPS 선택 가능 (기본 제외) · 카드 문구 없음">공유용 사본</button>
-            <button class="chip" type="button" role="tab" aria-selected="true" tabindex="0" data-mode="photoCard" data-summary-label="사진 카드 (JPEG)" data-summary-detail="파일 GPS 제외(선택) · 카드 위치 문구 별도 토글">사진 카드</button>
-            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="original" data-summary-label="원본 그대로" data-summary-detail="원본 형식 유지 · 촬영 위치 포함 가능">원본 그대로</button>
-          </div>
-          <figure class="export-shot">
-            <img loading="lazy" src="/still/assets/screenshots/ipad-03-card.webp" width="1080" height="1440" alt="STILL iPad 사진 공유 화면: 사진 카드 미리보기와 카드에 촬영 정보 표시, 카드에 촬영 장소 표시(파일 GPS와 별도), 파일 위치 메타데이터 포함 스위치">
-          </figure>
-          <p class="export-summary">
-            <strong data-export-label>사진 카드 (JPEG)</strong>
-            <span data-export-detail>파일 GPS 제외(선택) · 카드 위치 문구 별도 토글</span>
-          </p>
-        </div>
-      </div>
-    </section>
-
     <section class="release-band" id="release" aria-labelledby="release-title">
       <div class="shell release-grid">
         <div class="release-head">
           <h2 id="release-title">출시를 준비하고 있습니다</h2>
-          <p>STILL 0.3.0 (1) 출시 후보를 준비하고 있습니다. App Store 주소는 심사와 공개가 확정된 뒤 이 페이지에 안내합니다.</p>
+          <p>STILL 0.3.0 (6) 내부 테스트(TestFlight)를 진행하며 App Store 출시를 준비하고 있습니다. 공식 App Store 주소는 심사와 공개가 확정된 뒤 이 페이지에 안내합니다.</p>
           <div class="release-actions">
             <a class="btn-quiet" href="/still/ko/privacy/">개인정보 처리방침</a>
             <a class="btn-quiet" href="/still/ko/support/">고객지원 안내</a>
@@ -386,15 +368,15 @@
         <dl class="facts-list">
           <div class="fact-item">
             <dt>지원 기기와 언어</dt>
-            <dd>회원가입 없이 사용하는 한국어 iPhone · iPad 사진 갤러리 앱(버전 0.3.0)입니다.</dd>
+            <dd>회원가입 없이 사용하는 한국어 iPhone·iPad 사진 갤러리 앱(버전 0.3.0)입니다.</dd>
+          </div>
+          <div class="fact-item">
+            <dt>기기 사진 보관함 직접 열기</dt>
+            <dd>배포 앱은 기기 사진 보관함(전체 접근 또는 제한 접근)만 PhotoKit으로 직접 열며, 로컬 개발용 샘플 사진은 포함하지 않습니다.</dd>
           </div>
           <div class="fact-item">
             <dt>광고·분석·서버·외부 SDK 없음</dt>
             <dd>앱 안에 광고, 분석 도구, 개발자 서버, 외부 SDK가 없으며 사진이나 이용 기록을 수집·추적하지 않습니다.</dd>
-          </div>
-          <div class="fact-item">
-            <dt>저장 구조와 iCloud</dt>
-            <dd>제목·설정은 <code>UserDefaults</code>, 비파괴 편집 값은 로컬 앱 저장소에 보관하며 기기 사진의 편집·앨범·즐겨찾기·삭제는 시스템 사진 보관함에 반영됩니다.</dd>
           </div>
           <div class="fact-item">
             <dt>문의와 지원</dt>

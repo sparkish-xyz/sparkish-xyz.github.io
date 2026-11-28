@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom · idea: "Darkroom contact sheet and real release frames for STILL iOS gallery" · vibe: "quiet dark gallery with sage instruments" · posture: Restrained · axes: dark/grotesk/neutral · hero: Stage · nav: edge-aligned · footer: colophon · job: try · imagery: 6 official release screenshots + 6 bundled sample photographs */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut decorative blur orbs and fake phone bezels to show STILL's uncropped iPhone/iPad release frames and real EXIF controls directly on its dark gallery canvas */
+/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom · idea: "Screen-first dark gallery flow for STILL iOS photo gallery" · vibe: "quiet dark gallery with sage instruments" · posture: Restrained · axes: dark/grotesk/neutral · hero: Stage · nav: edge-aligned · footer: colophon · job: try · imagery: 6 official release screenshots + 5 verified precision-editing captures + 6 web EXIF preview examples */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut bloated spec walls ahead of editing frames and tightened mobile multi-column pacing so real iPhone/iPad screens carry EXIF browsing, precision edits, and Photo Card sharing from the first screen */
 
 :root {
   /* STILL native palette mapped from StillTokens.swift into OKLCH (hue ~148° forest-sage neutral) */
@@ -24,12 +24,13 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Scale */
-  --text-display: clamp(2.5rem, 4.4vw, 4.25rem);
-  --text-section: clamp(2rem, 3.2vw, 3rem);
-  --text-title: clamp(1.25rem, 1.7vw, 1.5625rem);
-  --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-display: clamp(2.125rem, 4.1vw, 3.875rem);
+  --text-section: clamp(1.75rem, 3vw, 2.75rem);
+  --text-title: clamp(1.1875rem, 1.5vw, 1.4375rem);
+  --text-lead: clamp(1rem, 1.25vw, 1.1875rem);
   --text-md: 1rem;
   --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
 
   /* Spacing tokens */
   --space-3xs: 0.125rem;
@@ -38,10 +39,9 @@
   --space-sm: 0.75rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-2xl: 4rem;
-  --space-3xl: 6rem;
-  --space-4xl: 8rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: 5rem;
 
   /* Layout & geometry (StillRadius: 0px photo edge, 4px controls) */
   --container: 1360px;
@@ -83,7 +83,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-md);
-  line-height: 1.6;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -168,7 +168,7 @@ button:focus-visible,
   align-items: center;
   justify-content: space-between;
   gap: var(--space-lg);
-  min-height: 4.5rem;
+  min-height: 4rem;
 }
 
 .brand {
@@ -235,7 +235,7 @@ button:focus-visible,
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  min-height: 46px;
+  min-height: 44px;
   padding-inline: var(--space-lg);
   border-radius: var(--radius-control);
   font-family: var(--font-body);
@@ -289,8 +289,8 @@ button:focus-visible,
 
 /* Band 1 — Hero Stage (real iPad viewer + iPhone photos release frames, equal natural height) */
 .hero-band {
-  padding-block: clamp(var(--space-lg), 4dvh, var(--space-2xl));
-  min-height: min(calc(100svh - 4.5rem), 50rem);
+  padding-block: clamp(var(--space-lg), 3.5dvh, var(--space-2xl));
+  min-height: min(calc(100svh - 4rem), 52.5rem);
   display: flex;
   align-items: center;
 }
@@ -298,21 +298,22 @@ button:focus-visible,
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(var(--space-xl), 4vw, var(--space-3xl));
+  gap: clamp(var(--space-lg), 3.5vw, var(--space-2xl));
   align-items: center;
 }
 
 .hero-copy {
   display: grid;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   align-content: center;
+  min-width: 0;
 }
 
 .hero h1 {
   font-size: var(--text-display);
   line-height: 1.08;
   letter-spacing: -0.03em;
-  max-width: 15ch;
+  max-width: 16ch;
 }
 
 .hero h1 span {
@@ -321,24 +322,65 @@ button:focus-visible,
 
 .lead {
   font-size: var(--text-lead);
-  line-height: 1.55;
+  line-height: 1.52;
   color: var(--color-ink-2);
-  max-width: 38ch;
+  max-width: 40ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-md);
-  padding-top: var(--space-xs);
+  gap: var(--space-sm);
+  padding-top: var(--space-2xs);
+}
+
+.hero-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  list-style: none;
+  padding: var(--space-md) 0 0;
+  margin-top: var(--space-xs);
+  border-top: 1px solid var(--color-rule);
+}
+
+.hero-flow li {
+  min-width: 0;
+}
+
+.hero-flow a {
+  display: grid;
+  gap: var(--space-3xs);
+  min-height: 44px;
+  align-content: start;
+  text-decoration: none;
+  color: var(--color-ink-2);
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.hero-flow a:hover {
+  color: var(--color-ink);
+}
+
+.hero-flow .step-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.hero-flow .step-label {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  line-height: 1.3;
 }
 
 .hero-stage {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
   min-width: 0;
-  width: min(100%, 38.5rem);
+  width: min(100%, 39.5rem);
   justify-self: end;
 }
 
@@ -366,7 +408,7 @@ button:focus-visible,
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
+  gap: var(--space-2xs) var(--space-md);
   padding-top: var(--space-xs);
   border-top: 1px solid var(--color-rule);
   font-size: var(--text-sm);
@@ -376,8 +418,8 @@ button:focus-visible,
 /* Shared section header */
 .section-head {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  row-gap: var(--space-lg);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  row-gap: var(--space-sm);
   column-gap: var(--gap-columns);
   align-items: end;
   margin-bottom: var(--space-xl);
@@ -395,7 +437,7 @@ button:focus-visible,
   max-width: 48ch;
 }
 
-/* Band 2 — Real iPhone & iPad Release Screens (equal-height 1fr : 1fr : 1.631fr composition) */
+/* Band 2 — Real iPhone & iPad Release Screens (EXIF browsing & original-ratio viewing) */
 .screens-band {
   background: var(--color-paper-2);
   color: var(--color-ink);
@@ -406,7 +448,7 @@ button:focus-visible,
 .screens-trio {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.631fr);
-  row-gap: var(--space-xl);
+  row-gap: var(--space-lg);
   column-gap: var(--gap-columns);
   align-items: start;
 }
@@ -425,7 +467,7 @@ button:focus-visible,
 }
 
 .screen-meta h3 {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-ink);
 }
@@ -434,10 +476,247 @@ button:focus-visible,
   font-size: var(--text-sm);
   color: var(--color-ink-2);
   max-width: 46ch;
+  line-height: 1.5;
 }
 
-/* Band 3 — Interactive EXIF Contact Sheet */
+/* Band 3 — Precision Editing Studio (real edit screens first, before/after proof, concise capability strip) */
+.craft-band {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding-block: var(--space-3xl);
+}
+
+.edit-studio {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.edit-screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1.631fr) minmax(0, 1fr) minmax(0, 1fr);
+  row-gap: var(--space-lg);
+  column-gap: var(--gap-columns);
+  align-items: start;
+}
+
+.edit-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  row-gap: var(--space-lg);
+  column-gap: var(--gap-columns);
+  align-items: center;
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-rule);
+}
+
+.edit-proof-copy {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.edit-proof-copy h3 {
+  font-size: var(--text-title);
+  line-height: 1.25;
+}
+
+.edit-proof-copy p {
+  color: var(--color-ink-2);
+  max-width: 46ch;
+}
+
+.spec-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  padding-top: var(--space-2xs);
+}
+
+.spec-figures span {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.before-after-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  align-items: start;
+}
+
+.proof-plate {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.proof-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  background: var(--color-paper-2);
+}
+
+.proof-thumb img {
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--color-outline-img);
+  outline-offset: -1px;
+}
+
+.proof-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-top: var(--space-2xs);
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.proof-caption span:last-child {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.craft-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: var(--space-lg);
+  column-gap: var(--gap-columns);
+  list-style: none;
+  padding: var(--space-xl) 0 0;
+  margin-top: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+}
+
+.pillar-item {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-rule);
+}
+
+.pillar-item h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.pillar-item p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  max-width: 50ch;
+}
+
+/* Band 4 — Sharing & Location Controls Split (real iPad Photo Card screen first) */
+.sharing-band {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border-block: 1px solid var(--color-rule);
+  padding-block: var(--space-3xl);
+}
+
+.sharing-split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  row-gap: var(--space-xl);
+  column-gap: var(--gap-columns);
+  align-items: center;
+}
+
+.export-stage {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.mode-tabs .chip {
+  justify-content: center;
+  padding-inline: var(--space-xs);
+}
+
+.export-shot {
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+
+.export-shot img {
+  width: 100%;
+  height: auto;
+}
+
+.export-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+}
+
+.export-summary strong {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.export-summary span {
+  color: var(--color-ink-2);
+}
+
+.mode-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.mode-item {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-rule);
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.mode-item:last-child {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.mode-item dt {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mode-item dd {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  max-width: 46ch;
+}
+
+/* Band 5 — Interactive EXIF Web Preview */
 .gallery-band {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
   padding-block: var(--space-3xl);
 }
 
@@ -446,7 +725,7 @@ button:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-sm) var(--space-md);
   margin-bottom: var(--space-lg);
 }
 
@@ -480,6 +759,17 @@ button:focus-visible,
   color: var(--color-ink);
 }
 
+.chip:active {
+  transform: translateY(1px);
+}
+
+.chip:disabled,
+.chip[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .chip[aria-pressed="true"],
 .chip[aria-selected="true"] {
   background: var(--color-accent);
@@ -497,13 +787,13 @@ button:focus-visible,
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  row-gap: var(--space-xl);
+  row-gap: var(--space-lg);
   column-gap: var(--gap-columns);
 }
 
 .contact-card {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
   min-width: 0;
   transition: opacity var(--dur-short) var(--ease-out);
 }
@@ -517,7 +807,7 @@ button:focus-visible,
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--radius-photo);
-  background: var(--color-paper-2);
+  background: var(--color-paper);
 }
 
 .contact-thumb img {
@@ -538,7 +828,7 @@ button:focus-visible,
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-control);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.2;
 }
 
@@ -551,7 +841,7 @@ button:focus-visible,
 
 .contact-title {
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-ink);
 }
@@ -559,297 +849,22 @@ button:focus-visible,
 .exif-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-sm);
+  gap: var(--space-3xs) var(--space-sm);
   list-style: none;
   padding: 0;
 }
 
 .exif-strip li {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
   color: var(--color-muted);
-}
-
-/* Band 4 — Architecture & Craft Rows (Type-led) */
-.craft-band {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border-top: 1px solid var(--color-rule);
-  padding-block: var(--space-4xl);
-}
-
-.craft-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  row-gap: var(--space-xl);
-  column-gap: var(--gap-columns);
-  align-items: start;
-}
-
-.craft-intro {
-  display: grid;
-  gap: var(--space-md);
-}
-
-.craft-intro h2 {
-  font-size: var(--text-section);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-}
-
-.craft-intro p {
-  color: var(--color-ink-2);
-  max-width: 46ch;
-}
-
-.spec-rows {
-  display: grid;
-  list-style: none;
-  padding: 0;
-}
-
-.spec-row {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  row-gap: var(--space-md);
-  column-gap: var(--gap-columns);
-  padding-block: var(--space-lg);
-  border-top: 1px solid var(--color-rule);
-  align-items: baseline;
-}
-
-.spec-row:last-child {
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.spec-row h3 {
-  font-size: var(--text-title);
-  line-height: 1.25;
-}
-
-.spec-row-body {
-  display: grid;
-  gap: var(--space-xs);
-}
-
-.spec-row-body p {
-  color: var(--color-ink-2);
-  max-width: 52ch;
-}
-
-.spec-figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-md);
-  padding-top: var(--space-2xs);
-}
-
-.spec-figures span {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-accent);
-}
-
-/* Precision Editing Studio & Before/After Export Proof inside #craft */
-.edit-studio {
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-2xl);
-  border-top: 1px solid var(--color-rule);
-  display: grid;
-  gap: var(--space-2xl);
-}
-
-.edit-screens {
-  display: grid;
-  grid-template-columns: minmax(0, 1.631fr) minmax(0, 1fr) minmax(0, 1fr);
-  row-gap: var(--space-xl);
-  column-gap: var(--gap-columns);
-  align-items: start;
-}
-
-.edit-proof {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  row-gap: var(--space-xl);
-  column-gap: var(--gap-columns);
-  align-items: center;
-  padding-top: var(--space-2xl);
-  border-top: 1px solid var(--color-rule);
-}
-
-.edit-proof-copy {
-  display: grid;
-  gap: var(--space-md);
-}
-
-.edit-proof-copy h3 {
-  font-size: var(--text-title);
-  line-height: 1.25;
-}
-
-.edit-proof-copy p {
-  color: var(--color-ink-2);
-  max-width: 48ch;
-}
-
-.before-after-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xs);
-  align-items: start;
-}
-
-.proof-plate {
-  display: grid;
-  gap: var(--space-xs);
-  min-width: 0;
-}
-
-.proof-thumb {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-photo);
-  background: var(--color-paper);
-}
-
-.proof-thumb img {
-  width: 100%;
-  height: auto;
-  outline: 1px solid var(--color-outline-img);
-  outline-offset: -1px;
-}
-
-.proof-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  padding-top: var(--space-2xs);
-  border-top: 1px solid var(--color-rule);
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-.proof-caption span:last-child {
-  font-size: 0.75rem;
-  color: var(--color-muted);
-}
-
-/* Band 5 — Sharing & Location Controls Split (with real iPad Photo Card release screen) */
-.sharing-band {
-  background: var(--color-paper-3);
-  color: var(--color-ink);
-  border-block: 1px solid var(--color-rule);
-  padding-block: var(--space-3xl);
-}
-
-.sharing-split {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  row-gap: var(--space-xl);
-  column-gap: var(--gap-columns);
-  align-items: center;
-}
-
-.sharing-copy {
-  display: grid;
-  gap: var(--space-lg);
-}
-
-.sharing-copy h2 {
-  font-size: var(--text-section);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-}
-
-.sharing-copy > p {
-  color: var(--color-ink-2);
-  max-width: 48ch;
-}
-
-.mode-list {
-  display: grid;
-  gap: var(--space-md);
-}
-
-.mode-item {
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--color-rule);
-  display: grid;
-  gap: var(--space-2xs);
-}
-
-.mode-item dt {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
-.mode-item dd {
-  color: var(--color-ink-2);
-  font-size: var(--text-sm);
-  max-width: 48ch;
-}
-
-.export-stage {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-control);
-  padding: var(--space-lg);
-  display: grid;
-  gap: var(--space-md);
-}
-
-.mode-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xs);
-}
-
-.mode-tabs .chip {
-  justify-content: center;
-  padding-inline: var(--space-xs);
-}
-
-.export-shot {
-  width: min(100%, 30rem);
-  margin-inline: auto;
-  border-radius: var(--radius-control);
-  overflow: hidden;
-  border: 1px solid var(--color-rule);
-  background: var(--color-paper-2);
-}
-
-.export-shot img {
-  width: 100%;
-  height: auto;
-}
-
-.export-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--color-rule);
-  font-size: var(--text-sm);
-}
-
-.export-summary strong {
-  color: var(--color-accent);
-  font-weight: 500;
-}
-
-.export-summary span {
-  color: var(--color-ink-2);
 }
 
 /* Band 6 — Pre-release Status & Verified Facts */
 .release-band {
+  background: var(--color-paper);
+  color: var(--color-ink);
   padding-block: var(--space-3xl);
 }
 
@@ -874,14 +889,14 @@ button:focus-visible,
 
 .release-head p {
   color: var(--color-ink-2);
-  max-width: 48ch;
+  max-width: 46ch;
 }
 
 .release-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  padding-top: var(--space-xs);
+  padding-top: var(--space-2xs);
 }
 
 .facts-list {
@@ -908,7 +923,7 @@ button:focus-visible,
 .fact-item dd {
   font-size: var(--text-sm);
   color: var(--color-ink-2);
-  line-height: 1.6;
+  line-height: 1.58;
 }
 
 /* Footer */
@@ -921,8 +936,8 @@ button:focus-visible,
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-md) var(--space-lg);
-  padding-block: var(--space-xl);
+  gap: var(--space-sm) var(--space-lg);
+  padding-block: var(--space-lg);
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
@@ -966,7 +981,7 @@ button:focus-visible,
 
 /* Language cover (/still/) */
 .language-cover {
-  min-height: calc(100svh - 4.5rem);
+  min-height: calc(100svh - 4rem);
   display: flex;
   align-items: center;
   padding-block: var(--space-2xl);
@@ -1000,12 +1015,11 @@ button:focus-visible,
 @media (max-width: 60rem) {
   .hero-band {
     min-height: auto;
-    padding-block: var(--space-xl);
+    padding-block: var(--space-lg) var(--space-xl);
   }
 
   .hero,
   .section-head,
-  .craft-layout,
   .edit-proof,
   .sharing-split,
   .release-grid {
@@ -1014,18 +1028,20 @@ button:focus-visible,
 
   .hero-stage {
     justify-self: start;
+    width: 100%;
   }
 
   .screens-band,
-  .gallery-band,
   .craft-band,
   .sharing-band,
+  .gallery-band,
   .release-band {
     padding-block: var(--space-2xl);
   }
 
   .screens-trio {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-md);
   }
 
   .screens-trio .screen-card:nth-child(3) {
@@ -1034,6 +1050,7 @@ button:focus-visible,
 
   .edit-screens {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-md);
   }
 
   .edit-screens .screen-card:nth-child(1) {
@@ -1042,6 +1059,7 @@ button:focus-visible,
 
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-md);
   }
 
   .section-nav {
@@ -1052,31 +1070,112 @@ button:focus-visible,
 @media (max-width: 40rem) {
   .masthead {
     gap: var(--space-sm);
+    min-height: 3.5rem;
+  }
+
+  .hero-band {
+    min-height: calc(100svh - 3.5rem);
+    padding-block: var(--space-md) var(--space-lg);
+  }
+
+  .hero {
+    gap: var(--space-lg);
+  }
+
+  .hero-copy {
+    gap: var(--space-sm);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9375rem, 8.2vw, 2.375rem);
+  }
+
+  .lead {
+    font-size: var(--text-md);
+  }
+
+  .hero-actions .btn,
+  .hero-actions .btn-quiet {
+    padding-inline: var(--space-md);
+  }
+
+  .hero-flow {
+    gap: var(--space-xs);
+    padding-top: var(--space-sm);
+  }
+
+  .hero-flow .step-label {
+    font-size: var(--text-xs);
   }
 
   .release-pair {
     gap: var(--space-xs);
   }
 
+  .section-head {
+    margin-bottom: var(--space-lg);
+  }
+
+  .screens-band,
+  .craft-band,
+  .sharing-band,
+  .gallery-band,
+  .release-band {
+    padding-block: var(--space-xl);
+  }
+
   .screens-trio,
-  .edit-screens,
-  .contact-grid,
-  .spec-row,
+  .edit-screens {
+    column-gap: var(--space-sm);
+    row-gap: var(--space-lg);
+  }
+
+  .screen-meta h3 {
+    font-size: var(--text-sm);
+  }
+
+  .screen-meta p {
+    font-size: var(--text-xs);
+  }
+
+  .edit-studio {
+    gap: var(--space-xl);
+  }
+
+  .craft-pillars,
   .facts-list {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-md);
   }
 
-  .screens-trio .screen-card:nth-child(3),
-  .edit-screens .screen-card:nth-child(1) {
-    grid-column: auto;
+  .craft-pillars {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
   }
 
-  .mode-tabs {
-    grid-template-columns: minmax(0, 1fr);
+  .contact-grid {
+    column-gap: var(--space-sm);
+    row-gap: var(--space-md);
+  }
+
+  .contact-title {
+    font-size: var(--text-sm);
   }
 
   .export-stage {
     padding: var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .mode-tabs .chip {
+    font-size: var(--text-xs);
+    padding-inline: var(--space-2xs);
+  }
+}
+
+@media (max-width: 22rem) {
+  .mode-tabs {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
