@@ -6,7 +6,7 @@ const locales = ['ko', 'en', 'ja'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
 const contact = 'mailto:alarmcrew.support@gmail.com';
-const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc/i;
+const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|0\.3\.0\s*\(\d+\)|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc|a9fe0dc/i;
 const removedPencilKit = /PencilKit|그리기|마크업|drawing|markup|描画|マークアップ/i;
 const misleadingSampleLibrary = /샘플\s*보관함|기본\s*샘플|내장\s*샘플|샘플\s*12장|보관함\s*소스|12\s*bundled\s*samples?|12-photo\s*Sample\s*Library|Sample\s*Library|12\s*samples\s*included|Library\s*Source|サンプルライブラリ|12枚の内蔵サンプル|内蔵サンプル|サンプル12枚|ライブラリソース/i;
 const expectedScreenshots = [
