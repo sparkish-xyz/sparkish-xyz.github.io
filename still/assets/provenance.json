@@ -3,10 +3,10 @@
   "sourceRepository": "still-galleary",
   "sourceWorktree": "bengHak/prepare-ios-appstore-release",
   "sourceCommit": "167702a",
-  "appSourceCommit": "9268597",
+  "appSourceCommit": "f1952a2",
   "submissionMaterialsCommit": "b946557",
   "provenanceAuditCommit": "75b981f",
-  "editEvidenceCommit": "015c6193",
+  "editEvidenceCommit": "b24b2b0",
   "sourceVersion": "0.3.0 (1)",
   "updatedAt": "2026-11-28",
   "releaseStatus": "in-preparation",
@@ -134,33 +134,36 @@
     },
     "edit/ipad-tone-curve.webp": {
       "source": "release/edit-evidence/02-ipad-tone.jpg",
-      "sourceCommit": "b946557",
-      "source_sha256": "62c9904c66369e79fa4fa74b5d796bc4451e6dca5aa5ad11455119e85fd7bcd4",
-      "sha256": "56b58f562090e2ccbc088f763b93638bf50aa66cf192945a2e9a936a08263c0c",
+      "sourceCommit": "b24b2b0",
+      "appSourceCommit": "f1952a2",
+      "source_sha256": "54bd9b5b1c32072d7ecd5eabcd1c5467c1382403a352945b6106338c51fcb5ce",
+      "sha256": "402d094eaa8c7169557a02530d57d9e6a0395db8ffd9b40d3751d751683cb620",
       "width": 1080,
       "height": 1440,
       "device": "iPad",
-      "description": "STILL candidate 015c6193/b946557 iPad Precision editor showing 3-band tone curve (Shadows, Midtones, Highlights)"
+      "description": "STILL Release build f1952a2/b24b2b0 iPad Precision editor showing 3-band tone curve (Shadows, Midtones, Highlights) with 4-tab UI (Adjust, Precision, Filter, Crop)"
     },
     "edit/iphone-hsl.webp": {
       "source": "release/edit-evidence/03-phone-hsl.jpg",
-      "sourceCommit": "b946557",
-      "source_sha256": "03c9e54a03d833b5a360f25a6d88eaf5ea33ecc471c25e069f692b42928b9c1f",
-      "sha256": "896b7efd1b3278c9e8abbfac059c422259d645df701ee35b6d398ca513a56f83",
+      "sourceCommit": "b24b2b0",
+      "appSourceCommit": "f1952a2",
+      "source_sha256": "8ec9f4ad316c5ff039529ad7a26d9e46df60a51986cc1d5b75921ea990abb533",
+      "sha256": "adaac983bf1e2941914e5335ae41f0525938a179b9054312cccb13a8b9b8b5bc",
       "width": 720,
       "height": 1566,
       "device": "iPhone",
-      "description": "STILL candidate 015c6193/b946557 iPhone Precision editor showing 6-color HSL mixer (Hue, Saturation, Luminance)"
+      "description": "STILL Release build f1952a2/b24b2b0 iPhone Precision editor showing 6-color HSL mixer (Hue, Saturation, Luminance) with 4-tab UI (Adjust, Precision, Filter, Crop)"
     },
     "edit/iphone-partial-exposure.webp": {
       "source": "release/edit-evidence/06-phone-mask.jpg",
-      "sourceCommit": "b946557",
-      "source_sha256": "2a54effec080a1b1989253ec212803e8cb961d05f2b0d50bf7503b2b11ae529e",
-      "sha256": "12b02cfc01d7ddfff87e6ae93a4023373329739bc6ab06b86727bf62d262caba",
+      "sourceCommit": "b24b2b0",
+      "appSourceCommit": "f1952a2",
+      "source_sha256": "5880bb72a69811d339dc47df2c8db0f59ba7f018c699b83bf01c6cada8198c92",
+      "sha256": "d52adb11c4312ec5b2b71499ea5d287815d9ffa85d7bbb4455e51626d3aefb3f",
       "width": 720,
       "height": 1566,
       "device": "iPhone",
-      "description": "STILL candidate 015c6193/b946557 iPhone Precision editor showing localized partial exposure mask with movable position and radius"
+      "description": "STILL Release build f1952a2/b24b2b0 iPhone Precision editor showing localized partial exposure mask with movable position and radius and 4-tab UI (Adjust, Precision, Filter, Crop)"
     },
     "edit/before-original.webp": {
       "source": "release/edit-evidence/before-original.jpg",
