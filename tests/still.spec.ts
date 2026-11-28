@@ -6,7 +6,7 @@ const locales = ['ko', 'en', 'ja'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
 const contact = 'mailto:alarmcrew.support@gmail.com';
-const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}/i;
+const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|9268597|b946557|015c6193|167702a|75b981f/i;
 const expectedScreenshots = [
   '/still/assets/screenshots/ipad-02-viewer.webp',
   '/still/assets/screenshots/iphone-01-photos.webp',
