@@ -7,6 +7,7 @@ const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
 const contact = 'mailto:alarmcrew.support@gmail.com';
 const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|9268597|b946557|015c6193|167702a|75b981f/i;
+const removedPencilKit = /PencilKit|그리기|마크업|drawing|markup|描画|マークアップ/i;
 const expectedScreenshots = [
   '/still/assets/screenshots/ipad-02-viewer.webp',
   '/still/assets/screenshots/iphone-01-photos.webp',
@@ -39,6 +40,7 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
   const summary = await (await request.get('/llms.txt')).text();
   const cover = await (await request.get('/still/')).text();
   expect(cover).not.toMatch(prohibited);
+  expect(cover).not.toMatch(removedPencilKit);
   for (const locale of locales) {
     expect(cover).toContain('href="/still/' + locale + '/"');
     for (const suffix of ['', ...docs.map(doc => doc + '/')]) {
@@ -46,6 +48,7 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
     }
   }
   expect(summary).toMatch(/STILL 0\.3\.0[\s\S]*release preparation/);
+  expect(summary).not.toMatch(removedPencilKit);
   const hub = await (await request.get('/')).text();
   const graph = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]!)['@graph'];
   const app = graph.find((node: { '@type': string }) => node['@type'] === 'ItemList').itemListElement
@@ -66,7 +69,9 @@ for (const locale of locales) {
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.locator('.langs a[aria-current="page"]')).toHaveAttribute('href', base);
       await expect(page.locator('#release-title')).toContainText(/준비|Preparing|準備/);
-      expect(await page.content()).not.toMatch(prohibited);
+      const landingHtml = await page.content();
+      expect(landingHtml).not.toMatch(prohibited);
+      expect(landingHtml).not.toMatch(removedPencilKit);
 
       // Verify all 6 official release screenshots are rendered and loaded
       const screenImgs = page.locator('.hero-stage img, .screens-trio img, .export-shot img');
@@ -110,7 +115,9 @@ for (const locale of locales) {
         await page.locator('footer a[href="' + base + kind + '/"]').click();
         await expect(page.locator('.document-body')).toBeVisible();
         await expect(page.locator('.document-body a[href="' + contact + '"]')).toBeVisible();
-        expect(await page.content()).not.toMatch(prohibited);
+        const docHtml = await page.content();
+        expect(docHtml).not.toMatch(prohibited);
+        expect(docHtml).not.toMatch(removedPencilKit);
         if (kind === 'privacy') {
           const body = page.locator('.document-body');
           await expect(body).toContainText('Byunghak Ko');
