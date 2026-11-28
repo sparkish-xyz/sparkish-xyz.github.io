@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-11-28",
+    "product": "STILL",
+    "theme": "custom darkroom gallery derived from StillTokens.swift",
+    "axes": "dark/grotesk/neutral",
+    "hero": "Stage (asymmetric copy + diptych plate)",
+    "nav": "edge-aligned with section links and locale switcher",
+    "footer": "colophon with Sparkish home and localized legal links",
+    "macrostructure": "Stage hero, interactive EXIF contact sheet, architectural spec rows, privacy-first Photo Card split, pre-release facts band",
+    "imagery": "6 bundled STILL sample photographs from still-galleary commit 167702a",
+    "verification": {
+      "widths": [
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440
+      ],
+      "sloplintCSS": "0 FAIL, 0 REFLEX, 0 WARN",
+      "keyboard": "pass",
+      "noJS": "pass",
+      "releaseStatus": "in-preparation"
+    },
+    "scores": {
+      "philosophy": 5,
+      "hierarchy": 5,
+      "execution": 5,
+      "specificity": 5,
+      "restraint": 5,
+      "variety": 5
+    }
+  },
+  {
     "date": "2026-11-07",
     "product": "Lookfold",
     "theme": "Neutral Atelier, based on Lookfold/Design/Theme.swift",

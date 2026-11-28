@@ -30,7 +30,7 @@ When AquaTick images change, update **`aquatick/assets/`** and copy the same fil
 
 | Path | Purpose |
 |------|---------|
-| `/` | Sparkish portfolio hub (AquaTick, KINETTO, AlarmCrew, and Lookfold) |
+| `/` | Sparkish portfolio hub (AquaTick, KINETTO, AlarmCrew, Lookfold, and STILL) |
 | `/aquatick/` | AquaTick language detector / chooser |
 | `/aquatick/ko/`, `/aquatick/en/`, `/aquatick/ja/` | Localized AquaTick landings |
 | `/ko/`, `/en/`, `/ja/` | Legacy stubs → redirect to `/aquatick/ko|en|ja/` |
@@ -46,6 +46,9 @@ When AquaTick images change, update **`aquatick/assets/`** and copy the same fil
 | `/kinetto/privacy/`, `/kinetto/terms/`, `/kinetto/support/` | KINETTO English documents (also under `/kinetto/ko/` and `/kinetto/ja/`) |
 | `/alarmcrew/privacy/`, `/alarmcrew/terms/`, `/alarmcrew/support/` | AlarmCrew Korean documents |
 | `/alarmcrew/delete-account/` | Korean and English account/data deletion instructions |
+| `/still/` | STILL language detector / chooser |
+| `/still/ko/`, `/still/en/`, `/still/ja/` | Localized STILL pre-release landing pages |
+| `/still/{ko,en,ja}/{privacy,support,terms}/` | Localized STILL pre-release privacy, support, and terms documents |
 
 AquaTick hreflang **x-default** is `https://sparking.win/aquatick/`.
 
@@ -56,6 +59,12 @@ requires no JavaScript, API calls, or new dependencies. Authored source and
 migration details live in `site-src/legal/`; run `npm run generate` after editing.
 Original policy languages and effective dates are retained. AquaTick's terms
 page links to its existing Apple Standard EULA on Apple's official website.
+
+### STILL — Quiet iOS Photo Gallery
+
+`/still/` chooses the reading language; `/still/{ko,en,ja}/` contains the pre-release product overview for STILL. Each locale has its own support, privacy, and terms pages. Edit `site-src/templates/still/` and `site-src/legal/content/still/`, then run `npm run generate`, `npm run check`, and `npx playwright test tests/still.spec.ts`.
+
+Product source checked against `still-galleary` commit `167702a` (version `0.3.0`). See `still/assets/provenance.json` for the bundled sample photographs and temporary web emblem hashes. Do not add App Store links, store badges, or unverified third-party privacy claims until confirmed against the final iOS release candidate.
 
 ### Lookfold — Closet & Outfit Journal
 

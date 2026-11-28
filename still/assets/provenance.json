@@ -1,0 +1,244 @@
+{
+  "product": "STILL",
+  "sourceRepository": "still-galleary",
+  "sourceWorktree": "bengHak/prepare-ios-appstore-release",
+  "sourceCommit": "167702a",
+  "appSourceCommit": "9268597",
+  "submissionMaterialsCommit": "b946557",
+  "provenanceAuditCommit": "75b981f",
+  "editEvidenceCommit": "015c6193",
+  "sourceVersion": "0.3.0 (1)",
+  "updatedAt": "2026-11-28",
+  "releaseStatus": "in-preparation",
+  "sampleOriginAudit": {
+    "reference": "release/provenance/source-ko.md",
+    "contactSheet": "release/provenance/gallery-contact-sheet.png",
+    "contactSheetDimensions": "1330x1182",
+    "contactSheetSha256": "5089d237e7ac7626f4a509810b910c1a7bb2dd4c1b3df939e2302cd4ea5bfe30",
+    "c2paManifest": "urn:c2pa:8398cc66-0e47-44f7-92c1-a9d26d90dffe",
+    "generator": "ChatGPT / gpt-image (trainedAlgorithmicMedia, 2026-11-27T09:27:51Z)",
+    "ownerConfirmationStatus": "approved",
+    "ownerApproval": {
+      "item": "#102",
+      "responseId": "e889",
+      "webTrackItem": "#104",
+      "scope": [
+        "STILL app distribution",
+        "App Store promotional use",
+        "Web promotional use (6 web sample images, app screen captures, and before/after edit images)"
+      ],
+      "summary": "Owner verified generation account rights and approved gallery-contact-sheet.png and all derived assets for STILL app distribution, App Store, and web promotional use."
+    },
+    "note": "All 6 bundled sample JPEGs (used across 12 sample entries, store screenshots, and edit-evidence outputs) reproduce byte-for-byte from gallery-contact-sheet.png; owner approved app, App Store, and web promotional distribution under #102 (response e889)."
+  },
+  "encoding": {
+    "tool": "cwebp",
+    "screenshots": {
+      "quality": 88,
+      "method": 6,
+      "metadata": "none",
+      "aspectRatioPreserved": true,
+      "crop": false,
+      "iphoneResizeWidth": 720,
+      "ipadResizeWidth": 1080
+    },
+    "editOutputs": {
+      "quality": 90,
+      "method": 6,
+      "metadata": "none",
+      "crop": false
+    },
+    "samples": {
+      "quality": 90,
+      "crop": false
+    }
+  },
+  "sources": {
+    "app-icon.png": {
+      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+      "sourceCommit": "b946557",
+      "source_sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
+      "sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
+      "width": 1024,
+      "height": 1024,
+      "note": "Official STILL iOS AppIcon (Still.png); byte-for-byte copy from release-candidate worktree."
+    },
+    "app-icon-128.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+      "sourceCommit": "b946557",
+      "source_sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
+      "sha256": "c5c1cff1b5e106a3b0dad988e11a39490cfc5f409a03c8ba03ca76451dc57853",
+      "width": 128,
+      "height": 128,
+      "note": "128x128 WebP derivative of official STILL AppIcon for Sparkish hub and navigation."
+    },
+    "screenshots/iphone-01-photos.webp": {
+      "source": "release/screenshots/iphone/01-photos.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "3994e1736a38dabadce7216f2acdee82dd1bd6910a6cf0b5311409457ab38edb",
+      "sha256": "8ec7a82d212f0ce0d96982f36939f44c08f0adaf81095dad99b95dacdc2e51e1",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL 0.3.0 final iPhone Photos tab timeline with RAW and LIVE badges"
+    },
+    "screenshots/iphone-02-viewer.webp": {
+      "source": "release/screenshots/iphone/02-viewer.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "80d2fb4c43274b9bd78d3d012947aac7920b98c03afef534fc1e24c5e1234d12",
+      "sha256": "4a419824cc315c7c985dbe168cca562bf2c07e47ed92b0b20109de2ab27d84d2",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL 0.3.0 final iPhone single-photo original-ratio viewer with title, caption, and EXIF"
+    },
+    "screenshots/iphone-03-albums.webp": {
+      "source": "release/screenshots/iphone/03-albums.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "288344e9cd4fdf10459cf4c469c314905b1598d7c1c6c770b262e3fa9865bedd",
+      "sha256": "d8b2f8c79dfed11a00140da5e1cb1880ea2a048bea85c2e3b2dacfb7ad249bb4",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL 0.3.0 final iPhone Albums tab with Favorites, user albums, and EXIF smart collection chips"
+    },
+    "screenshots/ipad-01-photos.webp": {
+      "source": "release/screenshots/ipad/01-photos.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "f6d2445919146346a32812f09d5e6bd11e6d8a6ed2422ab284e13f150ce3f097",
+      "sha256": "4185aee3a990c83383edc2cb78b17bd6304a7ce5107640a57440fb11e5c7bdb1",
+      "width": 1080,
+      "height": 1440,
+      "device": "iPad",
+      "description": "STILL 0.3.0 final iPad Photos tab 6-column timeline grid"
+    },
+    "screenshots/ipad-02-viewer.webp": {
+      "source": "release/screenshots/ipad/02-viewer.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "06ace588350a9a191056bfd881b6557718dbf42465add6b41f06de34155a1e01",
+      "sha256": "8ffdb604a3261796bc3f4f60f8ce01262f10a3d7145e4d8e97307412736c165a",
+      "width": 1080,
+      "height": 1440,
+      "device": "iPad",
+      "description": "STILL 0.3.0 final iPad full-canvas photo viewer with title and EXIF footer"
+    },
+    "screenshots/ipad-03-card.webp": {
+      "source": "release/screenshots/ipad/03-card.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "441bc018f5538efd962cfc833782f55f28de5b6280666ac9b7eae04365f68b76",
+      "sha256": "1893ea1abffef1c45033bce94176c6fe229936289a66d0688190c4d36b80c4d4",
+      "width": 1080,
+      "height": 1440,
+      "device": "iPad",
+      "description": "STILL 0.3.0 final iPad Photo Share and Photo Card screen with separate toggles for EXIF text, card location label, and file GPS metadata"
+    },
+    "edit/ipad-tone-curve.webp": {
+      "source": "release/edit-evidence/02-ipad-tone.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "62c9904c66369e79fa4fa74b5d796bc4451e6dca5aa5ad11455119e85fd7bcd4",
+      "sha256": "56b58f562090e2ccbc088f763b93638bf50aa66cf192945a2e9a936a08263c0c",
+      "width": 1080,
+      "height": 1440,
+      "device": "iPad",
+      "description": "STILL candidate 015c6193/b946557 iPad Precision editor showing 3-band tone curve (Shadows, Midtones, Highlights)"
+    },
+    "edit/iphone-hsl.webp": {
+      "source": "release/edit-evidence/03-phone-hsl.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "03c9e54a03d833b5a360f25a6d88eaf5ea33ecc471c25e069f692b42928b9c1f",
+      "sha256": "896b7efd1b3278c9e8abbfac059c422259d645df701ee35b6d398ca513a56f83",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL candidate 015c6193/b946557 iPhone Precision editor showing 6-color HSL mixer (Hue, Saturation, Luminance)"
+    },
+    "edit/iphone-partial-exposure.webp": {
+      "source": "release/edit-evidence/06-phone-mask.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "2a54effec080a1b1989253ec212803e8cb961d05f2b0d50bf7503b2b11ae529e",
+      "sha256": "12b02cfc01d7ddfff87e6ae93a4023373329739bc6ab06b86727bf62d262caba",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL candidate 015c6193/b946557 iPhone Precision editor showing localized partial exposure mask with movable position and radius"
+    },
+    "edit/before-original.webp": {
+      "source": "release/edit-evidence/before-original.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "417c626051cde7a36c6d255aab06b3d3b1d098d65f7ce649b91c7204a695413e",
+      "sha256": "25315f1536177431544e37de925a8e16f3747f605806e4b7d4fcb52e10454503",
+      "width": 439,
+      "height": 587,
+      "description": "STILL candidate 015c6193/b946557 original photo exported before edits (derived from still_photo_2.jpg)"
+    },
+    "edit/after-copy.webp": {
+      "source": "release/edit-evidence/after-copy.jpg",
+      "sourceCommit": "b946557",
+      "source_sha256": "84a0bf618b9fbe849d8e25885adaf83e0d0c7d10570f1fcc1df32f3123bbac87",
+      "sha256": "088ccfff1ee4f683270fd1f77caf60f0743042aa353864ca0010202461a827f2",
+      "width": 439,
+      "height": 587,
+      "description": "STILL candidate 015c6193/b946557 edited copy exported after 3-band tone curve, 6-color HSL, and localized partial exposure adjustments"
+    },
+    "sample/sparks-lake.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/SamplePhotos/still_photo_0.jpg",
+      "sourceCommit": "75b981f",
+      "source_sha256": "6c5b0bbbc65fad3836e021f7586713ed56b15ddd0e7b8bd14cc6ea6b55c5be3c",
+      "sha256": "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
+      "width": 439,
+      "height": 587,
+      "description": "Sparks Lake, Oregon — mountain reflection (sample fixture)",
+      "note": "Bundled AI-generated sample tile (2,2) from gallery-contact-sheet.png (see sampleOriginAudit); converted to WebP without cropping."
+    },
+    "sample/cascade-mist.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/SamplePhotos/still_photo_1.jpg",
+      "sourceCommit": "75b981f",
+      "source_sha256": "a0cacfbda3192920ca9536ab39a4d6c7ed368bcab359119a94021849b08ec8ae",
+      "sha256": "1a3050b5ecdf87f72868862bf396c309882d62ab0efa90836d5ae0b92c38cf83",
+      "width": 439,
+      "height": 587,
+      "description": "Cascade Range, Oregon — misty mountain ridges (sample fixture)",
+      "note": "Bundled AI-generated sample tile (445,2) from gallery-contact-sheet.png (see sampleOriginAudit); converted to WebP without cropping."
+    },
+    "sample/seoul-light.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/SamplePhotos/still_photo_2.jpg",
+      "sourceCommit": "75b981f",
+      "source_sha256": "6ba9a761cded2fababfb3744a479b523129f27b8eda7c703f230a3d88f513fa8",
+      "sha256": "0500497f0739d8d13867e0a486a4584e93e08eae25c6600d15054233fbdc79d1",
+      "width": 439,
+      "height": 587,
+      "description": "Seoul — afternoon light through sheer curtain on wooden chair (sample fixture)",
+      "note": "Bundled AI-generated sample tile (888,2) from gallery-contact-sheet.png (see sampleOriginAudit); converted to WebP without cropping."
+    },
+    "sample/sand-dunes.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/SamplePhotos/still_photo_3.jpg",
+      "sourceCommit": "75b981f",
+      "source_sha256": "1d31d04eb74d8f100d3e6e6120528df3aa190b03a8f8d87c94851b14717893c1",
+      "sha256": "cbc9777c85f0b3756cb878e31b1928b195b12f55dd4a0e595deb549bf61136b3",
+      "width": 439,
+      "height": 587,
+      "description": "Great Sand Dunes — sculpted sand dune shadows (sample fixture)",
+      "note": "Bundled AI-generated sample tile (2,593) from gallery-contact-sheet.png (see sampleOriginAudit); converted to WebP without cropping."
+    },
+    "sample/pacific-coast.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/SamplePhotos/still_photo_4.jpg",
+      "sourceCommit": "75b981f",
+      "source_sha256": "50dc799a3bf9b2979704b88dd96c137a055c6c0107245ccbba270555f6a17a5a",
+      "sha256": "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+      "width": 439,
+      "height": 587,
+      "description": "Pacific Coast — rocky coastal cliff over blue ocean (sample fixture)",
+      "note": "Bundled AI-generated sample tile (445,593) from gallery-contact-sheet.png (see sampleOriginAudit); converted to WebP without cropping."
+    },
+    "sample/bend-forest.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/SamplePhotos/still_photo_5.jpg",
+      "sourceCommit": "75b981f",
+      "source_sha256": "d4acf15049c2d77deef4a606926f81fdd39d3ec53d5d9987f0bbac3e567bc873",
+      "sha256": "750cff9d87911940f3e7bc8b4a5e100d4baa021d7e7901703fb0d32c4de30cd9",
+      "width": 439,
+      "height": 587,
+      "description": "Bend, Oregon — sunlit path through mossy forest (sample fixture)",
+      "note": "Bundled AI-generated sample tile (888,593) from gallery-contact-sheet.png (see sampleOriginAudit); converted to WebP without cropping."
+    }
+  }
+}

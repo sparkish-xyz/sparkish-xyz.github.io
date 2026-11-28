@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <title>Sparkish — Small apps. More good days.</title>
-  <meta name="description" content="Small apps with a little character. Meet AquaTick for hydration, KINETTO for running, AlarmCrew for shared mornings, and Lookfold for your wardrobe.">
+  <meta name="description" content="Small apps with a little character. Meet AquaTick for hydration, KINETTO for running, AlarmCrew for shared mornings, Lookfold for your wardrobe, and STILL for your photos.">
   <meta property="og:title" content="Sparkish — Small apps. More good days.">
-  <meta property="og:description" content="Thoughtful apps for everyday life. Build a water habit with AquaTick, meet KINETTO for running, wake up with friends in AlarmCrew, and explore the Lookfold outfit journal.">
+  <meta property="og:description" content="Thoughtful apps for everyday life. Build a water habit with AquaTick, meet KINETTO for running, wake up with friends in AlarmCrew, explore Lookfold, and preview STILL for your photos.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sparking.win/">
   <meta property="og:site_name" content="Sparkish">
@@ -37,7 +37,7 @@
       "@type": "ItemList",
       "@id": "https://sparking.win/#apps",
       "name": "Sparkish apps",
-      "numberOfItems": 4,
+      "numberOfItems": 5,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -91,6 +91,19 @@
             "url": "https://sparking.win/lookfold/",
             "image": "https://sparking.win/lookfold/assets/app-icon.png",
             "description": "Closet & Outfit Journal. In preparation for Korea, the US and Japan; not yet submitted for app review."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "MobileApplication",
+            "name": "STILL",
+            "applicationCategory": "PhotographyApplication",
+            "operatingSystem": "iOS 18.0+ (in preparation)",
+            "url": "https://sparking.win/still/",
+            "image": "https://sparking.win/still/assets/app-icon.png",
+            "description": "A quiet dark-canvas photo gallery for iOS with original-ratio viewing, EXIF filtering, non-destructive editing, and privacy-first sharing. In preparation."
           }
         }
       ]
@@ -150,6 +163,10 @@
     .lookfold-art { background: #eae5db; color: var(--hub-ink); }
     .lookfold-art .art-copy { position: relative; z-index: 1; }
     .lookfold-shirt { position: absolute; width: 58%; right: 2%; bottom: 2%; mix-blend-mode: multiply; }
+    .still-art { background: #101211; color: #f5f5ef; }
+    .still-art .art-copy { position: relative; z-index: 2; color: #f5f5ef; }
+    .still-art .art-note { z-index: 2; color: #dde5d2; }
+    .still-plate { position: absolute; right: 24px; bottom: 0; width: 43%; max-width: 220px; aspect-ratio: 3 / 4; object-fit: cover; outline: 1px solid rgba(245, 245, 239, 0.16); outline-offset: -1px; }
     .project-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
     .app-icon { width: 40px; height: 40px; border-radius: 10px; }
     .project-heading h2 { font-size: 25px; font-weight: 700; letter-spacing: -0.055em; }
@@ -273,6 +290,14 @@
             <div class="project-art lookfold-art" aria-hidden="true"><p class="art-copy">Monday’s shirt.<br>Tomorrow’s outfit.</p><img class="lookfold-shirt" src="/lookfold/assets/white-shirt.webp" width="798" height="730" loading="lazy" alt=""><p class="art-note">Closet &amp;<br>Outfit Journal</p></div>
             <p class="project-description" id="lookfold-description">Build a look from clothes you own. Record the day you wore it, and find it again.</p>
             <span class="project-cta" id="lookfold-cta">View Lookfold</span>
+          </a>
+        </article>
+        <article class="app-card">
+          <a class="project-link" href="/still/" aria-labelledby="still-name still-cta" aria-describedby="still-description still-status">
+            <div class="project-heading"><img class="app-icon" src="/still/assets/app-icon-128.webp" width="128" height="128" alt=""><h2 id="still-name">STILL</h2><span class="status" id="still-status">In preparation</span></div>
+            <div class="project-art still-art" aria-hidden="true"><p class="art-copy">Quiet gallery.<br>Every frame intact.</p><img class="still-plate" src="/still/assets/screenshots/ipad-02-viewer.webp" width="1080" height="1440" loading="lazy" alt=""><p class="art-note">iPhone &amp; iPad<br>Photo Gallery</p></div>
+            <p class="project-description" id="still-description">Browse by EXIF, view uncropped, and share Photo Cards with separate GPS controls on iPhone and iPad. Preparing for iOS.</p>
+            <span class="project-cta" id="still-cta">View STILL</span>
           </a>
         </article>
       </div>

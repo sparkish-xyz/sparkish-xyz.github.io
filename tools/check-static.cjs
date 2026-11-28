@@ -41,6 +41,7 @@ const requiredRootFiles = [
 
 const requiredRouteFiles = [
   ...JSON.parse(fs.readFileSync(path.join(root, 'site-src/routes.json'), 'utf8')).lookfold,
+  ...JSON.parse(fs.readFileSync(path.join(root, 'site-src/routes.json'), 'utf8')).still,
   'alarmcrew/index.html',
   'alarmcrew/en/index.html',
   'alarmcrew/ja/index.html',
@@ -61,6 +62,11 @@ const requiredRouteFiles = [
 const requiredAssetFiles = [
   'lookfold/assets/app-icon.png',
   'lookfold/assets/lookfold.css',
+  'still/assets/app-icon.png',
+  'still/assets/app-icon-128.webp',
+  'still/assets/still.css',
+  'still/assets/still.js',
+  'still/assets/provenance.json',
   'assets/firebase-config.js',
   'assets/site-analytics.js',
   'legal/assets/legal.css',

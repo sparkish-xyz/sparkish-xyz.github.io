@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STILL | 撮影情報で探し、写真カードで共有するiOS写真ギャラリー</title>
+  <meta name="description" content="会員登録なしでiPhone・iPadの写真を元の比率のまま眺め、EXIFで探し、ファイルGPSとカードの場所表記を分けて共有できる韓国語UIの写真ギャラリーSTILL。">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://sparking.win/still/ja/">
+  <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/">
+  <link rel="alternate" hreflang="en" href="https://sparking.win/still/en/">
+  <link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sparking.win/still/ja/">
+  <meta property="og:title" content="STILL | 撮影情報で探し、写真カードで共有するiOS写真ギャラリー">
+  <meta property="og:description" content="元の比率での鑑賞、EXIF撮影情報検索、非破壊編集、位置設定を分けて共有できるiPhone・iPad向け写真ギャラリーSTILL。">
+  <meta property="og:image" content="https://sparking.win/still/assets/app-icon.png">
+  <link rel="icon" href="/still/assets/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/still/assets/app-icon.png">
+  <link rel="stylesheet" href="/still/assets/still.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | 撮影情報で探し、写真カードで共有するiOS写真ギャラリー","description":"会員登録なしでiPhone・iPadの写真を元の比率のまま眺め、EXIFで探し、ファイルGPSとカードの場所表記を分けて共有できる韓国語UIの写真ギャラリーSTILL。","url":"https://sparking.win/still/ja/","inLanguage":"ja","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS, iPadOS (公開準備中)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
+  <script type="module" src="/assets/site-analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="masthead-wrap">
+    <header class="shell masthead">
+      <a class="brand" href="/still/ja/" aria-label="STILLホーム"><img src="/still/assets/app-icon-128.webp" width="30" height="30" alt="">STILL</a>
+      <div class="nav-group">
+        <nav class="section-nav" aria-label="ページ内ナビゲーション">
+          <a href="#screens">アプリ画面</a>
+          <a href="#craft">精密編集</a>
+          <a href="#sharing">共有と設定</a>
+        </nav>
+        <nav class="langs" aria-label="ページの言語">
+          <a href="/still/ko/" hreflang="ko" lang="ko">한국어</a>
+          <a href="/still/en/" hreflang="en" lang="en">English</a>
+          <a href="/still/ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="shell hero">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>静かに眺める、</span><span>自分の写真庫。</span></h1>
+          <p class="lead">カメラと焦点距離で写真をたどり、元の比率で大きく鑑賞し、位置設定を分けて写真カードを共有できる韓国語UIのiPhone・iPadギャラリーです。</p>
+          <div class="hero-actions">
+            <a class="btn" href="#screens">実際の画面を見る</a>
+            <a class="btn-quiet" href="#release">公開状況</a>
+          </div>
+        </div>
+        <figure class="hero-stage">
+          <div class="release-pair">
+            <div class="screen-frame">
+              <img src="/still/assets/screenshots/ipad-02-viewer.webp" width="1080" height="1440" alt="STILL 0.3.0 iPad全画面ビューア：元比率の写真、タイトル、EXIF情報と操作バー" fetchpriority="high">
+            </div>
+            <div class="screen-frame">
+              <img src="/still/assets/screenshots/iphone-01-photos.webp" width="720" height="1566" alt="STILL 0.3.0 iPhone写真タブ：日付別グリッドとRAW・LIVEバッジ">
+            </div>
+          </div>
+          <figcaption class="stage-caption">
+            <span>STILL 0.3.0 リリース候補の実画面（iPad・iPhone）</span>
+            <span>iOS公開準備中</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="screens-band" id="screens" aria-labelledby="screens-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="screens-title">iPhoneとiPadで見る実際のアプリ画面</h2>
+          <p>初回起動時は写真アクセス権限なしで12枚の内蔵サンプルを閲覧でき、設定から端末の写真ライブラリ（フルアクセスまたは制限付きアクセス）へ切り替えられます。</p>
+        </header>
+        <div class="screens-trio">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/screenshots/iphone-02-viewer.webp" width="720" height="1566" alt="STILL iPhone単一写真ビューア：タイトル、一言メモ、24 mm・f/2.8・1/500 s・ISO 64のEXIF表示">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>元比率ビューア・iPhone</h3>
+              <p>写真にタイトルと短いメモを添え、焦点距離・絞り・シャッター速度・ISOをひと目で確認できます。</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/screenshots/iphone-03-albums.webp" width="720" height="1566" alt="STILL iPhoneアルバムタブ：お気に入り、マイアルバム、下部の撮影情報別自動分類チップ">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>アルバムと撮影情報別表示・iPhone</h3>
+              <p>お気に入りやアルバムと並び、カメラ機種・焦点距離・絞り・ISOによる自動分類をすぐ開けます。</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/screenshots/ipad-01-photos.webp" width="1080" height="1440" alt="STILL iPad写真タブ：6列タイムライングリッド、上部タブとRAW・LIVEバッジ">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>ワイドタイムライン・iPad</h3>
+              <p>すべての写真・月・年単位の表示やRAW・LIVEバッジ、フィルターをiPadの広い画面に合わせて配置します。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-band" id="exif-gallery" aria-labelledby="exif-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="exif-title">カメラと焦点距離でたどる写真</h2>
+          <p>写真タブの組み合わせフィルター、アルバムタブの撮影情報別コレクション、検索タブのEXIFチップで機種や焦点距離、絞り、ISOごとに絞り込めます。記録されていない撮影情報は補完しません。</p>
+        </header>
+        <div class="filter-bar">
+          <div class="filter-chips" role="group" aria-label="サンプル写真のEXIFフィルター" data-exif-filters>
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">すべて</button>
+            <button class="chip" type="button" data-filter="sony" aria-pressed="false">SONY ILCE-7M2</button>
+            <button class="chip" type="button" data-filter="iphone" aria-pressed="false">iPhone 16 Pro</button>
+            <button class="chip" type="button" data-filter="fuji" aria-pressed="false">FUJIFILM X100VI</button>
+            <button class="chip" type="button" data-filter="24mm" aria-pressed="false">24 mm</button>
+            <button class="chip" type="button" data-filter="raw" aria-pressed="false">RAW</button>
+          </div>
+          <p class="filter-status" role="status" data-exif-status data-template="サンプル {n} / {total}枚">サンプル 6 / 6枚</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card" data-exif-card data-tags="sony 24mm raw">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/sparks-lake.webp" width="439" height="587" alt="Sparks Lakeの湖面と山のサンプル写真">
+              <span class="media-flag">RAW</span>
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">Sparks Lake, Oregon</h3>
+              <ul class="exif-strip" aria-label="EXIF情報">
+                <li>SONY ILCE-7M2</li>
+                <li>24 mm</li>
+                <li>f / 2.8</li>
+                <li>ISO 64</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="iphone 48mm">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/cascade-mist.webp" width="439" height="587" alt="霧が流れるCascade Rangeのサンプル写真">
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">Cascade Range, Oregon</h3>
+              <ul class="exif-strip" aria-label="EXIF情報">
+                <li>iPhone 16 Pro</li>
+                <li>48 mm</li>
+                <li>f / 1.78</li>
+                <li>ISO 80</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="iphone 24mm live">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/bend-forest.webp" width="439" height="587" alt="木漏れ日が差すBendの森の小道のサンプル写真">
+              <span class="media-flag">LIVE</span>
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">Bend, Oregon</h3>
+              <ul class="exif-strip" aria-label="EXIF情報">
+                <li>iPhone 16 Pro</li>
+                <li>24 mm</li>
+                <li>f / 1.78</li>
+                <li>ISO 100</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="iphone 24mm">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/pacific-coast.webp" width="439" height="587" alt="青い海を見下ろすPacific Coastの断崖サンプル写真">
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">Pacific Coast</h3>
+              <ul class="exif-strip" aria-label="EXIF情報">
+                <li>iPhone 16 Pro</li>
+                <li>24 mm</li>
+                <li>f / 1.78</li>
+                <li>ISO 64</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="fuji 35mm">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/seoul-light.webp" width="439" height="587" alt="カーテン越しに午後の光が差すソウルの室内と椅子のサンプル写真">
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">Seoul</h3>
+              <ul class="exif-strip" aria-label="EXIF情報">
+                <li>FUJIFILM X100VI</li>
+                <li>35 mm</li>
+                <li>f / 2.0</li>
+                <li>ISO 200</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="sony 24mm raw">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/sand-dunes.webp" width="439" height="587" alt="風紋が広がるGreat Sand Dunesの砂丘サンプル写真">
+              <span class="media-flag">RAW</span>
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">Great Sand Dunes</h3>
+              <ul class="exif-strip" aria-label="EXIF情報">
+                <li>SONY ILCE-7M2</li>
+                <li>24 mm</li>
+                <li>f / 2.8</li>
+                <li>ISO 64</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft-band" id="craft" aria-labelledby="craft-title">
+      <div class="shell craft-layout">
+        <div class="craft-intro">
+          <h2 id="craft-title">鑑賞・非破壊編集・端末内保存</h2>
+          <p>写真を外部サーバーへ送らず端末内で扱います。システム写真ライブラリと連携し、編集内容はいつでも原本へ戻せます。</p>
+        </div>
+        <ol class="spec-rows">
+          <li class="spec-row">
+            <h3>元の比率での鑑賞とスライドショー</h3>
+            <div class="spec-row-body">
+              <p>トリミングせず本来の構図のまま表示するのが初期設定です。画面全体表示への切り替え、タップでのUI非表示、3秒・5秒・8秒間隔のスライドショーに対応します。</p>
+              <div class="spec-figures">
+                <span>元比率が初期設定</span>
+                <span>3s / 5s / 8s</span>
+              </div>
+            </div>
+          </li>
+          <li class="spec-row">
+            <h3>精密な非破壊編集と原本比較</h3>
+            <div class="spec-row-body">
+              <p>3区分トーンカーブ（シャドウ・中間調・ハイライト）、6色ごとの色相・彩度・輝度（HSL）ミキサー、位置と半径を動かして境界を滑らかに仕上げる部分露出補正、フィルター・トリミング・PencilKit描画を非破壊で保存します。編集中に原本と比較でき、iPhone・iPad・Duoの画面回転（0°・90°・180°）でも編集値が維持されます。</p>
+              <div class="spec-figures">
+                <span>3区分トーンカーブ</span>
+                <span>6色HSL</span>
+                <span>部分露出補正</span>
+                <span>原本比較・復元</span>
+              </div>
+            </div>
+          </li>
+          <li class="spec-row">
+            <h3>原本を複製しないライブラリ連携</h3>
+            <div class="spec-row-body">
+              <p>権限なしで12枚のサンプルを体験してから、設定で端末ライブラリのフルアクセスまたは制限付きアクセスを選択できます。アルバム追加時に原本は複製されず、iCloud写真はPhotoKit経由で取得します。</p>
+              <div class="spec-figures">
+                <span>サンプル12枚体験</span>
+                <span>PhotoKit直接連携</span>
+              </div>
+            </div>
+          </li>
+          <li class="spec-row">
+            <h3>オンデバイスでのタイトル提案</h3>
+            <div class="spec-row-body">
+              <p>写真タイトルとメモは端末の<code>UserDefaults</code>に保存します。タイトル提案はApple VisionとFoundation Modelsを用いて端末内のみで処理します。</p>
+              <div class="spec-figures">
+                <span>Apple Vision</span>
+                <span>Foundation Models</span>
+                <span>端末内処理</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="shell edit-studio">
+        <div class="edit-screens">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/ipad-tone-curve.webp" width="1080" height="1440" alt="STILL iPad精密編集画面：シャドウ・中間調・ハイライトの3区分トーンカーブ調整">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>3区分トーンカーブ・iPad</h3>
+              <p>シャドウ・中間調・ハイライトを分けて明るさの階調を整えます。</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/iphone-hsl.webp" width="720" height="1566" alt="STILL iPhone精密編集画面：6色カラーミキサーの色相・彩度・輝度HSL調整">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>6色カラーミキサー（HSL）・iPhone</h3>
+              <p>6つの色域ごとに色相・彩度・輝度を個別に微調整できます。</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/iphone-partial-exposure.webp" width="720" height="1566" alt="STILL iPhone部分露出補正画面：点線の円形範囲の位置と半径を調整する画面">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>部分露出補正・iPhone</h3>
+              <p>位置と半径を動かして境界を滑らかに保ちながら、選んだ範囲の明るさだけを補正します。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="edit-proof">
+          <div class="edit-proof-copy">
+            <h3>編集中の原本比較と書き出し前後</h3>
+            <p>STILLで3区分トーンカーブ・カラーミキサー・部分露出補正を適用して書き出した実際の原本と編集コピーです。編集中に原本と比較でき、画面回転や端末フォームファクター（iPhone・iPad・Duo）切替でも編集値を維持し、原本共有・編集コピー共有・再編集・原本復元に対応します。</p>
+            <div class="spec-figures">
+              <span>原本比較</span>
+              <span>回転時も編集維持</span>
+              <span>原本・コピー共有</span>
+            </div>
+          </div>
+          <div class="before-after-pair" aria-label="STILLの編集前後書き出し結果の比較">
+            <figure class="proof-plate">
+              <div class="proof-thumb">
+                <img loading="lazy" src="/still/assets/edit/before-original.webp" width="439" height="587" alt="STILL編集前の原本写真：窓際のカーテンと木の椅子">
+              </div>
+              <figcaption class="proof-caption">
+                <span>編集前・原本</span>
+                <span>原本維持</span>
+              </figcaption>
+            </figure>
+            <figure class="proof-plate">
+              <div class="proof-thumb">
+                <img loading="lazy" src="/still/assets/edit/after-copy.webp" width="439" height="587" alt="STILL編集後のコピー写真：トーンカーブ・カラーミキサー・部分露出補正を適用した結果">
+              </div>
+              <figcaption class="proof-caption">
+                <span>編集後・コピー</span>
+                <span>編集適用</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sharing-band" id="sharing" aria-labelledby="sharing-title">
+      <div class="shell sharing-split">
+        <div class="sharing-copy">
+          <h2 id="sharing-title">ファイルGPSとカードの場所表記を分けて設定</h2>
+          <p>書き出し時に一時ファイルを作成し、利用者がシステム共有シートで選んだ宛先へ渡します。ファイル内のGPSメタデータと写真カードに印字する場所テキストは別個の設定です。</p>
+          <dl class="mode-list">
+            <div class="mode-item">
+              <dt>共有用コピー（JPEG）</dt>
+              <dd>現在の編集結果をJPEGコピーとして書き出します。原本は残り、ファイル位置メタデータ（GPS）の含有は選択式で初期設定はオフです。</dd>
+            </div>
+            <div class="mode-item">
+              <dt>写真カード（JPEG）</dt>
+              <dd>写真と撮影情報を1枚の画像に仕上げます。<strong>カードの撮影場所表記</strong>と<strong>ファイル位置メタデータ（GPS）</strong>をそれぞれ独立して切り替えられます。</dd>
+            </div>
+            <div class="mode-item">
+              <dt>原本のまま</dt>
+              <dd>元のファイル形式とメタデータをそのまま渡すため、原本ファイルに撮影位置が残る場合があります。</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="export-stage" data-export-stage data-mode="photoCard">
+          <div class="mode-tabs" role="tablist" aria-label="共有方式ごとの位置設定">
+            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="copy" data-summary-label="共有用コピー（JPEG）" data-summary-detail="ファイルGPS選択式（初期オフ）・カード文字なし">共有用コピー</button>
+            <button class="chip" type="button" role="tab" aria-selected="true" tabindex="0" data-mode="photoCard" data-summary-label="写真カード（JPEG）" data-summary-detail="ファイルGPSオフ（選択式）・カード場所表記は別トグル">写真カード</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="original" data-summary-label="原本のまま" data-summary-detail="元の形式を維持・撮影位置が残る場合あり">原本のまま</button>
+          </div>
+          <figure class="export-shot">
+            <img loading="lazy" src="/still/assets/screenshots/ipad-03-card.webp" width="1080" height="1440" alt="STILL iPad写真共有画面：写真カードプレビューと撮影情報表示・撮影場所表示（ファイルGPSとは別）・ファイル位置メタデータ含有の各スイッチ">
+          </figure>
+          <p class="export-summary">
+            <strong data-export-label>写真カード（JPEG）</strong>
+            <span data-export-detail>ファイルGPSオフ（選択式）・カード場所表記は別トグル</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="release-band" id="release" aria-labelledby="release-title">
+      <div class="shell release-grid">
+        <div class="release-head">
+          <h2 id="release-title">iOS公開に向けて準備中です</h2>
+          <p>STILL 0.3.0 (1) リリース候補を準備しています。App Storeリンクは審査と公開が確定次第こちらで案内します。</p>
+          <div class="release-actions">
+            <a class="btn-quiet" href="/still/ja/privacy/">プライバシーポリシー</a>
+            <a class="btn-quiet" href="/still/ja/support/">サポート</a>
+          </div>
+        </div>
+        <dl class="facts-list">
+          <div class="fact-item">
+            <dt>対応端末と言語</dt>
+            <dd>会員登録なしで使える韓国語UIのiPhone・iPad向け写真ギャラリーアプリ（0.3.0）です。</dd>
+          </div>
+          <div class="fact-item">
+            <dt>広告・分析・サーバー・外部SDKなし</dt>
+            <dd>アプリ内に広告・分析ツール・開発者サーバー・外部SDKはなく、写真や利用履歴の収集・追跡を行いません。</dd>
+          </div>
+          <div class="fact-item">
+            <dt>保存構成とiCloud</dt>
+            <dd>タイトル・設定は<code>UserDefaults</code>、編集値・描画はアプリ保存領域に保管し、端末写真の編集・アルバム・お気に入り・削除はシステム写真ライブラリに反映されます。</dd>
+          </div>
+          <div class="fact-item">
+            <dt>お問い合わせ</dt>
+            <dd>Sparkish共通窓口（<code>alarmcrew.support@gmail.com</code>）へご連絡ください。原本写真や撮影位置の添付は不要です。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-footer-wrap">
+    <footer class="shell site-footer">
+      <div class="footer-brand">
+        <a href="/">Sparkish</a>
+        <span>© 2026 Sparkish</span>
+      </div>
+      <nav class="footlinks" aria-label="サポートと法的文書">
+        <a href="/still/ja/support/">サポート</a>
+        <a href="/still/ja/privacy/">プライバシーポリシー</a>
+        <a href="/still/ja/terms/">利用規約</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/still/assets/still.js" defer></script>
+</body>
+</html>

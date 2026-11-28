@@ -37,7 +37,13 @@
     "lookfold/ko/index.html",
     "lookfold/en/index.html",
     "lookfold/ja/index.html",
-    "lookfold/assets/lookfold.css"
+    "lookfold/assets/lookfold.css",
+    "still/index.html",
+    "still/ko/index.html",
+    "still/en/index.html",
+    "still/ja/index.html",
+    "still/assets/still.css",
+    "still/assets/still.js"
   ],
   "staticAssetDirectories": [
     "assets",
@@ -46,7 +52,8 @@
     "alarmcrew/assets",
     "guides/assets",
     "aquatick/android/review/assets",
-    "lookfold/assets"
+    "lookfold/assets",
+    "still/assets"
   ],
   "rootOnlyFiles": [
     "index.html",
