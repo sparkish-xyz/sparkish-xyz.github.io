@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STILL | 방해 없이 머무는 iOS 사진 갤러리</title>
+  <meta name="description" content="원본 비율 그대로 감상하고, 카메라와 초점거리 EXIF로 찾고, 비파괴 편집과 위치 제외 공유를 지원하는 iOS 사진 갤러리 STILL. 출시 준비 중입니다.">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://sparking.win/still/ko/">
+  <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/">
+  <link rel="alternate" hreflang="en" href="https://sparking.win/still/en/">
+  <link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sparking.win/still/ko/">
+  <meta property="og:title" content="STILL | 방해 없이 머무는 iOS 사진 갤러리">
+  <meta property="og:description" content="원본 비율 그대로 감상하고, 촬영 정보로 찾고, 위치를 덜어내어 공유하는 iOS 사진 갤러리 STILL.">
+  <meta property="og:image" content="https://sparking.win/still/assets/app-icon.png">
+  <link rel="icon" href="/still/assets/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/still/assets/app-icon.png">
+  <link rel="stylesheet" href="/still/assets/still.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | 방해 없이 머무는 iOS 사진 갤러리","description":"원본 비율 그대로 감상하고, 카메라와 초점거리 EXIF로 찾고, 비파괴 편집과 위치 제외 공유를 지원하는 iOS 사진 갤러리 STILL.","url":"https://sparking.win/still/ko/","inLanguage":"ko","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS 18.0+ (출시 준비 중)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
+  <script type="module" src="/assets/site-analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+  <div class="masthead-wrap">
+    <header class="shell masthead">
+      <a class="brand" href="/still/ko/" aria-label="STILL 홈"><img src="/still/assets/app-icon-128.webp" width="30" height="30" alt="">STILL</a>
+      <div class="nav-group">
+        <nav class="section-nav" aria-label="페이지 탐색">
+          <a href="#exif-gallery">EXIF 탐색</a>
+          <a href="#sharing">편집과 공유</a>
+        </nav>
+        <nav class="langs" aria-label="페이지 언어">
+          <a href="/still/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+          <a href="/still/en/" hreflang="en" lang="en">English</a>
+          <a href="/still/ja/" hreflang="ja" lang="ja">日本語</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="shell hero">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>방해 없이 머무는</span><span>나만의 사진 보관함.</span></h1>
+          <p class="lead">원본 비율 그대로 감상하고, 카메라와 렌즈 정보로 찾고, 위치를 덜어내어 공유하는 iOS 사진 갤러리입니다.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#exif-gallery">기능 살펴보기</a>
+            <a class="btn-quiet" href="#release">출시 준비 현황</a>
+          </div>
+        </div>
+        <figure class="hero-stage">
+          <div class="diptych">
+            <div class="plate-frame">
+              <img src="/still/assets/sample/sparks-lake.webp" width="439" height="587" alt="설산과 전나무 숲이 호수에 비친 Sparks Lake 샘플 사진" fetchpriority="high">
+              <div class="plate-scrim">
+                <div class="plate-meta-left">
+                  <span class="plate-camera">SONY ILCE-7M2</span>
+                  <span class="plate-title">고요가 머무는 곳</span>
+                </div>
+                <div class="plate-exif" aria-label="촬영 EXIF 정보">
+                  <span class="exif-val">24 mm</span>
+                  <span class="exif-val exif-val--muted">f / 2.8</span>
+                  <span class="exif-val exif-val--muted">1 / 500 s</span>
+                  <span class="exif-val exif-val--muted">ISO 64</span>
+                </div>
+              </div>
+            </div>
+            <div class="plate-frame">
+              <img src="/still/assets/sample/cascade-mist.webp" width="439" height="587" alt="산 능선 사이로 아침 안개가 번지는 Cascade Range 샘플 사진">
+              <div class="plate-scrim">
+                <div class="plate-meta-left">
+                  <span class="plate-camera">iPhone 16 Pro</span>
+                  <span class="plate-title">안개의 결</span>
+                </div>
+                <div class="plate-exif" aria-label="촬영 EXIF 정보">
+                  <span class="exif-val">48 mm</span>
+                  <span class="exif-val exif-val--muted">f / 1.78</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="stage-caption">
+            <span>STILL 내장 샘플 보관함 사진</span>
+            <span>iOS 출시 준비 중</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="gallery-band" id="exif-gallery" aria-labelledby="exif-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="exif-title">카메라와 초점거리로 다시 꺼내 보는 사진</h2>
+          <p>사진 탭의 조합 필터, 앨범 탭의 촬영 정보별 모아보기, 검색 탭의 EXIF 칩으로 기종과 렌즈, 조리개, ISO별 사진을 바로 모읍니다. 없는 촬영 정보는 추정하지 않고 ‘정보 없음’으로 표시합니다.</p>
+        </header>
+        <div class="filter-bar">
+          <div class="filter-chips" role="group" aria-label="샘플 사진 EXIF 필터" data-exif-filters>
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 보기</button>
+            <button class="chip" type="button" data-filter="sony" aria-pressed="false">SONY ILCE-7M2</button>
+            <button class="chip" type="button" data-filter="iphone" aria-pressed="false">iPhone 16 Pro</button>
+            <button class="chip" type="button" data-filter="fuji" aria-pressed="false">FUJIFILM X100VI</button>
+            <button class="chip" type="button" data-filter="24mm" aria-pressed="false">24 mm</button>
+            <button class="chip" type="button" data-filter="raw" aria-pressed="false">RAW</button>
+          </div>
+          <p class="filter-status" role="status" data-exif-status data-template="샘플 {n} / {total}장">샘플 6 / 6장</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card" data-exif-card data-tags="sony 24mm raw">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/sparks-lake.webp" width="439" height="587" alt="Sparks Lake 호수 반영 샘플 사진">
+              <span class="media-flag">RAW</span>
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">고요가 머무는 곳</h3>
+              <ul class="exif-strip" aria-label="EXIF 정보">
+                <li>SONY ILCE-7M2</li>
+                <li>24 mm</li>
+                <li>f / 2.8</li>
+                <li>ISO 64</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="iphone 48mm">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/cascade-mist.webp" width="439" height="587" alt="안개 낀 Cascade Range 산맥 샘플 사진">
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">안개의 결</h3>
+              <ul class="exif-strip" aria-label="EXIF 정보">
+                <li>iPhone 16 Pro</li>
+                <li>48 mm</li>
+                <li>f / 1.78</li>
+                <li>ISO 80</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="iphone 24mm live">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/bend-forest.webp" width="439" height="587" alt="햇빛이 드는 Bend 숲길 샘플 사진">
+              <span class="media-flag">LIVE</span>
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">초록 사이로</h3>
+              <ul class="exif-strip" aria-label="EXIF 정보">
+                <li>iPhone 16 Pro</li>
+                <li>24 mm</li>
+                <li>f / 1.78</li>
+                <li>ISO 100</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="iphone 24mm">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/pacific-coast.webp" width="439" height="587" alt="Pacific Coast 해안 절벽 샘플 사진">
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">파도가 남긴 선</h3>
+              <ul class="exif-strip" aria-label="EXIF 정보">
+                <li>iPhone 16 Pro</li>
+                <li>24 mm</li>
+                <li>f / 1.78</li>
+                <li>ISO 64</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="fuji 35mm">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/seoul-light.webp" width="439" height="587" alt="커튼 너머 오후 햇살이 드는 서울 실내 의자 샘플 사진">
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">오후 네 시의 빛</h3>
+              <ul class="exif-strip" aria-label="EXIF 정보">
+                <li>FUJIFILM X100VI</li>
+                <li>35 mm</li>
+                <li>f / 2.0</li>
+                <li>ISO 200</li>
+              </ul>
+            </div>
+          </article>
+          <article class="contact-card" data-exif-card data-tags="sony 24mm raw">
+            <div class="contact-thumb">
+              <img loading="lazy" src="/still/assets/sample/sand-dunes.webp" width="439" height="587" alt="바람결이 남은 Great Sand Dunes 모래 능선 샘플 사진">
+              <span class="media-flag">RAW</span>
+            </div>
+            <div class="contact-meta">
+              <h3 class="contact-title">모래의 시간</h3>
+              <ul class="exif-strip" aria-label="EXIF 정보">
+                <li>SONY ILCE-7M2</li>
+                <li>24 mm</li>
+                <li>f / 2.8</li>
+                <li>ISO 64</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft-band" id="craft" aria-labelledby="craft-title">
+      <div class="shell craft-layout">
+        <div class="craft-intro">
+          <h2 id="craft-title">감상부터 비파괴 편집까지 한 흐름으로</h2>
+          <p>사진 보관함을 복제하지 않고 iPhone 사진 앱과 함께 동작합니다. 필요할 때만 열리고, 언제든 원본으로 되돌릴 수 있습니다.</p>
+        </div>
+        <ol class="spec-rows">
+          <li class="spec-row">
+            <h3>원본 비율 감상과 슬라이드쇼</h3>
+            <div class="spec-row-body">
+              <p>사진을 자르지 않고 원본 구도 그대로 보여주는 것이 기본입니다. 화면 채움 전환, 한 번의 탭으로 UI 숨기기, 3초, 5초, 8초 간격의 천천히 감상 모드를 지원합니다.</p>
+              <div class="spec-figures">
+                <span>원본 비율 기본</span>
+                <span>3s / 5s / 8s</span>
+              </div>
+            </div>
+          </li>
+          <li class="spec-row">
+            <h3>16가지 조절과 10가지 필터</h3>
+            <div class="spec-row-body">
+              <p>CoreImage 기반 비파괴 스튜디오에서 노출, 휘도, 하이라이트, 그림자, 블랙 포인트, 생동감, 색온도, 10가지 비율 자르기와 원근 보정, PencilKit 마크업까지 조절하고 언제든 원본으로 복원합니다.</p>
+              <div class="spec-figures">
+                <span>16 조절 항목</span>
+                <span>10 필터 프리셋</span>
+                <span>PencilKit 마크업</span>
+              </div>
+            </div>
+          </li>
+          <li class="spec-row">
+            <h3>원본을 복제하지 않는 앨범 정리</h3>
+            <div class="spec-row-body">
+              <p>iPhone 사진 보관함을 직접 참조해 앨범에 담아도 파일이 중복 저장되지 않습니다. 앨범 제외와 보관함 삭제를 명확히 나누고, 선택한 사진만 연결하거나 샘플 보관함으로 먼저 체험할 수 있습니다.</p>
+              <div class="spec-figures">
+                <span>PhotoKit 직접 연동</span>
+                <span>제한된 접근 지원</span>
+              </div>
+            </div>
+          </li>
+          <li class="spec-row">
+            <h3>온디바이스 사진 이름과 한 줄 설명</h3>
+            <div class="spec-row-body">
+              <p>원본 파일명을 건드리지 않고 STILL 안에서 사진 이름과 한 줄 설명을 기록합니다. Apple Intelligence를 지원하는 iOS 26 이상 기기에서는 사진과 촬영 정보를 기기 안에서 분석해 이름을 제안합니다.</p>
+              <div class="spec-figures">
+                <span>Apple Foundation Models</span>
+                <span>온디바이스 처리</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sharing-band" id="sharing" aria-labelledby="sharing-title">
+      <div class="shell sharing-split">
+        <div class="sharing-copy">
+          <h2 id="sharing-title">공유하기 전에, 위치부터 확인합니다</h2>
+          <p>공유 시트를 열기 전에 실제 내보낼 모습을 미리 확인합니다. 사본과 사진 카드는 기본적으로 파일의 GPS 위치 메타데이터를 제외합니다.</p>
+          <dl class="mode-list">
+            <div class="mode-item">
+              <dt>공유용 사본 (기본)</dt>
+              <dd>현재 편집 결과를 JPEG 사본으로 내보냅니다. 원본은 바뀌지 않으며, 위치 메타데이터는 기본 꺼짐 상태입니다.</dd>
+            </div>
+            <div class="mode-item">
+              <dt>사진 카드</dt>
+              <dd>카메라 기종, 제목, 날짜와 모노스페이스 EXIF를 사진 하단에 담아 한 장으로 만듭니다. 카드 촬영 정보, 카드 장소 표기, 파일 GPS를 각각 끄고 켤 수 있습니다.</dd>
+            </div>
+            <div class="mode-item">
+              <dt>원본 그대로</dt>
+              <dd>원본 형식과 저장된 메타데이터를 유지합니다. 위치가 포함될 수 있음을 미리 알리고, 위치를 제외한 사본으로 바로 전환할 수 있습니다.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="export-stage" data-export-stage data-mode="photoCard">
+          <div class="mode-tabs" role="tablist" aria-label="공유 방식 미리보기">
+            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="copy" data-summary-label="공유용 사본" data-summary-detail="JPEG, 현재 편집본, GPS 위치 제외">공유용 사본</button>
+            <button class="chip" type="button" role="tab" aria-selected="true" tabindex="0" data-mode="photoCard" data-summary-label="사진 카드" data-summary-detail="JPEG, 촬영 정보 표기, 파일 GPS 제외">사진 카드</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="original" data-summary-label="원본 그대로" data-summary-detail="원본 형식 유지, 저장된 메타데이터 포함">원본 그대로</button>
+          </div>
+          <figure class="export-preview">
+            <img loading="lazy" src="/still/assets/sample/seoul-light.webp" width="439" height="587" alt="사진 카드 미리보기 예시: 오후 네 시의 빛 샘플 사진">
+            <div class="plate-scrim" aria-hidden="true">
+              <div class="plate-meta-left">
+                <span class="plate-camera">SHOT ON FUJIFILM X100VI</span>
+                <span class="plate-title">오후 네 시의 빛</span>
+              </div>
+              <div class="plate-exif">
+                <span class="exif-val">35 mm</span>
+                <span class="exif-val exif-val--muted">f / 2.0</span>
+                <span class="exif-val exif-val--muted">1 / 250 s</span>
+                <span class="exif-val exif-val--muted">ISO 200</span>
+              </div>
+            </div>
+          </figure>
+          <p class="export-summary">
+            <strong data-export-label>사진 카드</strong>
+            <span data-export-detail>JPEG, 촬영 정보 표기, 파일 GPS 제외</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="release-band" id="release" aria-labelledby="release-title">
+      <div class="shell release-grid">
+        <div class="release-head">
+          <h2 id="release-title">출시를 준비하고 있습니다</h2>
+          <p>STILL은 현재 iOS 출시 후보를 정리하고 있습니다. App Store 링크는 심사와 공개 일정이 확정된 뒤 이 페이지에 안내합니다.</p>
+          <div class="release-actions">
+            <a class="btn-quiet" href="/still/ko/privacy/">개인정보 처리방침</a>
+            <a class="btn-quiet" href="/still/ko/support/">고객지원 안내</a>
+          </div>
+        </div>
+        <dl class="facts-list">
+          <div class="fact-item">
+            <dt>지원 환경</dt>
+            <dd>iPhone 및 iPad용 iOS 18.0 이상 기준으로 개발 중입니다. Apple Intelligence 온디바이스 이름 추천은 지원 기기와 iOS 26 이상에서 동작합니다.</dd>
+          </div>
+          <div class="fact-item">
+            <dt>계정과 데이터</dt>
+            <dd>확인된 앱 소스(0.3.0) 기준 계정이나 로그인 없이 기기 보관함만 사용합니다. 최종 출시 빌드의 데이터 처리는 개인정보 처리방침에 반영합니다.</dd>
+          </div>
+          <div class="fact-item">
+            <dt>접근성</dt>
+            <dd>iOS 글자 크기(Dynamic Type), 동작 줄이기 설정을 따르며, 앱 설정에서 글래스 배경의 투명도 줄이기를 직접 켤 수 있습니다.</dd>
+          </div>
+          <div class="fact-item">
+            <dt>화면과 언어 안내</dt>
+            <dd>이 페이지의 사진은 STILL 내장 샘플 보관함 사진입니다. 현재 확인된 앱 UI는 한국어이며, 출시 후 실제 앱 화면과 최종 아이콘으로 갱신됩니다.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-footer-wrap">
+    <footer class="shell site-footer">
+      <div class="footer-brand">
+        <a href="/">Sparkish</a>
+        <span>© 2026 Sparkish</span>
+      </div>
+      <nav class="footlinks" aria-label="지원 및 법적 문서">
+        <a href="/still/ko/support/">고객지원</a>
+        <a href="/still/ko/privacy/">개인정보 처리방침</a>
+        <a href="/still/ko/terms/">이용약관</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/still/assets/still.js" defer></script>
+</body>
+</html>

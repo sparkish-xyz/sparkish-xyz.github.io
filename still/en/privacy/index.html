@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="STILL Privacy Policy — Help, privacy, and terms for each Sparkish app.">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>STILL Privacy Policy | Sparkish</title>
+  <link rel="canonical" href="https://sparking.win/still/en/privacy/">
+  <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/privacy/">
+  <link rel="alternate" hreflang="en" href="https://sparking.win/still/en/privacy/">
+  <link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="STILL Privacy Policy | Sparkish">
+  <meta property="og:description" content="STILL Privacy Policy — Help, privacy, and terms for each Sparkish app.">
+  <meta property="og:url" content="https://sparking.win/still/en/privacy/">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/legal/assets/legal.css">
+</head>
+<body data-app="still">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="/">Sparkish<span aria-hidden="true">.</span></a>
+    <a class="hub-link" href="/legal/">Support & Legal</a>
+  </header>
+  <main id="main" class="shell document-layout">
+    <aside class="document-sidebar">
+      <a class="product-link" href="/still/en/"><img src="/still/assets/app-icon.png" width="40" height="40" alt=""><span>STILL</span></a>
+      <nav class="document-nav" aria-label="Documents"><a href="/still/en/support/">Support</a><a href="/still/en/privacy/" aria-current="page">Privacy Policy</a><a href="/still/en/terms/">Terms of Use</a></nav>
+      <nav class="desktop-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#section-1">Scope and pre-release notice</a></li><li><a href="#section-2">No account and on-device storage</a></li><li><a href="#section-3">Photo Library access and iCloud Photos</a></li><li><a href="#section-4">EXIF metadata and location-stripped sharing</a></li><li><a href="#section-5">On-device title suggestions</a></li><li><a href="#section-6">Third-party SDKs and tracking</a></li><li><a href="#section-7">Your controls and data deletion</a></li><li><a href="#section-8">This website</a></li><li><a href="#section-9">Contact</a></li></ul></nav>
+      <details class="table-of-contents"><summary>On this page</summary><ul><li><a href="#section-1">Scope and pre-release notice</a></li><li><a href="#section-2">No account and on-device storage</a></li><li><a href="#section-3">Photo Library access and iCloud Photos</a></li><li><a href="#section-4">EXIF metadata and location-stripped sharing</a></li><li><a href="#section-5">On-device title suggestions</a></li><li><a href="#section-6">Third-party SDKs and tracking</a></li><li><a href="#section-7">Your controls and data deletion</a></li><li><a href="#section-8">This website</a></li><li><a href="#section-9">Contact</a></li></ul></details>
+    </aside>
+    <div class="document-main">
+      <header class="document-heading">
+        <a class="back-link" href="/still/en/">← Back to the app</a>
+        <p class="eyebrow">STILL</p>
+        <h1>Privacy Policy</h1>
+<nav class="language-links" aria-label="Document language"><a href="/still/ko/privacy/" lang="ko" hreflang="ko">한국어</a><a href="/still/en/privacy/" lang="en" hreflang="en" aria-current="page">English</a><a href="/still/ja/privacy/" lang="ja" hreflang="ja">日本語</a></nav>
+      </header>
+      <article class="document-body" lang="en" aria-label="Privacy Policy"><h2 id="section-1">Scope and pre-release notice</h2>
+<p>Service operator: Byunghak Ko (Sparkish). Prepared on: 2026-11-28.</p>
+<p>This notice describes data handling verified in the pre-release STILL iOS app codebase (source version 0.3.0). STILL is not yet publicly released on the App Store. If final release-candidate verification introduces any changes to data handling or integrated services, this policy will be updated prior to public launch.</p>
+<h2 id="section-2">No account and on-device storage</h2>
+<p>In the inspected source build, STILL requires no account, sign-in, or profile and operates no proprietary STILL server. App preferences and custom photo titles or captions are stored locally in <code>UserDefaults</code> on your device, and non-destructive adjustment recipes and PencilKit markup data are stored locally in the app’s <code>Application Support</code> directory.</p>
+<h2 id="section-3">Photo Library access and iCloud Photos</h2>
+<p>STILL requests iOS Photo Library permissions (read/write and add) to display your device library, organize albums, save non-destructive edits, or delete photos upon your confirmation. STILL supports Full Access, Limited Selected Photos Access, or exploring the bundled 12-photo Sample Library without granting library permission.</p>
+<p>Adding photos to albums references Apple Photos directly without duplicating original files. Deleting photos in STILL deletes them from your system Photo Library, which also syncs across your Apple devices if iCloud Photos is enabled. Recovery of deleted photos is handled through Apple Photos’ Recently Deleted album. When downloading remote originals stored in iCloud Photos, STILL uses Apple’s system PhotoKit APIs.</p>
+<h2 id="section-4">EXIF metadata and location-stripped sharing</h2>
+<p>STILL reads genuine EXIF metadata (camera model, focal length, aperture, shutter speed, ISO, and dimensions) locally via Apple ImageIO without uploading photos to an external server.</p>
+<p>When sharing, the default Share Copy mode and Photo Card mode exclude embedded GPS location metadata from the exported JPEG file by default. Location metadata is included only when you explicitly turn it on or choose Original mode. Temporary export files are handed to the iOS system share sheet, after which shared copies are governed by the recipient app or service.</p>
+<h2 id="section-5">On-device title suggestions</h2>
+<p>On compatible iOS 26+ devices with Apple Intelligence enabled, requesting optional photo title suggestions analyzes the photo and its metadata locally using Apple’s Vision framework and Foundation Models (<code>SystemLanguageModel</code>). In the inspected build, photos are not uploaded to external AI servers.</p>
+<h2 id="section-6">Third-party SDKs and tracking</h2>
+<p>The inspected STILL source codebase (0.3.0) includes no third-party analytics, crash-reporting, advertising, or payment SDKs, and STILL does not sell personal data or track users across apps. If any analytics, diagnostics, or purchase services are added in the final release candidate, they will be disclosed here before release.</p>
+<h2 id="section-7">Your controls and data deletion</h2>
+<p>You can reset custom titles inside STILL, revert edits to original at any time, change or revoke Photo Library access in iOS Settings, or delete the app to remove app-local preferences, titles, and saved adjustment files. Photos and albums stored in Apple Photos remain managed through iOS Photos and your iCloud settings.</p>
+<h2 id="section-8">This website</h2>
+<p>Sparkish product landing pages (<code>/still/ko/</code>, <code>/still/en/</code>, <code>/still/ja/</code>) use Firebase Analytics to measure page views. Support, privacy, and terms document pages do not load analytics scripts, and this website does not accept photo uploads, sign-ins, or payments.</p>
+<h2 id="section-9">Contact</h2>
+<p>For privacy questions, contact Sparkish’s common support address at <a href="mailto:alarmcrew.support@gmail.com">alarmcrew.support@gmail.com</a>. Any dedicated STILL contact details or final release notices will be updated here once confirmed.</p></article>
+      <a class="back-link document-end" href="/still/en/">← STILL · Back to the app</a>
+    </div>
+  </main>
+  <footer class="site-footer shell"><span>© 2026 Sparkish</span><nav class="footer-links" aria-label="STILL Documents"><a href="/still/en/support/">Support</a><a href="/still/en/privacy/" aria-current="page">Privacy Policy</a><a href="/still/en/terms/">Terms of Use</a><a href="/legal/">All app documents</a></nav></footer>
+</body>
+</html>

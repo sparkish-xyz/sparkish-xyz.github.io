@@ -1,0 +1,91 @@
+{
+  "product": "STILL",
+  "sourceRepository": "still-galleary",
+  "sourceCommit": "167702a",
+  "sourceVersion": "0.3.0 (1)",
+  "updatedAt": "2026-11-28",
+  "releaseStatus": "in-preparation",
+  "pendingAssets": [
+    "Official iOS AppIcon (1024x1024) once added to AppIcon.appiconset",
+    "Official release-candidate iOS simulator/device screenshots once finalized by iOS release worker"
+  ],
+  "sources": {
+    "sample/sparks-lake.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/Assets.xcassets/still_photo_0.imageset/still_photo_0.jpg",
+      "sourceCommit": "167702a",
+      "source_sha256": "6c5b0bbbc65fad3836e021f7586713ed56b15ddd0e7b8bd14cc6ea6b55c5be3c",
+      "sha256": "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
+      "width": 439,
+      "height": 587,
+      "description": "Sparks Lake, Oregon — mountain reflection",
+      "note": "Bundled sample photograph from STILL iOS DesignSystem asset catalog; converted to WebP without cropping."
+    },
+    "sample/cascade-mist.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/Assets.xcassets/still_photo_1.imageset/still_photo_1.jpg",
+      "sourceCommit": "167702a",
+      "source_sha256": "a0cacfbda3192920ca9536ab39a4d6c7ed368bcab359119a94021849b08ec8ae",
+      "sha256": "1a3050b5ecdf87f72868862bf396c309882d62ab0efa90836d5ae0b92c38cf83",
+      "width": 439,
+      "height": 587,
+      "description": "Cascade Range, Oregon — misty mountain ridges",
+      "note": "Bundled sample photograph from STILL iOS DesignSystem asset catalog; converted to WebP without cropping."
+    },
+    "sample/seoul-light.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/Assets.xcassets/still_photo_2.imageset/still_photo_2.jpg",
+      "sourceCommit": "167702a",
+      "source_sha256": "6ba9a761cded2fababfb3744a479b523129f27b8eda7c703f230a3d88f513fa8",
+      "sha256": "0500497f0739d8d13867e0a486a4584e93e08eae25c6600d15054233fbdc79d1",
+      "width": 439,
+      "height": 587,
+      "description": "Seoul — afternoon light through sheer curtain on wooden chair",
+      "note": "Bundled sample photograph from STILL iOS DesignSystem asset catalog; converted to WebP without cropping."
+    },
+    "sample/sand-dunes.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/Assets.xcassets/still_photo_3.imageset/still_photo_3.jpg",
+      "sourceCommit": "167702a",
+      "source_sha256": "1d31d04eb74d8f100d3e6e6120528df3aa190b03a8f8d87c94851b14717893c1",
+      "sha256": "cbc9777c85f0b3756cb878e31b1928b195b12f55dd4a0e595deb549bf61136b3",
+      "width": 439,
+      "height": 587,
+      "description": "Great Sand Dunes — sculpted sand dune shadows",
+      "note": "Bundled sample photograph from STILL iOS DesignSystem asset catalog; converted to WebP without cropping."
+    },
+    "sample/pacific-coast.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/Assets.xcassets/still_photo_4.imageset/still_photo_4.jpg",
+      "sourceCommit": "167702a",
+      "source_sha256": "50dc799a3bf9b2979704b88dd96c137a055c6c0107245ccbba270555f6a17a5a",
+      "sha256": "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+      "width": 439,
+      "height": 587,
+      "description": "Pacific Coast — rocky coastal cliff over blue ocean",
+      "note": "Bundled sample photograph from STILL iOS DesignSystem asset catalog; converted to WebP without cropping."
+    },
+    "sample/bend-forest.webp": {
+      "source": "Projects/Shared/DesignSystem/Resources/Assets.xcassets/still_photo_5.imageset/still_photo_5.jpg",
+      "sourceCommit": "167702a",
+      "source_sha256": "d4acf15049c2d77deef4a606926f81fdd39d3ec53d5d9987f0bbac3e567bc873",
+      "sha256": "750cff9d87911940f3e7bc8b4a5e100d4baa021d7e7901703fb0d32c4de30cd9",
+      "width": 439,
+      "height": 587,
+      "description": "Bend, Oregon — sunlit path through mossy forest",
+      "note": "Bundled sample photograph from STILL iOS DesignSystem asset catalog; converted to WebP without cropping."
+    },
+    "app-icon.png": {
+      "source": "generated-placeholder-emblem",
+      "status": "temporary-web-emblem-awaiting-official-ios-appicon",
+      "sha256": "ce4953542a5f517e29d76764f9a422e824d18584dba8e32c5004843578c3016a",
+      "width": 1024,
+      "height": 1024,
+      "paletteSource": "Projects/Shared/DesignSystem/Sources/StillTokens.swift (commit 167702a)",
+      "note": "STILL iOS AppIcon.appiconset in commit 167702a contains only Contents.json with no image asset. Replace byte-for-byte once the official iOS release AppIcon is finalized."
+    },
+    "app-icon-128.webp": {
+      "source": "still/assets/app-icon.png",
+      "status": "temporary-web-emblem-awaiting-official-ios-appicon",
+      "sha256": "a30daba3eb2fc990198d9f1baf1e69ef10f4d04aed85031a0f59dd0b215284c1",
+      "width": 128,
+      "height": 128,
+      "note": "128x128 WebP derivative of temporary STILL web emblem for Sparkish hub and navigation."
+    }
+  }
+}

@@ -277,6 +277,66 @@
           }
         }
       }
+    },
+    "still": {
+      "name": "STILL",
+      "icon": "/still/assets/app-icon.png",
+      "defaultLanguage": "en",
+      "landings": {
+        "ko": "/still/ko/",
+        "en": "/still/en/",
+        "ja": "/still/ja/"
+      },
+      "documents": {
+        "support": {
+          "locales": {
+            "ko": {
+              "content": "still/support-ko.html",
+              "title": "고객지원"
+            },
+            "en": {
+              "content": "still/support-en.html",
+              "title": "Support"
+            },
+            "ja": {
+              "content": "still/support-ja.html",
+              "title": "サポート"
+            }
+          }
+        },
+        "privacy": {
+          "locales": {
+            "ko": {
+              "content": "still/privacy-ko.html",
+              "title": "개인정보 처리방침"
+            },
+            "en": {
+              "content": "still/privacy-en.html",
+              "title": "Privacy Policy"
+            },
+            "ja": {
+              "content": "still/privacy-ja.html",
+              "title": "プライバシーポリシー"
+            }
+          }
+        },
+        "terms": {
+          "locales": {
+            "ko": {
+              "content": "still/terms-ko.html",
+              "title": "이용약관"
+            },
+            "en": {
+              "content": "still/terms-en.html",
+              "title": "Terms of Use"
+            },
+            "ja": {
+              "content": "still/terms-ja.html",
+              "title": "利用規約"
+            }
+          }
+        }
+      }
     }
   }
 }

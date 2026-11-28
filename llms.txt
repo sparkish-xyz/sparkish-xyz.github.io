@@ -1,6 +1,6 @@
 # Sparkish
 
-> Sparkish makes playful apps for everyday habits: AquaTick, a cat-themed hydration tracker; KINETTO, a running app where real runs grow an anonymous Crew; AlarmCrew, an alarm app for shared mornings with friends; and Lookfold, a wardrobe and outfit journal in preparation.
+> Sparkish makes playful apps for everyday habits: AquaTick, a cat-themed hydration tracker; KINETTO, a running app where real runs grow an anonymous Crew; AlarmCrew, an alarm app for shared mornings with friends; Lookfold, a wardrobe and outfit journal in preparation; and STILL, a quiet dark-canvas iOS photo gallery in preparation.
 
 Localized landing pages provide product information in English, Korean and Japanese. Product guides below explain supported features and their limits.
 
@@ -51,6 +51,16 @@ Choose owned clothing, combine pieces, optionally request an AI fitting, confirm
 - [한국어](https://sparking.win/lookfold/ko/), [English](https://sparking.win/lookfold/en/), [日本語](https://sparking.win/lookfold/ja/)
 - [Support](https://sparking.win/lookfold/en/support/), [Privacy Policy](https://sparking.win/lookfold/en/privacy/), [Terms of Use](https://sparking.win/lookfold/en/terms/). The same documents are available in Korean and Japanese. Contact: alarmcrew.support@gmail.com.
 
+## STILL — Quiet iOS Photo Gallery
+
+STILL is an iOS photo gallery app (iPhone and iPad, iOS 18.0+) currently in release preparation; it is not yet publicly available on the App Store. Product facts checked November 28, 2026 against source commit 167702a (version 0.3.0): dark-canvas original-ratio viewing with optional fill-screen and 3s/5s/8s cross-dissolve slideshow, composable EXIF filtering and smart collections (camera category, model, focal length, aperture, ISO) without fabricating missing fields, CoreImage non-destructive editing (16 adjustments, 10 filter presets, 10 crop ratios, perspective correction, PencilKit markup) with revert to original, privacy-first sharing (Share Copy and Photo Card strip GPS location metadata by default; Original mode warns when metadata is kept), and on-device photo title suggestions using Apple Vision and Foundation Models on compatible iOS 26+ devices with Apple Intelligence enabled.
+
+In the inspected source build (0.3.0), STILL requires no account or login, references Apple Photos directly without duplicating files, supports Limited Selected Photos access and a bundled 12-photo Sample Library, and contains no third-party analytics, ads, or payment SDKs. Final release-candidate privacy disclosures, official App Icon, localized screenshots, and App Store URL will be confirmed before public launch.
+
+- [STILL language selection](https://sparking.win/still/)
+- [한국어](https://sparking.win/still/ko/), [English](https://sparking.win/still/en/), [日本語](https://sparking.win/still/ja/)
+- [Support](https://sparking.win/still/en/support/), [Privacy Policy](https://sparking.win/still/en/privacy/), [Terms of Use](https://sparking.win/still/en/terms/). The same documents are available in Korean and Japanese. Common Sparkish support contact: alarmcrew.support@gmail.com.
+
 ## Product guides
 
 - [Apple Watch에서 물 마신 양 기록하기](https://sparking.win/aquatick/ko/guides/apple-watch/): AquaTick으로 Apple Watch에서 물 섭취량을 기록하는 방법. 지원 OS, 별도의 6개 컵 배치, 빠른 기록과 진행률 표시의 차이를 확인하세요.
@@ -62,7 +72,7 @@ Choose owned clothing, combine pieces, optionally request an AI fitting, confirm
 
 ## Site Index
 
-- [Sparkish app catalog](https://sparking.win/): Root page listing AquaTick, KINETTO, AlarmCrew and Lookfold.
+- [Sparkish app catalog](https://sparking.win/): Root page listing AquaTick, KINETTO, AlarmCrew, Lookfold, and STILL.
 - [Sitemap](https://sparking.win/sitemap.xml): Canonical site routes and language alternates.
 - [Robots policy](https://sparking.win/robots.txt): Crawl policy and sitemap location.
 

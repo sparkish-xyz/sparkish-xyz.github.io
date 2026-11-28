@@ -65,7 +65,16 @@
     "lookfold/ja/privacy/index.html",
     "lookfold/ko/terms/index.html",
     "lookfold/en/terms/index.html",
-    "lookfold/ja/terms/index.html"
+    "lookfold/ja/terms/index.html",
+    "still/ko/support/index.html",
+    "still/en/support/index.html",
+    "still/ja/support/index.html",
+    "still/ko/privacy/index.html",
+    "still/en/privacy/index.html",
+    "still/ja/privacy/index.html",
+    "still/ko/terms/index.html",
+    "still/en/terms/index.html",
+    "still/ja/terms/index.html"
   ],
   "guides": [
     "aquatick/ko/guides/apple-watch/index.html",
@@ -84,5 +93,11 @@
     "lookfold/ko/index.html",
     "lookfold/en/index.html",
     "lookfold/ja/index.html"
+  ],
+  "still": [
+    "still/index.html",
+    "still/ko/index.html",
+    "still/en/index.html",
+    "still/ja/index.html"
   ]
 }

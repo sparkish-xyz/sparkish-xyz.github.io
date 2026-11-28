@@ -43,12 +43,12 @@ async function mockFirebase(page: Page, options: { supported?: boolean; blocked?
 }
 
 test('all product landing pages load analytics; redirects and documents do not', async ({ request }) => {
-  const landings = ['/', '/aquatick/ko/', '/aquatick/en/', '/aquatick/ja/', '/alarmcrew/', '/alarmcrew/en/', '/alarmcrew/ja/', '/kinetto/', '/kinetto/ko/', '/kinetto/ja/', '/lookfold/ko/', '/lookfold/en/', '/lookfold/ja/'];
+  const landings = ['/', '/aquatick/ko/', '/aquatick/en/', '/aquatick/ja/', '/alarmcrew/', '/alarmcrew/en/', '/alarmcrew/ja/', '/kinetto/', '/kinetto/ko/', '/kinetto/ja/', '/lookfold/ko/', '/lookfold/en/', '/lookfold/ja/', '/still/ko/', '/still/en/', '/still/ja/'];
   for (const path of landings) {
     const html = await (await request.get(path)).text();
     expect(html.match(/<script type="module" src="\/assets\/site-analytics.js"><\/script>/g), path).toHaveLength(1);
   }
-  for (const path of ['/aquatick/', '/lookfold/', '/lookfold/en/privacy/', '/ko/', '/en/', '/ja/', '/legal/', '/kinetto/privacy/']) {
+  for (const path of ['/aquatick/', '/lookfold/', '/lookfold/en/privacy/', '/still/', '/still/en/privacy/', '/ko/', '/en/', '/ja/', '/legal/', '/kinetto/privacy/']) {
     expect(await (await request.get(path)).text(), path).not.toContain('/assets/site-analytics.js');
   }
 });

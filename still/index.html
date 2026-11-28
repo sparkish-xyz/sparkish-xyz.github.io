@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STILL | Quiet iOS Photo Gallery</title>
+  <meta name="description" content="A calm dark-canvas photo gallery for iOS with EXIF filtering, non-destructive editing, and privacy-first sharing. Choose your language.">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://sparking.win/still/">
+  <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/">
+  <link rel="alternate" hreflang="en" href="https://sparking.win/still/en/">
+  <link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sparking.win/still/">
+  <meta property="og:title" content="STILL | Quiet iOS Photo Gallery">
+  <meta property="og:description" content="A calm dark-canvas photo gallery for iOS with EXIF filtering, non-destructive editing, and privacy-first sharing.">
+  <meta property="og:image" content="https://sparking.win/still/assets/app-icon.png">
+  <link rel="icon" href="/still/assets/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/still/assets/app-icon.png">
+  <link rel="stylesheet" href="/still/assets/still.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | Quiet iOS Photo Gallery","description":"A calm dark-canvas photo gallery for iOS with EXIF filtering, non-destructive editing, and privacy-first sharing. Choose your language.","url":"https://sparking.win/still/","inLanguage":"en","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS 18.0+ (in preparation)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
+</head>
+<body>
+  <div class="masthead-wrap">
+    <header class="shell masthead">
+      <a class="brand" href="/" aria-label="Sparkish home"><img src="/still/assets/app-icon-128.webp" width="30" height="30" alt="">Sparkish</a>
+      <span class="filter-status">In preparation</span>
+    </header>
+  </div>
+  <main class="shell language-cover">
+    <div class="cover-inner">
+      <h1>STILL</h1>
+      <p>A quiet dark-canvas photo gallery for iPhone and iPad. View photos in their original aspect ratio, browse by EXIF metadata, edit non-destructively, and share with location control. Currently preparing for iOS release.</p>
+      <nav class="cover-langs" aria-label="Choose your language">
+        <a class="btn-quiet" href="/still/ko/" hreflang="ko" lang="ko">한국어</a>
+        <a class="btn-quiet" href="/still/en/" hreflang="en" lang="en">English</a>
+        <a class="btn-quiet" href="/still/ja/" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+    </div>
+  </main>
+  <script>
+    // Direct locale URLs stay in their chosen language. This cover works without scripts.
+    const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+    const locale = languages
+      .map((tag) => (tag || '').toLowerCase().split('-')[0])
+      .find((lang) => ['ko', 'en', 'ja'].includes(lang)) || 'en';
+    location.replace('/still/' + locale + '/' + location.search + location.hash);
+  </script>
+</body>
+</html>

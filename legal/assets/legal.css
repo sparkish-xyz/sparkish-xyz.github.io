@@ -14,6 +14,7 @@
 [data-app="aquatick"] { --accent: var(--color-accent-strong); --accent-wash: var(--color-blue-soft); }
 [data-app="kinetto"] { --accent: oklch(40% 0.12 150); --accent-wash: var(--hub-light); }
 [data-app="alarmcrew"] { --accent: var(--ac-color-orange-ink); --accent-wash: var(--ac-color-paper); }
+[data-app="still"] { --accent: oklch(37% 0.052 148); --accent-wash: oklch(93.5% 0.018 135); }
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; text-underline-offset: .22em; }
