@@ -30,7 +30,7 @@
       <div class="nav-group">
         <nav class="section-nav" aria-label="페이지 탐색">
           <a href="#screens">앱 화면</a>
-          <a href="#exif-gallery">EXIF 탐색</a>
+          <a href="#craft">정밀 편집</a>
           <a href="#sharing">공유와 개인정보</a>
         </nav>
         <nav class="langs" aria-label="페이지 언어">
@@ -235,12 +235,13 @@
             </div>
           </li>
           <li class="spec-row">
-            <h3>비파괴 편집과 그리기</h3>
+            <h3>정밀 비파괴 편집과 원본 복원</h3>
             <div class="spec-row-body">
-              <p>노출·색감 조절, 필터, 자르기·기울기·원근 보정과 PencilKit 그리기를 비파괴 방식으로 저장합니다. 편집 값과 그리기는 앱 저장소에 보관하고, 기기 사진의 편집 결과와 복원용 편집 정보는 시스템 사진 보관함에 반영합니다.</p>
+              <p>3구간 톤 커브(어두운 톤·중간 톤·밝은 톤), 6개 색상별 색조·채도·명도(HSL) 믹서, 위치·반경과 부드러운 경계를 조절하는 부분 노출 보정, 필터·자르기·PencilKit 그리기를 비파괴로 저장합니다. 편집 후 원본 공유, 편집 사본 공유, 다시 열기, 원본 복원이 모두 가능합니다.</p>
               <div class="spec-figures">
-                <span>비파괴 편집</span>
-                <span>PencilKit 그리기</span>
+                <span>3구간 톤 커브</span>
+                <span>6색상 HSL</span>
+                <span>부분 노출 보정</span>
                 <span>원본 복원</span>
               </div>
             </div>
@@ -267,6 +268,70 @@
             </div>
           </li>
         </ol>
+      </div>
+
+      <div class="shell edit-studio">
+        <div class="edit-screens">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/ipad-tone-curve.webp" width="1080" height="1440" alt="STILL iPad 정밀 편집 화면: 어두운 톤, 중간 톤, 밝은 톤 3구간 톤 커브 조절">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>3구간 톤 커브 · iPad</h3>
+              <p>어두운 톤·중간 톤·밝은 톤을 나눠 명암 곡선을 미세하게 다듬습니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/iphone-hsl.webp" width="720" height="1566" alt="STILL iPhone 정밀 편집 화면: 6개 색상 믹서의 색조, 채도, 명도 HSL 조절">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>6색상 믹서 (HSL) · iPhone</h3>
+              <p>6개 색상별로 색조·채도·명도를 따로 조절해 원하는 색감을 만듭니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/iphone-partial-exposure.webp" width="720" height="1566" alt="STILL iPhone 부분 노출 보정 화면: 점선 원형 영역의 위치와 반경을 조절하는 편집 화면">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>부분 노출 보정 · iPhone</h3>
+              <p>원하는 영역으로 위치를 옮기고 반경을 조절해 경계를 부드럽게 밝히거나 어둡게 보정합니다.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="edit-proof">
+          <div class="edit-proof-copy">
+            <h3>편집 전 원본과 편집 후 사본 결과</h3>
+            <p>STILL 출시 후보(015c6193)에서 3구간 톤 커브·색상 믹서·부분 노출 보정을 적용한 뒤 내보낸 실제 원본과 편집 사본입니다. 원본 파일은 그대로 보존되며, 편집 후 원본 공유·편집 사본 공유·다시 열기·원본 복원을 지원합니다.</p>
+            <div class="spec-figures">
+              <span>원본 공유</span>
+              <span>편집 사본 공유</span>
+              <span>다시 열기 · 원본 복원</span>
+            </div>
+          </div>
+          <div class="before-after-pair" aria-label="STILL 편집 전후 내보내기 결과 비교">
+            <figure class="proof-plate">
+              <div class="proof-thumb">
+                <img loading="lazy" src="/still/assets/edit/before-original.webp" width="439" height="587" alt="STILL 편집 전 원본 사진: 창가 커튼과 나무 의자">
+              </div>
+              <figcaption class="proof-caption">
+                <span>편집 전 · 원본</span>
+                <span>원본 유지</span>
+              </figcaption>
+            </figure>
+            <figure class="proof-plate">
+              <div class="proof-thumb">
+                <img loading="lazy" src="/still/assets/edit/after-copy.webp" width="439" height="587" alt="STILL 편집 후 사본 사진: 톤 커브, 색상 믹서, 부분 노출 보정이 적용된 결과">
+              </div>
+              <figcaption class="proof-caption">
+                <span>편집 후 · 사본</span>
+                <span>편집 적용</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 

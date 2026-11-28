@@ -6,7 +6,7 @@ const locales = ['ko', 'en', 'ja'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
 const contact = 'mailto:alarmcrew.support@gmail.com';
-const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|iPhone Duo/i;
+const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|iPhone Duo|비교 슬라이더|comparison slider/i;
 const expectedScreenshots = [
   '/still/assets/screenshots/ipad-02-viewer.webp',
   '/still/assets/screenshots/iphone-01-photos.webp',
@@ -14,6 +14,13 @@ const expectedScreenshots = [
   '/still/assets/screenshots/iphone-03-albums.webp',
   '/still/assets/screenshots/ipad-01-photos.webp',
   '/still/assets/screenshots/ipad-03-card.webp',
+];
+const expectedEditAssets = [
+  '/still/assets/edit/ipad-tone-curve.webp',
+  '/still/assets/edit/iphone-hsl.webp',
+  '/still/assets/edit/iphone-partial-exposure.webp',
+  '/still/assets/edit/before-original.webp',
+  '/still/assets/edit/after-copy.webp',
 ];
 
 test('the STILL language cover routes readers to their preferred locale', async ({ browser }) => {
@@ -73,6 +80,19 @@ for (const locale of locales) {
         await expect.poll(() => pic.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       }
       expect(renderedSrcs).toEqual(expectedScreenshots);
+
+      // Verify all 5 verified precision-editing captures and before/after export proofs
+      const editImgs = page.locator('.edit-studio img');
+      await expect(editImgs).toHaveCount(5);
+      const editSrcs: string[] = [];
+      for (const pic of await editImgs.all()) {
+        const url = (await pic.getAttribute('src'))!;
+        editSrcs.push(url);
+        expect((await request.get(url)).ok()).toBe(true);
+        await pic.scrollIntoViewIfNeeded();
+        await expect.poll(() => pic.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      }
+      expect(editSrcs).toEqual(expectedEditAssets);
 
       // Verify all 6 bundled sample photos in the EXIF contact sheet
       const sampleImages = page.locator('.contact-grid img');

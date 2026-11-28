@@ -30,7 +30,7 @@
       <div class="nav-group">
         <nav class="section-nav" aria-label="Page sections">
           <a href="#screens">Screens</a>
-          <a href="#exif-gallery">EXIF gallery</a>
+          <a href="#craft">Editing</a>
           <a href="#sharing">Sharing</a>
         </nav>
         <nav class="langs" aria-label="Page language">
@@ -235,12 +235,13 @@
             </div>
           </li>
           <li class="spec-row">
-            <h3>Non-destructive edits and drawing</h3>
+            <h3>Precision non-destructive editing</h3>
             <div class="spec-row-body">
-              <p>Adjustments and PencilKit drawings stay in local app storage; device photo edits and revert data save to Apple Photos.</p>
+              <p>3-band tone curve, 6-color HSL mixer, localized exposure with movable position, radius, and soft feathering, plus filters, crop, and PencilKit drawing. Supports original share, edited copy share, reopening, and revert to original.</p>
               <div class="spec-figures">
-                <span>Non-destructive</span>
-                <span>PencilKit</span>
+                <span>3-band curve</span>
+                <span>6-color HSL</span>
+                <span>Localized exposure</span>
                 <span>Revert to original</span>
               </div>
             </div>
@@ -267,6 +268,70 @@
             </div>
           </li>
         </ol>
+      </div>
+
+      <div class="shell edit-studio">
+        <div class="edit-screens">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/ipad-tone-curve.webp" width="1080" height="1440" alt="STILL iPad precision editor showing the 3-band tone curve for shadows, midtones, and highlights">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>3-band tone curve · iPad</h3>
+              <p>Shape shadows, midtones, and highlights independently on the tone curve.</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/iphone-hsl.webp" width="720" height="1566" alt="STILL iPhone precision editor showing the 6-color HSL mixer controls">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>6-color HSL mixer · iPhone</h3>
+              <p>Tune hue, saturation, and luminance across six individual color channels.</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/iphone-partial-exposure.webp" width="720" height="1566" alt="STILL iPhone precision editor showing localized partial exposure with movable dashed circular mask">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>Localized exposure · iPhone</h3>
+              <p>Move position and adjust radius with a soft feathered edge to lift or darken one area.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="edit-proof">
+          <div class="edit-proof-copy">
+            <h3>Before and after export results</h3>
+            <p>Actual original and edited copy exported from STILL candidate 015c6193 after tone curve, 6-color HSL, and localized exposure edits. Originals stay intact with verified sharing, reopening, and revert.</p>
+            <div class="spec-figures">
+              <span>Original share</span>
+              <span>Edited copy</span>
+              <span>Reopen &amp; revert</span>
+            </div>
+          </div>
+          <div class="before-after-pair" aria-label="Before and after exported results from STILL">
+            <figure class="proof-plate">
+              <div class="proof-thumb">
+                <img loading="lazy" src="/still/assets/edit/before-original.webp" width="439" height="587" alt="Original unedited photograph exported before STILL edits">
+              </div>
+              <figcaption class="proof-caption">
+                <span>Before · Original</span>
+                <span>Unchanged</span>
+              </figcaption>
+            </figure>
+            <figure class="proof-plate">
+              <div class="proof-thumb">
+                <img loading="lazy" src="/still/assets/edit/after-copy.webp" width="439" height="587" alt="Edited copy exported from STILL after tone curve, HSL, and localized exposure edits">
+              </div>
+              <figcaption class="proof-caption">
+                <span>After · Edited copy</span>
+                <span>Exported copy</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 

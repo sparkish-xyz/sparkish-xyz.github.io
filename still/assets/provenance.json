@@ -3,6 +3,7 @@
   "sourceRepository": "still-galleary",
   "sourceWorktree": "bengHak/prepare-ios-appstore-release",
   "sourceCommit": "167702a",
+  "editEvidenceCommit": "015c6193",
   "sourceVersion": "0.3.0 (1)",
   "updatedAt": "2026-11-28",
   "releaseStatus": "in-preparation",
@@ -16,6 +17,12 @@
       "crop": false,
       "iphoneResizeWidth": 720,
       "ipadResizeWidth": 1080
+    },
+    "editOutputs": {
+      "quality": 90,
+      "method": 6,
+      "metadata": "none",
+      "crop": false
     },
     "samples": {
       "quality": 90,
@@ -92,6 +99,54 @@
       "height": 1440,
       "device": "iPad",
       "description": "STILL 0.3.0 iPad Photo Share and Photo Card screen with separate toggles for EXIF text, card location label, and file GPS metadata"
+    },
+    "edit/ipad-tone-curve.webp": {
+      "source": "release/edit-evidence/02-ipad-tone.jpg",
+      "sourceCommit": "015c6193",
+      "source_sha256": "62c9904c66369e79fa4fa74b5d796bc4451e6dca5aa5ad11455119e85fd7bcd4",
+      "sha256": "56b58f562090e2ccbc088f763b93638bf50aa66cf192945a2e9a936a08263c0c",
+      "width": 1080,
+      "height": 1440,
+      "device": "iPad",
+      "description": "STILL candidate 015c6193 iPad Precision editor showing 3-band tone curve (Shadows, Midtones, Highlights)"
+    },
+    "edit/iphone-hsl.webp": {
+      "source": "release/edit-evidence/03-phone-hsl.jpg",
+      "sourceCommit": "015c6193",
+      "source_sha256": "03c9e54a03d833b5a360f25a6d88eaf5ea33ecc471c25e069f692b42928b9c1f",
+      "sha256": "896b7efd1b3278c9e8abbfac059c422259d645df701ee35b6d398ca513a56f83",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL candidate 015c6193 iPhone Precision editor showing 6-color HSL mixer (Hue, Saturation, Luminance)"
+    },
+    "edit/iphone-partial-exposure.webp": {
+      "source": "release/edit-evidence/06-phone-mask.jpg",
+      "sourceCommit": "015c6193",
+      "source_sha256": "2a54effec080a1b1989253ec212803e8cb961d05f2b0d50bf7503b2b11ae529e",
+      "sha256": "12b02cfc01d7ddfff87e6ae93a4023373329739bc6ab06b86727bf62d262caba",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL candidate 015c6193 iPhone Precision editor showing localized partial exposure mask with movable position and radius"
+    },
+    "edit/before-original.webp": {
+      "source": "release/edit-evidence/before-original.jpg",
+      "sourceCommit": "015c6193",
+      "source_sha256": "417c626051cde7a36c6d255aab06b3d3b1d098d65f7ce649b91c7204a695413e",
+      "sha256": "25315f1536177431544e37de925a8e16f3747f605806e4b7d4fcb52e10454503",
+      "width": 439,
+      "height": 587,
+      "description": "STILL candidate 015c6193 original photo exported before edits"
+    },
+    "edit/after-copy.webp": {
+      "source": "release/edit-evidence/after-copy.jpg",
+      "sourceCommit": "015c6193",
+      "source_sha256": "84a0bf618b9fbe849d8e25885adaf83e0d0c7d10570f1fcc1df32f3123bbac87",
+      "sha256": "088ccfff1ee4f683270fd1f77caf60f0743042aa353864ca0010202461a827f2",
+      "width": 439,
+      "height": 587,
+      "description": "STILL candidate 015c6193 edited copy exported after 3-band tone curve, 6-color HSL, and localized partial exposure adjustments"
     },
     "sample/sparks-lake.webp": {
       "source": "Projects/Shared/DesignSystem/Resources/Assets.xcassets/still_photo_0.imageset/still_photo_0.jpg",

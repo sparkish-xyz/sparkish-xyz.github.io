@@ -652,6 +652,90 @@ button:focus-visible,
   color: var(--color-accent);
 }
 
+/* Precision Editing Studio & Before/After Export Proof inside #craft */
+.edit-studio {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.edit-screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1.631fr) minmax(0, 1fr) minmax(0, 1fr);
+  row-gap: var(--space-xl);
+  column-gap: var(--gap-columns);
+  align-items: start;
+}
+
+.edit-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  row-gap: var(--space-xl);
+  column-gap: var(--gap-columns);
+  align-items: center;
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+}
+
+.edit-proof-copy {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.edit-proof-copy h3 {
+  font-size: var(--text-title);
+  line-height: 1.25;
+}
+
+.edit-proof-copy p {
+  color: var(--color-ink-2);
+  max-width: 48ch;
+}
+
+.before-after-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+  align-items: start;
+}
+
+.proof-plate {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.proof-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  background: var(--color-paper);
+}
+
+.proof-thumb img {
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--color-outline-img);
+  outline-offset: -1px;
+}
+
+.proof-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-top: var(--space-2xs);
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.proof-caption span:last-child {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
 /* Band 5 — Sharing & Location Controls Split (with real iPad Photo Card release screen) */
 .sharing-band {
   background: var(--color-paper-3);
@@ -922,6 +1006,7 @@ button:focus-visible,
   .hero,
   .section-head,
   .craft-layout,
+  .edit-proof,
   .sharing-split,
   .release-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -947,6 +1032,14 @@ button:focus-visible,
     grid-column: 1 / -1;
   }
 
+  .edit-screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .edit-screens .screen-card:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -966,13 +1059,15 @@ button:focus-visible,
   }
 
   .screens-trio,
+  .edit-screens,
   .contact-grid,
   .spec-row,
   .facts-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .screens-trio .screen-card:nth-child(3) {
+  .screens-trio .screen-card:nth-child(3),
+  .edit-screens .screen-card:nth-child(1) {
     grid-column: auto;
   }
 

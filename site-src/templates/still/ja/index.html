@@ -30,7 +30,7 @@
       <div class="nav-group">
         <nav class="section-nav" aria-label="ページ内ナビゲーション">
           <a href="#screens">アプリ画面</a>
-          <a href="#exif-gallery">EXIFで探す</a>
+          <a href="#craft">精密編集</a>
           <a href="#sharing">共有と設定</a>
         </nav>
         <nav class="langs" aria-label="ページの言語">
@@ -235,12 +235,13 @@
             </div>
           </li>
           <li class="spec-row">
-            <h3>非破壊編集とPencilKit描画</h3>
+            <h3>精密な非破壊編集と原本復元</h3>
             <div class="spec-row-body">
-              <p>色調調整、フィルター、トリミング・傾き・遠近補正やPencilKit描画を非破壊で保存します。編集値と描画はアプリのローカル領域に保管し、端末写真の編集結果と復元用情報はシステム写真ライブラリに反映されます。</p>
+              <p>3区分トーンカーブ（シャドウ・中間調・ハイライト）、6色ごとの色相・彩度・輝度（HSL）ミキサー、位置と半径を動かして境界を滑らかに仕上げる部分露出補正、フィルター・トリミング・PencilKit描画を非破壊で保存します。編集後の原本共有、編集コピー共有、再編集、原本復元に対応します。</p>
               <div class="spec-figures">
-                <span>非破壊編集</span>
-                <span>PencilKit描画</span>
+                <span>3区分トーンカーブ</span>
+                <span>6色HSL</span>
+                <span>部分露出補正</span>
                 <span>原本復元</span>
               </div>
             </div>
@@ -267,6 +268,70 @@
             </div>
           </li>
         </ol>
+      </div>
+
+      <div class="shell edit-studio">
+        <div class="edit-screens">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/ipad-tone-curve.webp" width="1080" height="1440" alt="STILL iPad精密編集画面：シャドウ・中間調・ハイライトの3区分トーンカーブ調整">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>3区分トーンカーブ・iPad</h3>
+              <p>シャドウ・中間調・ハイライトを分けて明るさの階調を整えます。</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/iphone-hsl.webp" width="720" height="1566" alt="STILL iPhone精密編集画面：6色カラーミキサーの色相・彩度・輝度HSL調整">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>6色カラーミキサー（HSL）・iPhone</h3>
+              <p>6つの色域ごとに色相・彩度・輝度を個別に微調整できます。</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/edit/iphone-partial-exposure.webp" width="720" height="1566" alt="STILL iPhone部分露出補正画面：点線の円形範囲の位置と半径を調整する画面">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>部分露出補正・iPhone</h3>
+              <p>位置と半径を動かして境界を滑らかに保ちながら、選んだ範囲の明るさだけを補正します。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="edit-proof">
+          <div class="edit-proof-copy">
+            <h3>編集前の原本と編集後コピーの結果</h3>
+            <p>STILLリリース候補（015c6193）でトーンカーブ・カラーミキサー・部分露出補正を適用して書き出した実際の原本と編集コピーです。原本はそのまま残り、編集後の原本共有・編集コピー共有・再編集・原本復元を行えます。</p>
+            <div class="spec-figures">
+              <span>原本共有</span>
+              <span>編集コピー共有</span>
+              <span>再編集・原本復元</span>
+            </div>
+          </div>
+          <div class="before-after-pair" aria-label="STILLの編集前後書き出し結果の比較">
+            <figure class="proof-plate">
+              <div class="proof-thumb">
+                <img loading="lazy" src="/still/assets/edit/before-original.webp" width="439" height="587" alt="STILL編集前の原本写真：窓際のカーテンと木の椅子">
+              </div>
+              <figcaption class="proof-caption">
+                <span>編集前・原本</span>
+                <span>原本維持</span>
+              </figcaption>
+            </figure>
+            <figure class="proof-plate">
+              <div class="proof-thumb">
+                <img loading="lazy" src="/still/assets/edit/after-copy.webp" width="439" height="587" alt="STILL編集後のコピー写真：トーンカーブ・カラーミキサー・部分露出補正を適用した結果">
+              </div>
+              <figcaption class="proof-caption">
+                <span>編集後・コピー</span>
+                <span>編集適用</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
