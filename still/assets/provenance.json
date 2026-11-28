@@ -17,8 +17,19 @@
     "contactSheetSha256": "5089d237e7ac7626f4a509810b910c1a7bb2dd4c1b3df939e2302cd4ea5bfe30",
     "c2paManifest": "urn:c2pa:8398cc66-0e47-44f7-92c1-a9d26d90dffe",
     "generator": "ChatGPT / gpt-image (trainedAlgorithmicMedia, 2026-11-27T09:27:51Z)",
-    "ownerConfirmationStatus": "pending-owner-confirmation-for-app-store-and-web-distribution",
-    "note": "All 6 bundled sample JPEGs (used across 12 sample entries, store screenshots, and edit-evidence outputs) reproduce byte-for-byte from gallery-contact-sheet.png; owner approval for app, App Store, and web promotional use is pending."
+    "ownerConfirmationStatus": "approved",
+    "ownerApproval": {
+      "item": "#102",
+      "responseId": "e889",
+      "webTrackItem": "#104",
+      "scope": [
+        "STILL app distribution",
+        "App Store promotional use",
+        "Web promotional use (6 web sample images, app screen captures, and before/after edit images)"
+      ],
+      "summary": "Owner verified generation account rights and approved gallery-contact-sheet.png and all derived assets for STILL app distribution, App Store, and web promotional use."
+    },
+    "note": "All 6 bundled sample JPEGs (used across 12 sample entries, store screenshots, and edit-evidence outputs) reproduce byte-for-byte from gallery-contact-sheet.png; owner approved app, App Store, and web promotional distribution under #102 (response e889)."
   },
   "encoding": {
     "tool": "cwebp",
