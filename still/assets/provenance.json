@@ -8,8 +8,25 @@
   "provenanceAuditCommit": "75b981f",
   "editEvidenceCommit": "b24b2b0",
   "sourceVersion": "0.3.0 (1)",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "releaseStatus": "in-preparation",
+  "appIconApproval": {
+    "concept": "Concept C (고요한 사진 카드 / Quiet Photo Card)",
+    "sourcePath": "/Users/byunghak/.orca/bots/bot-5/deliverables/still-icon/still-icon-recommended-1024.png",
+    "sourceSha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
+    "dimensions": "1024x1024",
+    "ownerConfirmationStatus": "approved",
+    "ownerApproval": {
+      "item": "#126",
+      "responseId": "e1114",
+      "selection": "추천 시안 C (고요한 사진 카드)",
+      "scope": [
+        "STILL iOS/iPadOS AppIcon",
+        "sparking.win public landing, hub, and legal pages"
+      ],
+      "summary": "Owner approved recommended Concept C ('고요한 사진 카드') for STILL app icon and public web landing deployment (#126 e1114)."
+    }
+  },
   "sampleOriginAudit": {
     "reference": "release/provenance/source-ko.md",
     "contactSheet": "release/provenance/gallery-contact-sheet.png",
@@ -33,6 +50,13 @@
   },
   "encoding": {
     "tool": "cwebp",
+    "appIcon": {
+      "resize": "128x128",
+      "quality": 88,
+      "method": 6,
+      "metadata": "none",
+      "command": "cwebp -resize 128 128 -q 88 -m 6 -metadata none still/assets/app-icon.png -o still/assets/app-icon-128.webp"
+    },
     "screenshots": {
       "quality": 88,
       "method": 6,
@@ -55,22 +79,24 @@
   },
   "sources": {
     "app-icon.png": {
-      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
-      "sourceCommit": "b946557",
-      "source_sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
-      "sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
+      "source": "/Users/byunghak/.orca/bots/bot-5/deliverables/still-icon/still-icon-recommended-1024.png",
+      "approval": "#126 e1114",
+      "concept": "추천 시안 C (고요한 사진 카드)",
+      "source_sha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
+      "sha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
       "width": 1024,
       "height": 1024,
-      "note": "Official STILL iOS AppIcon (Still.png); byte-for-byte copy from release-candidate worktree."
+      "note": "Owner-approved recommended Concept C ('고요한 사진 카드', #126 e1114); byte-for-byte copy of still-icon-recommended-1024.png."
     },
     "app-icon-128.webp": {
-      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
-      "sourceCommit": "b946557",
-      "source_sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
-      "sha256": "c5c1cff1b5e106a3b0dad988e11a39490cfc5f409a03c8ba03ca76451dc57853",
+      "source": "/Users/byunghak/.orca/bots/bot-5/deliverables/still-icon/still-icon-recommended-1024.png",
+      "approval": "#126 e1114",
+      "concept": "추천 시안 C (고요한 사진 카드)",
+      "source_sha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
+      "sha256": "b91b0b0ab9ee5bfd1ecfe60df8976fa0fc77186a96b38153fcc412fcd3aa81d0",
       "width": 128,
       "height": 128,
-      "note": "128x128 WebP derivative of official STILL AppIcon for Sparkish hub and navigation."
+      "note": "128x128 WebP derivative (cwebp -resize 128 128 -q 88 -m 6 -metadata none) of owner-approved Concept C ('고요한 사진 카드', #126 e1114) for Sparkish hub and navigation."
     },
     "screenshots/iphone-01-photos.webp": {
       "source": "release/screenshots/iphone/01-photos.jpg",
