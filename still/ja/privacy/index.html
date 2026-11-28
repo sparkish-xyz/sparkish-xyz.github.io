@@ -29,8 +29,8 @@
     <aside class="document-sidebar">
       <a class="product-link" href="/still/ja/"><img src="/still/assets/app-icon.png" width="40" height="40" alt=""><span>STILL</span></a>
       <nav class="document-nav" aria-label="文書"><a href="/still/ja/support/">サポート</a><a href="/still/ja/privacy/" aria-current="page">プライバシーポリシー</a><a href="/still/ja/terms/">利用規約</a></nav>
-      <nav class="desktop-toc" aria-label="このページの目次"><p>このページの目次</p><ul><li><a href="#section-1">適用範囲と公開準備中のご案内</a></li><li><a href="#section-2">アカウント不要と端末内保存</a></li><li><a href="#section-3">写真ライブラリへのアクセスとiCloud写真</a></li><li><a href="#section-4">EXIFメタデータと位置情報を省いた共有</a></li><li><a href="#section-5">オンデバイスでのタイトル提案</a></li><li><a href="#section-6">サードパーティSDKとトラッキング</a></li><li><a href="#section-7">利用者の管理と削除</a></li><li><a href="#section-8">このウェブサイトについて</a></li><li><a href="#section-9">お問い合わせ</a></li></ul></nav>
-      <details class="table-of-contents"><summary>このページの目次</summary><ul><li><a href="#section-1">適用範囲と公開準備中のご案内</a></li><li><a href="#section-2">アカウント不要と端末内保存</a></li><li><a href="#section-3">写真ライブラリへのアクセスとiCloud写真</a></li><li><a href="#section-4">EXIFメタデータと位置情報を省いた共有</a></li><li><a href="#section-5">オンデバイスでのタイトル提案</a></li><li><a href="#section-6">サードパーティSDKとトラッキング</a></li><li><a href="#section-7">利用者の管理と削除</a></li><li><a href="#section-8">このウェブサイトについて</a></li><li><a href="#section-9">お問い合わせ</a></li></ul></details>
+      <nav class="desktop-toc" aria-label="このページの目次"><p>このページの目次</p><ul><li><a href="#section-1">適用範囲と基本方針</a></li><li><a href="#section-2">写真と撮影情報、オンデバイス処理</a></li><li><a href="#section-3">保存と削除</a></li><li><a href="#section-4">ファイル共有と位置情報設定の区別</a></li><li><a href="#section-5">アプリ内SDK不使用とウェブサイトについて</a></li><li><a href="#section-6">お問い合わせ</a></li></ul></nav>
+      <details class="table-of-contents"><summary>このページの目次</summary><ul><li><a href="#section-1">適用範囲と基本方針</a></li><li><a href="#section-2">写真と撮影情報、オンデバイス処理</a></li><li><a href="#section-3">保存と削除</a></li><li><a href="#section-4">ファイル共有と位置情報設定の区別</a></li><li><a href="#section-5">アプリ内SDK不使用とウェブサイトについて</a></li><li><a href="#section-6">お問い合わせ</a></li></ul></details>
     </aside>
     <div class="document-main">
       <header class="document-heading">
@@ -39,27 +39,27 @@
         <h1>プライバシーポリシー</h1>
 <nav class="language-links" aria-label="文書の言語"><a href="/still/ko/privacy/" lang="ko" hreflang="ko">한국어</a><a href="/still/en/privacy/" lang="en" hreflang="en">English</a><a href="/still/ja/privacy/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
       </header>
-      <article class="document-body" lang="ja" aria-label="プライバシーポリシー"><h2 id="section-1">適用範囲と公開準備中のご案内</h2>
-<p>運営者：Byunghak Ko（Sparkish）。作成日：2026-11-28。</p>
-<p>本方針は、iOS公開に向けて準備中のSTILLアプリ（確認済みソースバージョン0.3.0基準）におけるデータの取り扱いを説明します。App Storeでの一般公開はまだ行われておらず、最終リリース候補の検証で動作や連携サービスに変更が生じた場合は公開前に本方針を更新します。</p>
-<h2 id="section-2">アカウント不要と端末内保存</h2>
-<p>確認済みソースにおいてSTILLはアカウント登録、ログイン、プロフィールや独自のSTILLサーバーを使用しません。アプリ設定や写真ごとのカスタムタイトル・一言メモは端末内の<code>UserDefaults</code>に、非破壊編集データとPencilKitマークアップは端末内の<code>Application Support</code>領域に保存されます。</p>
-<h2 id="section-3">写真ライブラリへのアクセスとiCloud写真</h2>
-<p>STILLは、iPhone・iPadの写真ライブラリの閲覧、アルバム整理、非破壊編集の保存、削除のためにiOSの写真ライブラリ権限（読み書きおよび追加）を求めます。すべての写真へのアクセス、選択した写真のみの制限付きアクセス、または権限を付与せずに内蔵サンプルライブラリ（12枚）で体験する方法に対応します。</p>
-<p>アルバムへ追加しても元の写真ファイルは複製されません。STILLで写真を削除するとシステムの写真ライブラリからも削除され、iCloud写真が有効な場合は他のApple端末にも反映されます。復元はiPhoneの写真アプリの「最近削除した項目」から行います。iCloud上の原本を読み込む際はAppleのPhotoKitシステムAPIを使用します。</p>
-<h2 id="section-4">EXIFメタデータと位置情報を省いた共有</h2>
-<p>STILLはApple ImageIOを用いて端末内で実際のEXIF情報（カメラ機種、焦点距離、絞り、シャッター速度、ISOなど）を読み取り、外部サーバーへ送信しません。</p>
-<p>共有時の初期設定である「共有用コピー」および「写真カード」では、書き出すJPEGファイルからGPS位置メタデータが初期状態で除外されます。利用者が明示的に位置情報の含有をオンにするか「原本のまま」を選んだ場合にのみ位置情報が含まれます。一時書き出しファイルはiOSのシステム共有シートへ渡され、共有後は送信先アプリやサービスの規定に従います。</p>
-<h2 id="section-5">オンデバイスでのタイトル提案</h2>
-<p>Apple Intelligence対応のiOS 26以降の端末でタイトル提案を実行した場合、AppleのVisionフレームワークとFoundation Models（<code>SystemLanguageModel</code>）により端末内で写真と撮影情報を解析します。確認済みソースでは写真が外部AIサーバーへ送信されることはありません。</p>
-<h2 id="section-6">サードパーティSDKとトラッキング</h2>
-<p>確認済みのSTILLソース（0.3.0）には第三者の分析SDK、クラッシュレポートSDK、広告SDK、課金SDKは含まれておらず、個人データの販売やクロスアプリ追跡を行いません。最終リリース候補で分析・診断・課金などの連携が追加される場合は公開前に本ページで明記します。</p>
-<h2 id="section-7">利用者の管理と削除</h2>
-<p>アプリ内でカスタムタイトルの初期化や編集の原本復元を行えます。iOS設定から写真アクセス権限をいつでも変更・取り消しでき、アプリを削除すると端末内に保存された設定、カスタムタイトル、ローカル編集データも削除されます。システム写真ライブラリおよびiCloud写真はiOS写真アプリの設定に従って管理されます。</p>
-<h2 id="section-8">このウェブサイトについて</h2>
-<p>Sparkishの製品紹介ページ（<code>/still/ko/</code>、<code>/still/en/</code>、<code>/still/ja/</code>）は訪問計測のためFirebase Analyticsを使用します。サポート・プライバシー・利用規約の各文書ページは分析スクリプトを読み込まず、このサイトで写真のアップロード、ログイン、決済は受け付けません。</p>
-<h2 id="section-9">お問い合わせ</h2>
-<p>プライバシーに関するご質問はSparkish共通窓口（<a href="mailto:alarmcrew.support@gmail.com">alarmcrew.support@gmail.com</a>）までご連絡ください。STILL専用の窓口や最終公開時の追加事項が確定次第、本ページを更新します。</p></article>
+      <article class="document-body" lang="ja" aria-label="プライバシーポリシー"><h2 id="section-1">適用範囲と基本方針</h2>
+<p>運営者：Byunghak Ko（Sparkish）。基準バージョン：STILL 0.3.0 (1)。作成日：2026-11-28。</p>
+<p>STILLは、会員登録なしで使える韓国語UIのiPhone・iPad向け写真ギャラリーアプリです。開発者は写真・識別子・利用履歴をサーバーへ収集せず、アプリ内に広告・分析・開発者サーバー・外部SDKを含まず、利用者追跡を行いません。</p>
+<h2 id="section-2">写真と撮影情報、オンデバイス処理</h2>
+<p>初回起動時に開く内蔵サンプルライブラリ（12枚）は、写真アクセス権限なしで閲覧できます。設定から端末の写真ライブラリ（すべての写真へのアクセス、または選択した写真のみの制限付きアクセス）を選ぶと、許可した写真・撮影日時・カメラ情報（EXIF）・写真に記録された位置情報・アルバムを端末内で読み込みます。</p>
+<p>iCloudにのみ保存された写真はAppleの写真サービス（PhotoKit）を通じて端末へダウンロードされます。タイトル提案機能では、Apple VisionとApple Foundation Modelsを使って端末内（オンデバイス）で画像と撮影情報を処理し、外部サーバーへ送信しません。</p>
+<h2 id="section-3">保存と削除</h2>
+<p>写真タイトル・一言メモ・アプリ設定は端末内の<code>UserDefaults</code>に、非破壊編集の値と描画（PencilKit）は端末内のアプリ保存領域（ローカル<code>Application Support</code>）に保存されます。アプリを削除すると、端末内のアプリデータも削除されます。</p>
+<p>端末写真の編集結果と復元用編集情報、お気に入り、アルバムの変更および写真の削除はiOSのシステム写真ライブラリに反映され、iCloud写真の設定に従って他のApple端末と同期されることがあります。アルバムへ追加しても原本ファイルは複製されず、削除した写真はiPhone・iPadの写真アプリの「最近削除した項目」から復元できます。iOS設定からアクセス対象の変更や権限の取り消しをいつでも行えます。</p>
+<h2 id="section-4">ファイル共有と位置情報設定の区別</h2>
+<p>書き出し時にアプリは一時ファイルを作成し、利用者がシステム共有シートで直接選んだアプリや相手先へ渡します。すでに保存または共有されたファイルは、送信先アプリまたは受信者の管理下になります。</p>
+<ul>
+  <li><strong>原本のまま</strong>：元の形式とメタデータを維持するため、原本ファイルに撮影位置（GPS）が残る場合があります。</li>
+  <li><strong>共有用コピー（JPEG）・写真カード — ファイル位置メタデータ（GPS）</strong>：書き出すJPEGファイルにGPS位置メタデータを含めるかどうかを選択でき、初期設定では除外（オフ）です。</li>
+  <li><strong>写真カード — カード上の場所表記</strong>：写真カード下部に撮影場所のテキストを表示する設定は、<strong>ファイルGPSメタデータの含有設定とは別個</strong>です。ファイルGPSを除外したまま場所テキストだけを切り替えたり、その逆に設定したりできます。</li>
+</ul>
+<h2 id="section-5">アプリ内SDK不使用とウェブサイトについて</h2>
+<p>STILL iOSアプリ（0.3.0）には広告・分析・クラッシュ報告・外部課金SDKおよび開発者サーバーは一切含まれず、個人データの販売やクロスアプリ追跡を行いません。</p>
+<p>これとは別に、Sparkishウェブサイトの製品紹介ページ（<code>/still/ko/</code>、<code>/still/en/</code>、<code>/still/ja/</code>）では訪問計測のためFirebase Analyticsを使用しています。プライバシーポリシー・サポート・利用規約の各文書ページは分析スクリプトを読み込まず、このサイトで写真のアップロード・ログイン・決済は受け付けません。</p>
+<h2 id="section-6">お問い合わせ</h2>
+<p>プライバシーやアプリ利用に関するお問い合わせは、Sparkish共通窓口（<a href="mailto:alarmcrew.support@gmail.com">alarmcrew.support@gmail.com</a>）までお送りください。原本写真や撮影位置を添付する必要はありません。</p></article>
       <a class="back-link document-end" href="/still/ja/">← STILL · アプリ紹介に戻る</a>
     </div>
   </main>

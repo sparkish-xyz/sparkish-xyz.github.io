@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom · idea: "Darkroom contact sheet and EXIF plate for an iOS photo gallery" · vibe: "quiet dark gallery with sage instruments" · posture: Restrained · axes: dark/grotesk/neutral · hero: Stage · nav: edge-aligned · footer: colophon · job: try · imagery: bundled sample photographs 6 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut decorative blur orbs and fake phone bezels to let STILL's razor-sharp dark gallery edge and real EXIF plates lead */
+/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom · idea: "Darkroom contact sheet and real release frames for STILL iOS gallery" · vibe: "quiet dark gallery with sage instruments" · posture: Restrained · axes: dark/grotesk/neutral · hero: Stage · nav: edge-aligned · footer: colophon · job: try · imagery: 6 official release screenshots + 6 bundled sample photographs */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut decorative blur orbs and fake phone bezels to show STILL's uncropped iPhone/iPad release frames and real EXIF controls directly on its dark gallery canvas */
 
 :root {
   /* STILL native palette mapped from StillTokens.swift into OKLCH (hue ~148° forest-sage neutral) */
@@ -16,11 +16,7 @@
   --color-accent-hover: oklch(94.5% 0.020 130);
   --color-accent-ink: oklch(21.5% 0.018 148);
   --color-focus: oklch(88% 0.075 135);
-  --color-sage-mid: oklch(54% 0.055 148);
-  --color-scrim-top: oklch(12% 0.012 150 / 0);
-  --color-scrim-mid: oklch(12% 0.012 150 / 0.48);
-  --color-scrim-bot: oklch(11% 0.012 150 / 0.90);
-  --color-outline-img: oklch(96.5% 0.008 106 / 0.10);
+  --color-outline-img: oklch(96.5% 0.008 106 / 0.12);
 
   /* Typography — zero external font CDNs, consistent with Sparkish static site */
   --font-display: "Avenir Next", "Apple SD Gothic Neo", "Hiragino Sans", "Noto Sans KR", ui-sans-serif, sans-serif;
@@ -28,8 +24,8 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Scale */
-  --text-display: clamp(2.5rem, 4.6vw, 4.5rem);
-  --text-section: clamp(2rem, 3.3vw, 3.125rem);
+  --text-display: clamp(2.5rem, 4.4vw, 4.25rem);
+  --text-section: clamp(2rem, 3.2vw, 3rem);
   --text-title: clamp(1.25rem, 1.7vw, 1.5625rem);
   --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
   --text-md: 1rem;
@@ -291,10 +287,10 @@ button:focus-visible,
   border-color: var(--color-muted);
 }
 
-/* Hero — Stage posture, fits cleanly within 1280x800 and 1440x900 */
+/* Band 1 — Hero Stage (real iPad viewer + iPhone photos release frames, equal natural height) */
 .hero-band {
-  padding-block: clamp(var(--space-xl), 4.5dvh, var(--space-2xl));
-  min-height: min(calc(100svh - 4.5rem), 51rem);
+  padding-block: clamp(var(--space-lg), 4dvh, var(--space-2xl));
+  min-height: min(calc(100svh - 4.5rem), 50rem);
   display: flex;
   align-items: center;
 }
@@ -302,7 +298,7 @@ button:focus-visible,
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(var(--space-xl), 4.5vw, var(--space-3xl));
+  gap: clamp(var(--space-xl), 4vw, var(--space-3xl));
   align-items: center;
 }
 
@@ -327,7 +323,7 @@ button:focus-visible,
   font-size: var(--text-lead);
   line-height: 1.55;
   color: var(--color-ink-2);
-  max-width: 36ch;
+  max-width: 38ch;
 }
 
 .hero-actions {
@@ -342,88 +338,28 @@ button:focus-visible,
   display: grid;
   gap: var(--space-sm);
   min-width: 0;
+  width: min(100%, 38.5rem);
+  justify-self: end;
 }
 
-.diptych {
+.release-pair {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.631fr) minmax(0, 1fr);
   gap: var(--space-sm);
-  align-items: stretch;
-  height: clamp(25rem, 56svh, 32rem);
+  align-items: start;
 }
 
-.plate-frame {
-  position: relative;
+.screen-frame {
   min-width: 0;
-  width: 100%;
-  height: 100%;
+  border-radius: var(--radius-control);
   overflow: hidden;
-  border-radius: var(--radius-photo);
   background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
 }
 
-.plate-frame img {
+.screen-frame img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  outline: 1px solid var(--color-outline-img);
-  outline-offset: -1px;
-}
-
-.plate-scrim {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: var(--space-xl) var(--space-md) var(--space-md);
-  background: linear-gradient(
-    to bottom,
-    var(--color-scrim-top) 0%,
-    var(--color-scrim-mid) 45%,
-    var(--color-scrim-bot) 100%
-  );
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
-
-.plate-meta-left {
-  display: grid;
-  gap: var(--space-3xs);
-  min-width: 0;
-}
-
-.plate-camera {
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-.plate-title {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: var(--color-ink);
-  line-height: 1.25;
-}
-
-.plate-exif {
-  display: grid;
-  justify-items: end;
-  gap: var(--space-3xs);
-  flex-shrink: 0;
-}
-
-.exif-val {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-ink);
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.exif-val--muted {
-  color: var(--color-ink-2);
+  height: auto;
 }
 
 .stage-caption {
@@ -437,14 +373,7 @@ button:focus-visible,
   color: var(--color-muted);
 }
 
-/* Section 2 — Interactive EXIF Contact Sheet */
-.gallery-band {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border-block: 1px solid var(--color-rule);
-  padding-block: var(--space-3xl);
-}
-
+/* Shared section header */
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -464,6 +393,52 @@ button:focus-visible,
 .section-head p {
   color: var(--color-ink-2);
   max-width: 48ch;
+}
+
+/* Band 2 — Real iPhone & iPad Release Screens (equal-height 1fr : 1fr : 1.631fr composition) */
+.screens-band {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border-block: 1px solid var(--color-rule);
+  padding-block: var(--space-3xl);
+}
+
+.screens-trio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.631fr);
+  row-gap: var(--space-xl);
+  column-gap: var(--gap-columns);
+  align-items: start;
+}
+
+.screen-card {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.screen-meta {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--color-rule);
+}
+
+.screen-meta h3 {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.screen-meta p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  max-width: 46ch;
+}
+
+/* Band 3 — Interactive EXIF Contact Sheet */
+.gallery-band {
+  padding-block: var(--space-3xl);
 }
 
 .filter-bar {
@@ -542,7 +517,7 @@ button:focus-visible,
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--radius-photo);
-  background: var(--color-paper);
+  background: var(--color-paper-2);
 }
 
 .contact-thumb img {
@@ -596,8 +571,11 @@ button:focus-visible,
   color: var(--color-muted);
 }
 
-/* Section 3 — Architecture & Craft Rows (Type-led, zero extra photos) */
+/* Band 4 — Architecture & Craft Rows (Type-led) */
 .craft-band {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border-top: 1px solid var(--color-rule);
   padding-block: var(--space-4xl);
 }
 
@@ -674,7 +652,7 @@ button:focus-visible,
   color: var(--color-accent);
 }
 
-/* Section 4 — Privacy-First Photo Card & Export Split */
+/* Band 5 — Sharing & Location Controls Split (with real iPad Photo Card release screen) */
 .sharing-band {
   background: var(--color-paper-3);
   color: var(--color-ink);
@@ -728,11 +706,12 @@ button:focus-visible,
 .mode-item dd {
   color: var(--color-ink-2);
   font-size: var(--text-sm);
-  max-width: 46ch;
+  max-width: 48ch;
 }
 
 .export-stage {
   background: var(--color-paper);
+  color: var(--color-ink);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-control);
   padding: var(--space-lg);
@@ -751,30 +730,18 @@ button:focus-visible,
   padding-inline: var(--space-xs);
 }
 
-.export-preview {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  max-height: 29rem;
-  width: min(100%, 23.5rem);
+.export-shot {
+  width: min(100%, 30rem);
   margin-inline: auto;
+  border-radius: var(--radius-control);
   overflow: hidden;
-  border-radius: var(--radius-photo);
+  border: 1px solid var(--color-rule);
   background: var(--color-paper-2);
 }
 
-.export-preview img {
+.export-shot img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.export-preview .plate-scrim {
-  transition: opacity var(--dur-short) var(--ease-out);
-}
-
-.export-stage[data-mode="copy"] .export-preview .plate-scrim,
-.export-stage[data-mode="original"] .export-preview .plate-scrim {
-  opacity: 0;
+  height: auto;
 }
 
 .export-summary {
@@ -797,7 +764,7 @@ button:focus-visible,
   color: var(--color-ink-2);
 }
 
-/* Section 5 — Pre-release Status & Facts */
+/* Band 6 — Pre-release Status & Verified Facts */
 .release-band {
   padding-block: var(--space-3xl);
 }
@@ -960,14 +927,24 @@ button:focus-visible,
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .craft-band {
-    padding-block: var(--space-2xl);
+  .hero-stage {
+    justify-self: start;
   }
 
+  .screens-band,
   .gallery-band,
+  .craft-band,
   .sharing-band,
   .release-band {
     padding-block: var(--space-2xl);
+  }
+
+  .screens-trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screens-trio .screen-card:nth-child(3) {
+    grid-column: 1 / -1;
   }
 
   .contact-grid {
@@ -984,23 +961,19 @@ button:focus-visible,
     gap: var(--space-sm);
   }
 
-  .diptych {
-    grid-template-columns: minmax(0, 1fr);
-    height: auto;
+  .release-pair {
+    gap: var(--space-xs);
   }
 
-  .diptych .plate-frame {
-    aspect-ratio: 439 / 587;
-  }
-
-  .diptych .plate-frame:nth-child(2) {
-    display: none;
-  }
-
+  .screens-trio,
   .contact-grid,
   .spec-row,
   .facts-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screens-trio .screen-card:nth-child(3) {
+    grid-column: auto;
   }
 
   .mode-tabs {

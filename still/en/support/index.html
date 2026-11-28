@@ -29,8 +29,8 @@
     <aside class="document-sidebar">
       <a class="product-link" href="/still/en/"><img src="/still/assets/app-icon.png" width="40" height="40" alt=""><span>STILL</span></a>
       <nav class="document-nav" aria-label="Documents"><a href="/still/en/support/" aria-current="page">Support</a><a href="/still/en/privacy/">Privacy Policy</a><a href="/still/en/terms/">Terms of Use</a></nav>
-      <nav class="desktop-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#section-1">Release status and contact</a></li><li><a href="#section-2">Photo Library connection and permissions</a></li><li><a href="#section-3">Recovering deleted photos and reverting edits</a></li><li><a href="#section-4">Location-free sharing and on-device title suggestions</a></li></ul></nav>
-      <details class="table-of-contents"><summary>On this page</summary><ul><li><a href="#section-1">Release status and contact</a></li><li><a href="#section-2">Photo Library connection and permissions</a></li><li><a href="#section-3">Recovering deleted photos and reverting edits</a></li><li><a href="#section-4">Location-free sharing and on-device title suggestions</a></li></ul></details>
+      <nav class="desktop-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#section-1">Contact and release status</a></li><li><a href="#section-2">Sample Library and switching to your Photo Library</a></li><li><a href="#section-3">Reverting edits and recovering deleted photos</a></li><li><a href="#section-4">Distinguishing file GPS metadata from Photo Card location labels</a></li></ul></nav>
+      <details class="table-of-contents"><summary>On this page</summary><ul><li><a href="#section-1">Contact and release status</a></li><li><a href="#section-2">Sample Library and switching to your Photo Library</a></li><li><a href="#section-3">Reverting edits and recovering deleted photos</a></li><li><a href="#section-4">Distinguishing file GPS metadata from Photo Card location labels</a></li></ul></details>
     </aside>
     <div class="document-main">
       <header class="document-heading">
@@ -39,14 +39,20 @@
         <h1>Support</h1>
 <nav class="language-links" aria-label="Document language"><a href="/still/ko/support/" lang="ko" hreflang="ko">한국어</a><a href="/still/en/support/" lang="en" hreflang="en" aria-current="page">English</a><a href="/still/ja/support/" lang="ja" hreflang="ja">日本語</a></nav>
       </header>
-      <article class="document-body" lang="en" aria-label="Support"><h2 id="section-1">Release status and contact</h2>
-<p>STILL is currently preparing for iOS release and is not yet publicly available on the App Store. For product questions or privacy inquiries, email Sparkish’s common support address at <a href="mailto:alarmcrew.support@gmail.com">alarmcrew.support@gmail.com</a>. When reporting an issue, include the app version, device model, iOS version, and reproduction steps. Please do not attach private original photos unless specifically requested.</p>
-<h2 id="section-2">Photo Library connection and permissions</h2>
-<p>STILL lets you switch between your iPhone Photo Library (PhotoKit) and the bundled STILL Sample Library from Settings in the Photos tab. If you granted Limited Selected Photos access, use the permission banner or Settings to pick additional photos or open iOS Settings.</p>
-<h2 id="section-3">Recovering deleted photos and reverting edits</h2>
-<p>Deleting photos in STILL deletes them from your iOS Photo Library. To recover deleted photos, open the Apple Photos app and check Recently Deleted (typically available for 30 days under iOS). Photo edits are saved non-destructively and can be reverted to the original from the editor.</p>
-<h2 id="section-4">Location-free sharing and on-device title suggestions</h2>
-<p>In the Share sheet, Share Copy and Photo Card exclude embedded GPS location metadata by default. Original mode preserves stored metadata and offers a direct button to switch to a location-stripped copy. On-device title suggestions appear only on compatible devices running iOS 26+ with Apple Intelligence enabled.</p></article>
+      <article class="document-body" lang="en" aria-label="Support"><h2 id="section-1">Contact and release status</h2>
+<p>STILL is a Korean-language photo gallery app for iPhone and iPad currently preparing for iOS release. For app or privacy questions, email Sparkish’s common support address at <a href="mailto:alarmcrew.support@gmail.com">alarmcrew.support@gmail.com</a>. When reporting an issue, include the app version (for example, 0.3.0), device model, iOS version, and reproduction steps. You do not need to attach original photos or shooting locations.</p>
+<h2 id="section-2">Sample Library and switching to your Photo Library</h2>
+<p>On first launch, STILL opens with 12 bundled sample photos so you can explore Photos, Albums, and Search without granting Photos permission. To view your own library, open Settings in the top right of the Photos tab, choose Library Source, and select your device photo library (PhotoKit). Both Full Access and Limited Selected Photos Access are supported, and you can adjust or revoke access anytime in iOS Settings.</p>
+<h2 id="section-3">Reverting edits and recovering deleted photos</h2>
+<p>Non-destructive adjustments and PencilKit drawings are stored locally, while edits and revert metadata applied to device photos, favorites, album updates, and deletions are saved to your iOS system Photo Library (and may sync via iCloud Photos). You can revert edits to the original from the editor. To recover deleted photos, open Apple Photos and check Recently Deleted.</p>
+<h2 id="section-4">Distinguishing file GPS metadata from Photo Card location labels</h2>
+<p>STILL’s share sheet offers three modes: Share Copy, Photo Card, and Original.</p>
+<ul>
+  <li><strong>Include file location metadata (GPS)</strong>: Controls whether GPS coordinates are embedded inside exported JPEG Share Copies and Photo Cards; off (excluded) by default.</li>
+  <li><strong>Show shooting place on card</strong>: A separate toggle controlling whether a visible place caption is printed at the bottom of a Photo Card image, independent of the file GPS metadata setting.</li>
+  <li><strong>Original</strong>: Sends the original file and stored metadata as-is, which may include shooting location.</li>
+</ul>
+<p>On-device title suggestions run locally via Apple Vision and Apple Foundation Models on compatible devices where supported.</p></article>
       <a class="back-link document-end" href="/still/en/">← STILL · Back to the app</a>
     </div>
   </main>

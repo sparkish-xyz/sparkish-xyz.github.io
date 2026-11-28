@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STILL | A Quiet iOS Photo Gallery</title>
-  <meta name="description" content="View photos in their original aspect ratio, browse by camera and focal length EXIF, edit non-destructively, and share without location leaks. Preparing for iOS release.">
+  <meta name="description" content="A Korean-language iPhone and iPad photo gallery without sign-in. Browse by EXIF, view uncropped, edit non-destructively, and share Photo Cards with separate GPS controls.">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://sparking.win/still/en/">
   <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/">
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sparking.win/still/en/">
   <meta property="og:title" content="STILL | A Quiet iOS Photo Gallery">
-  <meta property="og:description" content="View photos in their original aspect ratio, browse by EXIF metadata, edit non-destructively, and share with location control on iOS.">
+  <meta property="og:description" content="Uncropped viewing, EXIF browsing, non-destructive editing, and Photo Card sharing with separate file GPS controls for iPhone and iPad.">
   <meta property="og:image" content="https://sparking.win/still/assets/app-icon.png">
   <link rel="icon" href="/still/assets/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/still/assets/app-icon.png">
   <link rel="stylesheet" href="/still/assets/still.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | A Quiet iOS Photo Gallery","description":"View photos in their original aspect ratio, browse by camera and focal length EXIF, edit non-destructively, and share without location leaks.","url":"https://sparking.win/still/en/","inLanguage":"en","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS 18.0+ (in preparation)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | A Quiet iOS Photo Gallery","description":"A Korean-language iPhone and iPad photo gallery without sign-in. Browse by EXIF, view uncropped, edit non-destructively, and share Photo Cards with separate GPS controls.","url":"https://sparking.win/still/en/","inLanguage":"en","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS, iPadOS (in preparation)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
   <script type="module" src="/assets/site-analytics.js"></script>
 </head>
 <body>
@@ -29,8 +29,9 @@
       <a class="brand" href="/still/en/" aria-label="STILL home"><img src="/still/assets/app-icon-128.webp" width="30" height="30" alt="">STILL</a>
       <div class="nav-group">
         <nav class="section-nav" aria-label="Page sections">
+          <a href="#screens">Screens</a>
           <a href="#exif-gallery">EXIF gallery</a>
-          <a href="#sharing">Editing and sharing</a>
+          <a href="#sharing">Sharing</a>
         </nav>
         <nav class="langs" aria-label="Page language">
           <a href="/still/ko/" hreflang="ko" lang="ko">한국어</a>
@@ -46,48 +47,64 @@
       <div class="shell hero">
         <div class="hero-copy">
           <h1 id="hero-title"><span>A quiet gallery</span><span>for your photos.</span></h1>
-          <p class="lead">Uncropped viewing, EXIF filtering, non-destructive editing, and GPS-free sharing for iOS.</p>
+          <p class="lead">Browse by EXIF, view uncropped, and share Photo Cards on iOS.</p>
           <div class="hero-actions">
-            <a class="btn" href="#exif-gallery">Explore features</a>
+            <a class="btn" href="#screens">View app screens</a>
             <a class="btn-quiet" href="#release">Release status</a>
           </div>
         </div>
         <figure class="hero-stage">
-          <div class="diptych">
-            <div class="plate-frame">
-              <img src="/still/assets/sample/sparks-lake.webp" width="439" height="587" alt="Sample lake reflection photograph of Sparks Lake framed by evergreens" fetchpriority="high">
-              <div class="plate-scrim">
-                <div class="plate-meta-left">
-                  <span class="plate-camera">SONY ILCE-7M2</span>
-                  <span class="plate-title">Sparks Lake</span>
-                </div>
-                <div class="plate-exif" aria-label="EXIF exposure readings">
-                  <span class="exif-val">24 mm</span>
-                  <span class="exif-val exif-val--muted">f / 2.8</span>
-                  <span class="exif-val exif-val--muted">1 / 500 s</span>
-                  <span class="exif-val exif-val--muted">ISO 64</span>
-                </div>
-              </div>
+          <div class="release-pair">
+            <div class="screen-frame">
+              <img src="/still/assets/screenshots/ipad-02-viewer.webp" width="1080" height="1440" alt="STILL 0.3.0 iPad full-screen viewer with original-ratio photograph, title, EXIF metadata, and action bar" fetchpriority="high">
             </div>
-            <div class="plate-frame">
-              <img src="/still/assets/sample/cascade-mist.webp" width="439" height="587" alt="Sample misty mountain ridges in the Cascade Range">
-              <div class="plate-scrim">
-                <div class="plate-meta-left">
-                  <span class="plate-camera">iPhone 16 Pro</span>
-                  <span class="plate-title">Cascade Range</span>
-                </div>
-                <div class="plate-exif" aria-label="EXIF exposure readings">
-                  <span class="exif-val">48 mm</span>
-                  <span class="exif-val exif-val--muted">f / 1.78</span>
-                </div>
-              </div>
+            <div class="screen-frame">
+              <img src="/still/assets/screenshots/iphone-01-photos.webp" width="720" height="1566" alt="STILL 0.3.0 iPhone Photos timeline grid with date sections and RAW and LIVE badges">
             </div>
           </div>
           <figcaption class="stage-caption">
-            <span>Bundled STILL sample library photographs</span>
-            <span>Preparing for iOS release</span>
+            <span>STILL 0.3.0 release-candidate screens (iPad &amp; iPhone)</span>
+            <span>Preparing for iOS</span>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="screens-band" id="screens" aria-labelledby="screens-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="screens-title">Real iPhone and iPad screens</h2>
+          <p>Explore 12 bundled samples on first launch without Photos permission, then switch in Settings to Full or Limited device library access.</p>
+        </header>
+        <div class="screens-trio">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/screenshots/iphone-02-viewer.webp" width="720" height="1566" alt="STILL iPhone single-photo viewer showing custom title, caption, and 24 mm, f/2.8, 1/500 s, ISO 64 EXIF">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>Original-ratio viewer · iPhone</h3>
+              <p>Add custom titles and notes while reading focal length, aperture, shutter speed, and ISO at a glance.</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/screenshots/iphone-03-albums.webp" width="720" height="1566" alt="STILL iPhone Albums tab showing Favorites, custom albums, and EXIF smart collection chips">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>Albums &amp; EXIF collections · iPhone</h3>
+              <p>Keep Favorites and albums alongside automatic groupings by camera model, focal length, aperture, and ISO.</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/screenshots/ipad-01-photos.webp" width="1080" height="1440" alt="STILL iPad Photos tab showing a 6-column chronological grid with RAW and LIVE badges">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>Wide timeline grid · iPad</h3>
+              <p>Browse by All Photos, Month, or Year with RAW and LIVE badges arranged for the iPad canvas.</p>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -95,7 +112,7 @@
       <div class="shell">
         <header class="section-head">
           <h2 id="exif-title">Browse by camera, lens, and exposure</h2>
-          <p>Filter by camera model and focal length in Photos, open EXIF Smart Collections in Albums, or search by aperture and ISO. Missing fields stay empty.</p>
+          <p>Filter by camera model and focal length in Photos, open EXIF collections in Albums, or search by aperture and ISO. Missing fields stay empty.</p>
         </header>
         <div class="filter-bar">
           <div class="filter-chips" role="group" aria-label="Filter sample photographs by EXIF" data-exif-filters>
@@ -203,14 +220,14 @@
     <section class="craft-band" id="craft" aria-labelledby="craft-title">
       <div class="shell craft-layout">
         <div class="craft-intro">
-          <h2 id="craft-title">Viewing, editing, and organizing in one loop</h2>
-          <p>Reads directly from Apple Photos without duplicating files. Every edit stays reversible.</p>
+          <h2 id="craft-title">Viewing, editing, and local storage</h2>
+          <p>Works locally with Apple Photos without uploading files to a developer server. Every edit stays reversible.</p>
         </div>
         <ol class="spec-rows">
           <li class="spec-row">
             <h3>Original aspect ratio and slideshow</h3>
             <div class="spec-row-body">
-              <p>Opens uncropped by default, toggles fill-screen anytime, hides controls on tap, and plays 3s, 5s, or 8s cross-dissolve slideshows.</p>
+              <p>Opens uncropped by default, toggles fill-screen anytime, hides controls on tap, and plays 3s, 5s, or 8s slideshows.</p>
               <div class="spec-figures">
                 <span>Uncropped default</span>
                 <span>3s / 5s / 8s</span>
@@ -218,31 +235,32 @@
             </div>
           </li>
           <li class="spec-row">
-            <h3>16 adjustments and 10 filters</h3>
+            <h3>Non-destructive edits and drawing</h3>
             <div class="spec-row-body">
-              <p>CoreImage studio with exposure, highlights, shadows, black point, warmth, ten crop ratios, perspective correction, PencilKit markup, and instant revert.</p>
+              <p>Adjustments and PencilKit drawings stay in local app storage; device photo edits and revert data save to Apple Photos.</p>
               <div class="spec-figures">
-                <span>16 adjustments</span>
-                <span>10 filters</span>
+                <span>Non-destructive</span>
                 <span>PencilKit</span>
+                <span>Revert to original</span>
               </div>
             </div>
           </li>
           <li class="spec-row">
-            <h3>Albums without duplicate files</h3>
+            <h3>Direct PhotoKit without duplicates</h3>
             <div class="spec-row-body">
-              <p>References Apple Photos directly. Album removal stays separate from deletion, with Limited Access and a bundled Sample Library supported.</p>
+              <p>Start with 12 bundled samples without permission, then connect Full or Limited library access; iCloud originals load via PhotoKit.</p>
               <div class="spec-figures">
+                <span>12 samples included</span>
                 <span>Direct PhotoKit</span>
-                <span>Limited access</span>
               </div>
             </div>
           </li>
           <li class="spec-row">
             <h3>On-device photo titles</h3>
             <div class="spec-row-body">
-              <p>Save custom titles inside STILL without renaming originals. Compatible iOS 26+ devices suggest titles locally via Apple Foundation Models.</p>
+              <p>Titles and captions save locally in <code>UserDefaults</code>; title suggestions run on-device via Apple Vision and Foundation Models.</p>
               <div class="spec-figures">
+                <span>Apple Vision</span>
                 <span>Foundation Models</span>
                 <span>On-device</span>
               </div>
@@ -255,48 +273,36 @@
     <section class="sharing-band" id="sharing" aria-labelledby="sharing-title">
       <div class="shell sharing-split">
         <div class="sharing-copy">
-          <h2 id="sharing-title">Check location metadata before you share</h2>
-          <p>Preview the exact export before opening the share sheet. Share Copy and Photo Card strip GPS coordinates by default.</p>
+          <h2 id="sharing-title">Separate controls for file GPS and card location</h2>
+          <p>Exports create a temporary file for your chosen destination in the iOS share sheet. Embedded file GPS and the visible place label on a Photo Card are separate toggles.</p>
           <dl class="mode-list">
             <div class="mode-item">
-              <dt>Share Copy (default)</dt>
-              <dd>Exports an edited JPEG copy while keeping the original intact and GPS metadata off.</dd>
+              <dt>Share Copy (JPEG)</dt>
+              <dd>Exports an edited JPEG copy while keeping the original intact. File GPS metadata is optional and off by default.</dd>
             </div>
             <div class="mode-item">
-              <dt>Photo Card</dt>
-              <dd>Prints camera model, title, date, and monospace EXIF onto the frame, with independent toggles for card text and file GPS.</dd>
+              <dt>Photo Card (JPEG)</dt>
+              <dd>Renders photo and EXIF onto one frame. <strong>Visible place text on the card</strong> and <strong>embedded file GPS metadata</strong> toggle independently.</dd>
             </div>
             <div class="mode-item">
               <dt>Original</dt>
-              <dd>Preserves original format and stored metadata, warning when location is included with a one-tap switch to a stripped copy.</dd>
+              <dd>Exports the original file format and metadata as stored, which may include shooting location.</dd>
             </div>
           </dl>
         </div>
 
         <div class="export-stage" data-export-stage data-mode="photoCard">
-          <div class="mode-tabs" role="tablist" aria-label="Export preview mode">
-            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="copy" data-summary-label="Share Copy" data-summary-detail="JPEG, current edits, GPS stripped">Share Copy</button>
-            <button class="chip" type="button" role="tab" aria-selected="true" tabindex="0" data-mode="photoCard" data-summary-label="Photo Card" data-summary-detail="JPEG, EXIF printed, file GPS stripped">Photo Card</button>
-            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="original" data-summary-label="Original" data-summary-detail="Original format, stored metadata kept">Original</button>
+          <div class="mode-tabs" role="tablist" aria-label="Share mode location rules">
+            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="copy" data-summary-label="Share Copy (JPEG)" data-summary-detail="File GPS optional (off by default) · no card text">Share Copy</button>
+            <button class="chip" type="button" role="tab" aria-selected="true" tabindex="0" data-mode="photoCard" data-summary-label="Photo Card (JPEG)" data-summary-detail="File GPS off (optional) · separate card place toggle">Photo Card</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="original" data-summary-label="Original" data-summary-detail="Original format · may retain shooting location">Original</button>
           </div>
-          <figure class="export-preview">
-            <img loading="lazy" src="/still/assets/sample/seoul-light.webp" width="439" height="587" alt="Photo Card preview example with afternoon curtain light">
-            <div class="plate-scrim" aria-hidden="true">
-              <div class="plate-meta-left">
-                <span class="plate-camera">SHOT ON FUJIFILM X100VI</span>
-                <span class="plate-title">Afternoon Light</span>
-              </div>
-              <div class="plate-exif">
-                <span class="exif-val">35 mm</span>
-                <span class="exif-val exif-val--muted">f / 2.0</span>
-                <span class="exif-val exif-val--muted">1 / 250 s</span>
-                <span class="exif-val exif-val--muted">ISO 200</span>
-              </div>
-            </div>
+          <figure class="export-shot">
+            <img loading="lazy" src="/still/assets/screenshots/ipad-03-card.webp" width="1080" height="1440" alt="STILL iPad Share screen showing Photo Card preview with independent switches for card EXIF, card place text, and file GPS metadata">
           </figure>
           <p class="export-summary">
-            <strong data-export-label>Photo Card</strong>
-            <span data-export-detail>JPEG, EXIF printed, file GPS stripped</span>
+            <strong data-export-label>Photo Card (JPEG)</strong>
+            <span data-export-detail>File GPS off (optional) · separate card place toggle</span>
           </p>
         </div>
       </div>
@@ -306,7 +312,7 @@
       <div class="shell release-grid">
         <div class="release-head">
           <h2 id="release-title">Preparing for iOS release</h2>
-          <p>STILL is preparing its iOS release candidate. An App Store link will appear here once confirmed.</p>
+          <p>STILL 0.3.0 (1) is preparing its App Store release. The official App Store link will appear here once confirmed.</p>
           <div class="release-actions">
             <a class="btn-quiet" href="/still/en/privacy/">Privacy Policy</a>
             <a class="btn-quiet" href="/still/en/support/">Support</a>
@@ -314,20 +320,20 @@
         </div>
         <dl class="facts-list">
           <div class="fact-item">
-            <dt>Platform</dt>
-            <dd>iPhone and iPad targeting iOS 18.0+. On-device title suggestions require compatible iOS 26+ hardware.</dd>
+            <dt>Devices and language</dt>
+            <dd>Korean-language photo gallery app for iPhone and iPad (version 0.3.0), with no account required.</dd>
           </div>
           <div class="fact-item">
-            <dt>Account and storage</dt>
-            <dd>Source build 0.3.0 requires no account and works locally. Final disclosures will be confirmed before launch.</dd>
+            <dt>No ads, analytics, or external SDKs</dt>
+            <dd>The iOS app contains no ads, analytics, developer server, or external SDKs and performs no user tracking.</dd>
           </div>
           <div class="fact-item">
-            <dt>Accessibility</dt>
-            <dd>Supports Dynamic Type, Reduce Motion, and an in-app Reduce Transparency toggle.</dd>
+            <dt>Storage and iCloud</dt>
+            <dd>Titles and settings live in <code>UserDefaults</code>; edits and drawings stay local while device library edits, albums, favorites, and deletions sync with Apple Photos.</dd>
           </div>
           <div class="fact-item">
-            <dt>Screens and language</dt>
-            <dd>Photos come from STILL’s sample library. Current app UI is Korean; final screenshots and icon follow release confirmation.</dd>
+            <dt>Support contact</dt>
+            <dd>Reach Sparkish common support at <code>alarmcrew.support@gmail.com</code>. No original photos or location data needed.</dd>
           </div>
         </dl>
       </div>

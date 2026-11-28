@@ -6,7 +6,15 @@ const locales = ['ko', 'en', 'ja'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
 const contact = 'mailto:alarmcrew.support@gmail.com';
-const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}/i;
+const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|iPhone Duo/i;
+const expectedScreenshots = [
+  '/still/assets/screenshots/ipad-02-viewer.webp',
+  '/still/assets/screenshots/iphone-01-photos.webp',
+  '/still/assets/screenshots/iphone-02-viewer.webp',
+  '/still/assets/screenshots/iphone-03-albums.webp',
+  '/still/assets/screenshots/ipad-01-photos.webp',
+  '/still/assets/screenshots/ipad-03-card.webp',
+];
 
 test('the STILL language cover routes readers to their preferred locale', async ({ browser }) => {
   for (const [browserLocale, edition] of [['ko-KR', 'ko'], ['ja-JP', 'ja'], ['fr-FR', 'en']]) {
@@ -30,7 +38,7 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
       expect(sitemap).toContain('<loc>' + origin + '/still/' + locale + '/' + suffix + '</loc>');
     }
   }
-  expect(summary).toMatch(/STILL[\s\S]*in release preparation/);
+  expect(summary).toMatch(/STILL 0\.3\.0[\s\S]*release preparation/);
   const hub = await (await request.get('/')).text();
   const graph = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]!)['@graph'];
   const app = graph.find((node: { '@type': string }) => node['@type'] === 'ItemList').itemListElement
@@ -45,7 +53,7 @@ for (const locale of locales) {
   test.describe(locale + ' STILL edition', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('content, sample photographs, and localized legal pages work without JavaScript', async ({ page, request }) => {
+    test('content, 6 release screenshots, sample photos, and localized legal pages work without JavaScript', async ({ page, request }) => {
       const base = '/still/' + locale + '/';
       await page.goto(base);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
@@ -53,6 +61,20 @@ for (const locale of locales) {
       await expect(page.locator('#release-title')).toContainText(/준비|Preparing|準備/);
       expect(await page.content()).not.toMatch(prohibited);
 
+      // Verify all 6 official release screenshots are rendered and loaded
+      const screenImgs = page.locator('.hero-stage img, .screens-trio img, .export-shot img');
+      await expect(screenImgs).toHaveCount(6);
+      const renderedSrcs: string[] = [];
+      for (const pic of await screenImgs.all()) {
+        const url = (await pic.getAttribute('src'))!;
+        renderedSrcs.push(url);
+        expect((await request.get(url)).ok()).toBe(true);
+        await pic.scrollIntoViewIfNeeded();
+        await expect.poll(() => pic.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      }
+      expect(renderedSrcs).toEqual(expectedScreenshots);
+
+      // Verify all 6 bundled sample photos in the EXIF contact sheet
       const sampleImages = page.locator('.contact-grid img');
       await expect(sampleImages).toHaveCount(6);
       for (const pic of await sampleImages.all()) {
@@ -74,7 +96,9 @@ for (const locale of locales) {
           await expect(body).toContainText('Byunghak Ko');
           await expect(body).toContainText('0.3.0');
           await expect(body).toContainText('PhotoKit');
+          await expect(body).toContainText('Vision');
           await expect(body).toContainText('Foundation Models');
+          await expect(body).toContainText('GPS');
           await expect(body).toContainText('Firebase Analytics');
         }
         if (kind === 'terms') {
@@ -94,23 +118,23 @@ for (const locale of locales) {
         await expect(page.locator('.skip')).toBeFocused();
         const metrics = await page.evaluate(() => {
           const controls = Array.from(document.querySelectorAll('.hero-actions a, .langs a, .footlinks a, .brand'));
-          const diptych = document.querySelector('.diptych')!.getBoundingClientRect();
+          const pair = document.querySelector('.release-pair')!.getBoundingClientRect();
           const heroShell = document.querySelector('.hero')!.getBoundingClientRect();
           return {
             overflow: document.documentElement.scrollWidth - window.innerWidth,
-            diptychOverhang: Math.round(diptych.right - heroShell.right),
+            pairOverhang: Math.round(pair.right - heroShell.right),
             wraps: controls.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
           };
         });
         expect(metrics.overflow, `${locale} ${width}px overflow`).toBe(0);
-        expect(metrics.diptychOverhang, `${locale} ${width}px diptych right edge`).toBeLessThanOrEqual(1);
+        expect(metrics.pairOverhang, `${locale} ${width}px release-pair right edge`).toBeLessThanOrEqual(1);
         expect(metrics.wraps, `${locale} ${width}px wraps`).toEqual([]);
       }
     });
   });
 }
 
-test('interactive EXIF filter and export mode preview respond to pointer and keyboard', async ({ page }) => {
+test('interactive EXIF filter and share mode tabs respond to pointer and keyboard', async ({ page }) => {
   await page.goto('/still/ko/');
   await page.getByRole('button', { name: 'SONY ILCE-7M2' }).click();
   await expect(page.locator('[data-exif-status]')).toContainText('2 / 6');

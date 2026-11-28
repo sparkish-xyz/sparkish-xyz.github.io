@@ -1,21 +1,21 @@
-<h2>Scope and pre-release notice</h2>
-<p>Service operator: Byunghak Ko (Sparkish). Prepared on: 2026-11-28.</p>
-<p>This notice describes data handling verified in the pre-release STILL iOS app codebase (source version 0.3.0). STILL is not yet publicly released on the App Store. If final release-candidate verification introduces any changes to data handling or integrated services, this policy will be updated prior to public launch.</p>
-<h2>No account and on-device storage</h2>
-<p>In the inspected source build, STILL requires no account, sign-in, or profile and operates no proprietary STILL server. App preferences and custom photo titles or captions are stored locally in <code>UserDefaults</code> on your device, and non-destructive adjustment recipes and PencilKit markup data are stored locally in the app’s <code>Application Support</code> directory.</p>
-<h2>Photo Library access and iCloud Photos</h2>
-<p>STILL requests iOS Photo Library permissions (read/write and add) to display your device library, organize albums, save non-destructive edits, or delete photos upon your confirmation. STILL supports Full Access, Limited Selected Photos Access, or exploring the bundled 12-photo Sample Library without granting library permission.</p>
-<p>Adding photos to albums references Apple Photos directly without duplicating original files. Deleting photos in STILL deletes them from your system Photo Library, which also syncs across your Apple devices if iCloud Photos is enabled. Recovery of deleted photos is handled through Apple Photos’ Recently Deleted album. When downloading remote originals stored in iCloud Photos, STILL uses Apple’s system PhotoKit APIs.</p>
-<h2>EXIF metadata and location-stripped sharing</h2>
-<p>STILL reads genuine EXIF metadata (camera model, focal length, aperture, shutter speed, ISO, and dimensions) locally via Apple ImageIO without uploading photos to an external server.</p>
-<p>When sharing, the default Share Copy mode and Photo Card mode exclude embedded GPS location metadata from the exported JPEG file by default. Location metadata is included only when you explicitly turn it on or choose Original mode. Temporary export files are handed to the iOS system share sheet, after which shared copies are governed by the recipient app or service.</p>
-<h2>On-device title suggestions</h2>
-<p>On compatible iOS 26+ devices with Apple Intelligence enabled, requesting optional photo title suggestions analyzes the photo and its metadata locally using Apple’s Vision framework and Foundation Models (<code>SystemLanguageModel</code>). In the inspected build, photos are not uploaded to external AI servers.</p>
-<h2>Third-party SDKs and tracking</h2>
-<p>The inspected STILL source codebase (0.3.0) includes no third-party analytics, crash-reporting, advertising, or payment SDKs, and STILL does not sell personal data or track users across apps. If any analytics, diagnostics, or purchase services are added in the final release candidate, they will be disclosed here before release.</p>
-<h2>Your controls and data deletion</h2>
-<p>You can reset custom titles inside STILL, revert edits to original at any time, change or revoke Photo Library access in iOS Settings, or delete the app to remove app-local preferences, titles, and saved adjustment files. Photos and albums stored in Apple Photos remain managed through iOS Photos and your iCloud settings.</p>
-<h2>This website</h2>
-<p>Sparkish product landing pages (<code>/still/ko/</code>, <code>/still/en/</code>, <code>/still/ja/</code>) use Firebase Analytics to measure page views. Support, privacy, and terms document pages do not load analytics scripts, and this website does not accept photo uploads, sign-ins, or payments.</p>
+<h2>Scope and core principles</h2>
+<p>Service operator: Byunghak Ko (Sparkish). Verified version: STILL 0.3.0 (1). Date: 2026-11-28.</p>
+<p>STILL is a Korean-language iPhone and iPad photo gallery app that works without an account or sign-in. The developer does not collect photos, identifiers, or usage logs to any server, and the STILL iOS app contains no advertising, no analytics, no developer backend server, no external third-party SDKs, and no user tracking.</p>
+<h2>Photos, camera metadata, and on-device processing</h2>
+<p>The bundled 12-photo Sample Library opens on first launch without requesting Photos permission. When you switch to your device library in Settings (Full Access or Limited Selected Photos Access), STILL reads the permitted photos, capture timestamps, camera EXIF metadata, stored photo locations, and albums locally on your device.</p>
+<p>Photos stored only in iCloud can be downloaded to your device through Apple’s Photos service (PhotoKit). Optional photo title suggestions process the image and capture metadata entirely on-device using Apple Vision and Apple Foundation Models on compatible devices, without uploading photos to external servers.</p>
+<h2>Storage and deletion</h2>
+<p>Custom photo titles, captions, and app settings are stored locally in <code>UserDefaults</code>, while non-destructive edit adjustments and PencilKit drawings are stored locally in the app’s private storage (<code>Application Support</code>). Deleting STILL removes this app-local data from your device.</p>
+<p>Edits and revert metadata applied to device photos, favorites, album changes, and photo deletions are written to the iOS system Photo Library and may sync across your Apple devices according to your iCloud Photos settings. Adding a photo to an album does not duplicate the original file, and deleted photos can be recovered from Apple Photos’ Recently Deleted album. You can change selected photos or revoke Photos permission at any time in iOS Settings.</p>
+<h2>File sharing and location controls</h2>
+<p>When exporting, STILL creates a temporary file and hands it to the iOS system share sheet, where you choose the destination app or recipient. Once saved or shared, those copies are governed by the receiving app or recipient.</p>
+<ul>
+  <li><strong>Original</strong>: Preserves the original file format and metadata, so capture location (GPS) may remain in the exported file.</li>
+  <li><strong>Share Copy (JPEG) &amp; Photo Card — file GPS metadata</strong>: You can choose whether to include embedded GPS location metadata in exported JPEG copies and Photo Cards; it is excluded (off) by default.</li>
+  <li><strong>Photo Card — visible location label</strong>: Printing a place name caption on the Photo Card image is a <strong>separate setting from file GPS metadata</strong>. You can turn the visible location caption on or off independently of whether GPS metadata is embedded in the image file.</li>
+</ul>
+<h2>No in-app SDKs and website notice</h2>
+<p>The STILL iOS app (0.3.0) includes no ads, no analytics, no crash-reporting or payment SDKs, and no developer server, and it does not sell personal data or track users across apps.</p>
+<p>Separately, the Sparkish website product landing pages (<code>/still/ko/</code>, <code>/still/en/</code>, <code>/still/ja/</code>) use Firebase Analytics to measure page views. These privacy, support, and terms document pages load no analytics scripts, and this website does not accept photo uploads, sign-ins, or payments.</p>
 <h2>Contact</h2>
-<p>For privacy questions, contact Sparkish’s common support address at <a href="mailto:alarmcrew.support@gmail.com">alarmcrew.support@gmail.com</a>. Any dedicated STILL contact details or final release notices will be updated here once confirmed.</p>
+<p>For privacy or app questions, email Sparkish’s common support address at <a href="mailto:alarmcrew.support@gmail.com">alarmcrew.support@gmail.com</a>. You do not need to attach original photos or shooting locations.</p>

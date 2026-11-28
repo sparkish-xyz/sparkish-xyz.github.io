@@ -1,15 +1,98 @@
 {
   "product": "STILL",
   "sourceRepository": "still-galleary",
+  "sourceWorktree": "bengHak/prepare-ios-appstore-release",
   "sourceCommit": "167702a",
   "sourceVersion": "0.3.0 (1)",
   "updatedAt": "2026-11-28",
   "releaseStatus": "in-preparation",
-  "pendingAssets": [
-    "Official iOS AppIcon (1024x1024) once added to AppIcon.appiconset",
-    "Official release-candidate iOS simulator/device screenshots once finalized by iOS release worker"
-  ],
+  "encoding": {
+    "tool": "cwebp",
+    "screenshots": {
+      "quality": 88,
+      "method": 6,
+      "metadata": "none",
+      "aspectRatioPreserved": true,
+      "crop": false,
+      "iphoneResizeWidth": 720,
+      "ipadResizeWidth": 1080
+    },
+    "samples": {
+      "quality": 90,
+      "crop": false
+    }
+  },
   "sources": {
+    "app-icon.png": {
+      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+      "source_sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
+      "sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
+      "width": 1024,
+      "height": 1024,
+      "note": "Official STILL iOS AppIcon (Still.png); byte-for-byte copy from release-candidate worktree."
+    },
+    "app-icon-128.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+      "source_sha256": "0309cb05d72b2727dadb8c06d5fc5f77b137890f15f21a632f5c77c77f3b25d9",
+      "sha256": "c5c1cff1b5e106a3b0dad988e11a39490cfc5f409a03c8ba03ca76451dc57853",
+      "width": 128,
+      "height": 128,
+      "note": "128x128 WebP derivative of official STILL AppIcon for Sparkish hub and navigation."
+    },
+    "screenshots/iphone-01-photos.webp": {
+      "source": "release/screenshots/iphone/01-photos.jpg",
+      "source_sha256": "74f661ffd3b2b1e8fb99d9ab54d1134cf9962a43f99ae870b746bb13a2eb4227",
+      "sha256": "8d3e0747f7985d12e3c9ab851aa725801a94dd30684712bd6f59f7a060d45400",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL 0.3.0 iPhone Photos tab timeline with RAW and LIVE badges"
+    },
+    "screenshots/iphone-02-viewer.webp": {
+      "source": "release/screenshots/iphone/02-viewer.jpg",
+      "source_sha256": "80d2fb4c43274b9bd78d3d012947aac7920b98c03afef534fc1e24c5e1234d12",
+      "sha256": "4a419824cc315c7c985dbe168cca562bf2c07e47ed92b0b20109de2ab27d84d2",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL 0.3.0 iPhone single-photo original-ratio viewer with title, caption, and EXIF"
+    },
+    "screenshots/iphone-03-albums.webp": {
+      "source": "release/screenshots/iphone/03-albums.jpg",
+      "source_sha256": "b4f9d7897e3c19834fdb0fa5ec2160109a8891560197a39f0ca513ba3d554c32",
+      "sha256": "1573b435b3fb9d81d3b611fc0ff3c862e4c1f0e0f4f3e8dbd59687fa82cdb176",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone",
+      "description": "STILL 0.3.0 iPhone Albums tab with Favorites, user albums, and EXIF smart collection chips"
+    },
+    "screenshots/ipad-01-photos.webp": {
+      "source": "release/screenshots/ipad/01-photos.jpg",
+      "source_sha256": "f6d2445919146346a32812f09d5e6bd11e6d8a6ed2422ab284e13f150ce3f097",
+      "sha256": "4185aee3a990c83383edc2cb78b17bd6304a7ce5107640a57440fb11e5c7bdb1",
+      "width": 1080,
+      "height": 1440,
+      "device": "iPad",
+      "description": "STILL 0.3.0 iPad Photos tab 6-column timeline grid"
+    },
+    "screenshots/ipad-02-viewer.webp": {
+      "source": "release/screenshots/ipad/02-viewer.jpg",
+      "source_sha256": "06ace588350a9a191056bfd881b6557718dbf42465add6b41f06de34155a1e01",
+      "sha256": "8ffdb604a3261796bc3f4f60f8ce01262f10a3d7145e4d8e97307412736c165a",
+      "width": 1080,
+      "height": 1440,
+      "device": "iPad",
+      "description": "STILL 0.3.0 iPad full-canvas photo viewer with title and EXIF footer"
+    },
+    "screenshots/ipad-03-card.webp": {
+      "source": "release/screenshots/ipad/03-card.jpg",
+      "source_sha256": "441bc018f5538efd962cfc833782f55f28de5b6280666ac9b7eae04365f68b76",
+      "sha256": "1893ea1abffef1c45033bce94176c6fe229936289a66d0688190c4d36b80c4d4",
+      "width": 1080,
+      "height": 1440,
+      "device": "iPad",
+      "description": "STILL 0.3.0 iPad Photo Share and Photo Card screen with separate toggles for EXIF text, card location label, and file GPS metadata"
+    },
     "sample/sparks-lake.webp": {
       "source": "Projects/Shared/DesignSystem/Resources/Assets.xcassets/still_photo_0.imageset/still_photo_0.jpg",
       "sourceCommit": "167702a",
@@ -69,23 +152,6 @@
       "height": 587,
       "description": "Bend, Oregon — sunlit path through mossy forest",
       "note": "Bundled sample photograph from STILL iOS DesignSystem asset catalog; converted to WebP without cropping."
-    },
-    "app-icon.png": {
-      "source": "generated-placeholder-emblem",
-      "status": "temporary-web-emblem-awaiting-official-ios-appicon",
-      "sha256": "ce4953542a5f517e29d76764f9a422e824d18584dba8e32c5004843578c3016a",
-      "width": 1024,
-      "height": 1024,
-      "paletteSource": "Projects/Shared/DesignSystem/Sources/StillTokens.swift (commit 167702a)",
-      "note": "STILL iOS AppIcon.appiconset in commit 167702a contains only Contents.json with no image asset. Replace byte-for-byte once the official iOS release AppIcon is finalized."
-    },
-    "app-icon-128.webp": {
-      "source": "still/assets/app-icon.png",
-      "status": "temporary-web-emblem-awaiting-official-ios-appicon",
-      "sha256": "a30daba3eb2fc990198d9f1baf1e69ef10f4d04aed85031a0f59dd0b215284c1",
-      "width": 128,
-      "height": 128,
-      "note": "128x128 WebP derivative of temporary STILL web emblem for Sparkish hub and navigation."
     }
   }
 }
