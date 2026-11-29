@@ -40,10 +40,10 @@
 <nav class="language-links" aria-label="文書の言語"><a href="/still/ko/privacy/" lang="ko" hreflang="ko">한국어</a><a href="/still/en/privacy/" lang="en" hreflang="en">English</a><a href="/still/ja/privacy/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
       </header>
       <article class="document-body" lang="ja" aria-label="プライバシーポリシー"><h2 id="section-1">適用範囲と基本方針</h2>
-<p>運営者：Byunghak Ko（Sparkish）。基準バージョン：STILL 0.3.0 (1)。作成日：2026-11-28。</p>
+<p>運営者：Byunghak Ko（Sparkish）。基準バージョン：STILL 0.3.0。作成日：2026-11-29。</p>
 <p>STILLは、会員登録なしで使える韓国語UIのiPhone・iPad向け写真ギャラリーアプリです。開発者は写真・識別子・利用履歴をサーバーへ収集せず、アプリ内に広告・分析・開発者サーバー・外部SDKを含まず、利用者追跡を行いません。</p>
 <h2 id="section-2">写真と撮影情報、オンデバイス処理</h2>
-<p>初回起動時に開く内蔵サンプルライブラリ（12枚）は、写真アクセス権限なしで閲覧できます。設定から端末の写真ライブラリ（すべての写真へのアクセス、または選択した写真のみの制限付きアクセス）を選ぶと、許可した写真・撮影日時・カメラ情報（EXIF）・写真に記録された位置情報・アルバムを端末内で読み込みます。</p>
+<p>STILL配信アプリは端末の写真ライブラリ（すべての写真へのアクセス、または選択した写真のみの制限付きアクセス）のみをPhotoKitで直接開きます。利用者が許可した範囲内で写真・撮影日時・カメラ情報（EXIF）・写真に記録された位置情報・アルバムを端末内のみで読み込み、権限が取り消された場合は端末写真へアクセスしません。</p>
 <p>iCloudにのみ保存された写真はAppleの写真サービス（PhotoKit）を通じて端末へダウンロードされます。タイトル提案機能では、Apple VisionとApple Foundation Modelsを使って端末内（オンデバイス）で画像と撮影情報を処理し、外部サーバーへ送信しません。</p>
 <h2 id="section-3">保存と削除</h2>
 <p>写真タイトル・一言メモ・アプリ設定は端末内の<code>UserDefaults</code>に、非破壊編集の値は端末内のアプリ保存領域（ローカル<code>Application Support</code>）に保存されます。アプリを削除すると、端末内のアプリデータも削除されます。</p>
