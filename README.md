@@ -48,7 +48,7 @@ When AquaTick images change, update **`aquatick/assets/`** and copy the same fil
 | `/alarmcrew/delete-account/` | Korean and English account/data deletion instructions |
 | `/still/` | STILL language detector / chooser |
 | `/still/ko/`, `/still/en/`, `/still/ja/` | Localized STILL pre-release landing pages |
-| `/still/{ko,en,ja}/{privacy,support,terms}/` | Localized STILL pre-release privacy, support, and terms documents |
+| `/still/{ko,en,ja}/{support,terms}/`, `/still/{ko,en,ja,fr,de,es,it}/privacy/` | Localized STILL pre-release support, terms, and 7-language privacy documents |
 
 AquaTick hreflang **x-default** is `https://sparking.win/aquatick/`.
 
@@ -62,7 +62,7 @@ page links to its existing Apple Standard EULA on Apple's official website.
 
 ### STILL — Quiet iOS Photo Gallery
 
-`/still/` chooses the reading language; `/still/{ko,en,ja}/` contains the pre-release product overview for STILL. Each locale has its own support, privacy, and terms pages. Edit `site-src/templates/still/` and `site-src/legal/content/still/`, then run `npm run generate`, `npm run check`, and `npx playwright test tests/still.spec.ts`.
+`/still/` chooses the reading language; `/still/{ko,en,ja}/` contains the pre-release product overview for STILL. Support and terms live under `/still/{ko,en,ja}/`, and the privacy policy is published in 7 languages (`/still/{ko,en,ja,fr,de,es,it}/privacy/`). Edit `site-src/templates/still/` and `site-src/legal/content/still/`, then run `npm run generate`, `npm run check`, and `npx playwright test tests/still.spec.ts`.
 
 Product source checked against `still-galleary` commit `167702a` (version `0.3.0`). See `still/assets/provenance.json` for the bundled sample photographs and temporary web emblem hashes. Do not add App Store links, store badges, or unverified third-party privacy claims until confirmed against the final iOS release candidate.
 

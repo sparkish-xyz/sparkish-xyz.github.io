@@ -48,7 +48,7 @@ test('all product landing pages load analytics; redirects and documents do not',
     const html = await (await request.get(path)).text();
     expect(html.match(/<script type="module" src="\/assets\/site-analytics.js"><\/script>/g), path).toHaveLength(1);
   }
-  for (const path of ['/aquatick/', '/lookfold/', '/lookfold/en/privacy/', '/still/', '/still/en/privacy/', '/ko/', '/en/', '/ja/', '/legal/', '/kinetto/privacy/']) {
+  for (const path of ['/aquatick/', '/lookfold/', '/lookfold/en/privacy/', '/still/', '/still/en/privacy/', '/still/fr/privacy/', '/still/de/privacy/', '/still/es/privacy/', '/still/it/privacy/', '/ko/', '/en/', '/ja/', '/legal/', '/kinetto/privacy/']) {
     expect(await (await request.get(path)).text(), path).not.toContain('/assets/site-analytics.js');
   }
 });

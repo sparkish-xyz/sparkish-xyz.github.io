@@ -156,7 +156,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/"/>
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ko/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/"/>
@@ -172,7 +172,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/en/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/"/>
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ja/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/"/>
@@ -573,7 +573,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ko/support/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/support/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/support/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/support/"/>
@@ -581,7 +581,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/en/support/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/support/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/support/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/support/"/>
@@ -589,7 +589,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ja/support/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/support/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/support/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/support/"/>
@@ -597,26 +597,86 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ko/privacy/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sparking.win/still/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sparking.win/still/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sparking.win/still/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sparking.win/still/it/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/privacy/"/>
   </url>
   <url>
     <loc>https://sparking.win/still/en/privacy/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sparking.win/still/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sparking.win/still/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sparking.win/still/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sparking.win/still/it/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/privacy/"/>
   </url>
   <url>
     <loc>https://sparking.win/still/ja/privacy/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sparking.win/still/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sparking.win/still/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sparking.win/still/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sparking.win/still/it/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://sparking.win/still/fr/privacy/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sparking.win/still/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sparking.win/still/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sparking.win/still/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sparking.win/still/it/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://sparking.win/still/de/privacy/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sparking.win/still/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sparking.win/still/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sparking.win/still/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sparking.win/still/it/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://sparking.win/still/es/privacy/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sparking.win/still/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sparking.win/still/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sparking.win/still/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sparking.win/still/it/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://sparking.win/still/it/privacy/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sparking.win/still/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://sparking.win/still/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sparking.win/still/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://sparking.win/still/it/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/privacy/"/>
   </url>
   <url>

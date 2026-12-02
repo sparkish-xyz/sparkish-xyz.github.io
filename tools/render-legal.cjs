@@ -3,7 +3,16 @@ const path = require('node:path');
 
 const sourceRoot = path.resolve(__dirname, '../site-src/legal');
 const config = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'documents.json'), 'utf8'));
-const languages = { en: 'English', ko: '한국어', ja: '日本語' };
+const languages = {
+  en: 'English',
+  ko: '한국어',
+  ja: '日本語',
+  fr: 'Français',
+  de: 'Deutsch',
+  es: 'Español',
+  it: 'Italiano',
+};
+const hubLanguages = ['en', 'ko', 'ja'];
 const copy = {
   en: {
     hub: 'Support & Legal', intro: 'Help, privacy, and terms for each Sparkish app.',
@@ -23,6 +32,30 @@ const copy = {
     original: '文書の言語', all: 'すべてのアプリの文書',
     privacy: 'プライバシーポリシー', terms: '利用規約', support: 'サポート', 'delete-account': 'アカウント・データ削除',
   },
+  fr: {
+    hub: 'Assistance et mentions légales', intro: 'Aide, confidentialité et conditions pour chaque app Sparkish.',
+    back: 'Retour à l’app', skip: 'Aller au contenu', documents: 'Documents', toc: 'Sur cette page',
+    original: 'Langue du document', all: 'Tous les documents des apps',
+    privacy: 'Politique de confidentialité', terms: 'Conditions d’utilisation', support: 'Assistance', 'delete-account': 'Suppression du compte et des données',
+  },
+  de: {
+    hub: 'Support & Rechtliches', intro: 'Hilfe, Datenschutz und Nutzungsbedingungen für jede Sparkish-App.',
+    back: 'Zurück zur App', skip: 'Zum Inhalt springen', documents: 'Dokumente', toc: 'Auf dieser Seite',
+    original: 'Dokumentsprache', all: 'Alle App-Dokumente',
+    privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', support: 'Support', 'delete-account': 'Konto- und Datenlöschung',
+  },
+  es: {
+    hub: 'Soporte y avisos legales', intro: 'Ayuda, privacidad y condiciones de cada app de Sparkish.',
+    back: 'Volver a la app', skip: 'Ir al contenido', documents: 'Documentos', toc: 'En esta página',
+    original: 'Idioma del documento', all: 'Todos los documentos de las apps',
+    privacy: 'Política de privacidad', terms: 'Condiciones de uso', support: 'Soporte', 'delete-account': 'Eliminación de cuenta y datos',
+  },
+  it: {
+    hub: 'Supporto e note legali', intro: 'Aiuto, privacy e termini per ogni app Sparkish.',
+    back: 'Torna all’app', skip: 'Vai al contenuto', documents: 'Documenti', toc: 'In questa pagina',
+    original: 'Lingua del documento', all: 'Tutti i documenti delle app',
+    privacy: 'Informativa sulla privacy', terms: 'Termini di utilizzo', support: 'Supporto', 'delete-account': 'Eliminazione di account e dati',
+  },
 };
 
 function escapeHTML(value) {
@@ -30,7 +63,12 @@ function escapeHTML(value) {
 }
 
 function hubPath(lang) {
-  return lang === 'en' ? '/legal/' : `/legal/${lang}/`;
+  return !hubLanguages.includes(lang) || lang === 'en' ? '/legal/' : `/legal/${lang}/`;
+}
+
+function landingPath(appId, lang) {
+  const app = config.apps[appId];
+  return app.landings[lang] ?? app.landings[app.defaultLanguage];
 }
 
 function documentLanguage(appId, kind, lang) {
@@ -41,6 +79,8 @@ function documentLanguage(appId, kind, lang) {
 
 function documentPath(appId, kind, lang) {
   const language = documentLanguage(appId, kind, lang);
+  const entry = config.apps[appId].documents[kind].locales[language];
+  if (entry.route) return entry.route;
   if (appId === 'aquatick' && kind === 'privacy') return '/aquatick/privacy/';
   return `${config.apps[appId].landings[language]}${kind}/`;
 }
@@ -114,9 +154,10 @@ function documentPage(appId, kind, lang) {
   alternates['x-default'] = documentPath(appId, kind, app.defaultLanguage);
   const text = copy[lang];
   const toc = headings.map(({ id, heading }) => `<li><a href="#${id}">${heading}</a></li>`).join('');
+  const appLanding = landingPath(appId, lang);
   const content = `  <main id="main" class="shell document-layout">
     <aside class="document-sidebar">
-      <a class="product-link" href="${app.landings[lang]}"><img src="${app.icon}" width="40" height="40" alt=""><span>${app.name}</span></a>
+      <a class="product-link" href="${appLanding}"><img src="${app.icon}" width="40" height="40" alt=""><span>${app.name}</span></a>
       <nav class="document-nav" aria-label="${text.documents}">${Object.keys(app.documents).map(item =>
         `<a href="${documentPath(appId, item, lang)}"${item === kind ? ' aria-current="page"' : ''}>${text[item]}</a>`,
       ).join('')}</nav>
@@ -125,13 +166,13 @@ function documentPage(appId, kind, lang) {
     </aside>
     <div class="document-main">
       <header class="document-heading">
-        <a class="back-link" href="${app.landings[lang]}">← ${text.back}</a>
+        <a class="back-link" href="${appLanding}">← ${text.back}</a>
         <p class="eyebrow">${app.name}</p>
         <h1>${escapeHTML(document.title)}</h1>
 ${languageLinks(locales, lang, language => documentPath(appId, kind, language))}
       </header>
       <article class="document-body" lang="${lang}" aria-label="${escapeHTML(document.title)}">${body}</article>
-      <a class="back-link document-end" href="${app.landings[lang]}">← ${app.name} · ${text.back}</a>
+      <a class="back-link document-end" href="${appLanding}">← ${app.name} · ${text.back}</a>
     </div>
   </main>`;
   return pageShell({ lang, title: `${app.name} ${document.title}`, route, alternates, content, appId });
@@ -140,12 +181,12 @@ ${languageLinks(locales, lang, language => documentPath(appId, kind, language))}
 function hubPage(lang) {
   const text = copy[lang];
   const route = hubPath(lang);
-  const alternates = Object.fromEntries(Object.keys(languages).map(language => [language, hubPath(language)]));
+  const alternates = Object.fromEntries(hubLanguages.map(language => [language, hubPath(language)]));
   alternates['x-default'] = hubPath('en');
   const content = `  <main id="main" class="shell document-hub">
-    <header class="hub-heading"><p class="eyebrow">Sparkish</p><h1>${text.hub}</h1><p class="intro">${text.intro}</p>${languageLinks(Object.keys(languages), lang, hubPath)}</header>
+    <header class="hub-heading"><p class="eyebrow">Sparkish</p><h1>${text.hub}</h1><p class="intro">${text.intro}</p>${languageLinks(hubLanguages, lang, hubPath)}</header>
     <div class="app-documents">${Object.entries(config.apps).map(([appId, app]) => `<section class="app-document-group" data-app="${appId}" aria-labelledby="${appId}-title">
-      <a class="product-link" href="${app.landings[lang]}"><img src="${app.icon}" width="48" height="48" alt=""><h2 id="${appId}-title">${app.name}</h2></a>
+      <a class="product-link" href="${landingPath(appId, lang)}"><img src="${app.icon}" width="48" height="48" alt=""><h2 id="${appId}-title">${app.name}</h2></a>
       <nav aria-label="${app.name} ${text.documents}">${Object.keys(app.documents).map(kind => {
         const language = documentLanguage(appId, kind, lang);
         return `<a href="${documentPath(appId, kind, lang)}"><span>${text[kind]}</span>${language !== lang ? `<span class="content-language" lang="${language}">${languages[language]}</span>` : ''}<span aria-hidden="true">→</span></a>`;
@@ -156,7 +197,7 @@ function hubPage(lang) {
 }
 
 function legalPages() {
-  const pages = Object.keys(languages).map(lang => ({ file: hubPath(lang).slice(1) + 'index.html', render: () => hubPage(lang) }));
+  const pages = hubLanguages.map(lang => ({ file: hubPath(lang).slice(1) + 'index.html', render: () => hubPage(lang) }));
   for (const [appId, app] of Object.entries(config.apps)) {
     for (const [kind, document] of Object.entries(app.documents)) {
       for (const lang of Object.keys(document.locales)) {
