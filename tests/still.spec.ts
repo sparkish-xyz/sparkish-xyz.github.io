@@ -6,9 +6,27 @@ const locales = ['ko', 'en', 'ja'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
 const contact = 'mailto:alarmcrew.support@gmail.com';
-const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|0\.3\.0\s*\(\d+\)|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc|a9fe0dc/i;
+const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|0\.3\.0\s*\(\d+\)|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc|a9fe0dc|432fba23|432fba2|8c55ecd|dc4096b|c640e4c|63d9fdd|c13eebd|0a462b3|368d60b|7ccc6ce|bd469de/i;
 const removedPencilKit = /PencilKit|그리기|마크업|drawing|markup|描画|マークアップ/i;
 const misleadingSampleLibrary = /샘플\s*보관함|기본\s*샘플|내장\s*샘플|샘플\s*12장|보관함\s*소스|12\s*bundled\s*samples?|12-photo\s*Sample\s*Library|Sample\s*Library|12\s*samples\s*included|Library\s*Source|サンプルライブラリ|12枚の内蔵サンプル|内蔵サンプル|サンプル12枚|ライブラリソース/i;
+const unconfirmedLanguages = /프랑스어|독일어|스페인어|이탈리아어|\b(?:French|German|Spanish|Italian)\b|フランス語|ドイツ語|スペイン語|イタリア語/i;
+const localeFeatureChecks: Record<(typeof locales)[number], { landing: RegExp[]; support: RegExp[]; privacy: RegExp[] }> = {
+  ko: {
+    landing: [/달력 월 좌우 드래그/, /빈 앨범 보기/, /파일 선택기/, /한국어/],
+    support: [/달력 월 좌우 드래그/, /빈 앨범 보기/, /파일에서 사진 열기/, /128 MB/],
+    privacy: [/파일 선택기/, /NSFileCoordinator/, /128 MB/, /카메라 롤 저장 제외/],
+  },
+  en: {
+    landing: [/Horizontal Calendar month drag/, /Empty albums view option/, /file picker/i, /Korean-language/],
+    support: [/Horizontal Calendar month drag/, /Show Empty Albums/, /Open Photo from Files/, /128 MB/],
+    privacy: [/file picker/i, /NSFileCoordinator/, /128 MB/, /Save to Camera Roll excluded/],
+  },
+  ja: {
+    landing: [/カレンダーの月左右ドラッグ/, /空のアルバム表示オプション/, /ファイルピッカー/, /韓国語UI/],
+    support: [/カレンダーの月左右ドラッグ/, /空のアルバムを表示/, /ファイルピッカー/, /128 MB/],
+    privacy: [/ファイルピッカー/, /NSFileCoordinator/, /128 MB/, /カメラロール保存を除外/],
+  },
+};
 const expectedScreenshots = [
   '/still/assets/screenshots/ipad-02-viewer.webp',
   '/still/assets/screenshots/iphone-01-photos.webp',
@@ -43,6 +61,7 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
   expect(cover).not.toMatch(prohibited);
   expect(cover).not.toMatch(removedPencilKit);
   expect(cover).not.toMatch(misleadingSampleLibrary);
+  expect(cover).not.toMatch(unconfirmedLanguages);
   for (const locale of locales) {
     expect(cover).toContain('href="/still/' + locale + '/"');
     for (const suffix of ['', ...docs.map(doc => doc + '/')]) {
@@ -51,9 +70,14 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
   }
   const stillSection = summary.slice(summary.indexOf('## STILL'), summary.indexOf('## Product guides'));
   expect(stillSection).toMatch(/STILL 0\.3\.0[\s\S]*release preparation/);
+  expect(stillSection).toMatch(/horizontal drag month paging/i);
+  expect(stillSection).toMatch(/Show Empty Albums/i);
+  expect(stillSection).toMatch(/system file picker/i);
+  expect(stillSection).toMatch(/Korean-language/);
   expect(stillSection).not.toMatch(prohibited);
   expect(stillSection).not.toMatch(removedPencilKit);
   expect(stillSection).not.toMatch(misleadingSampleLibrary);
+  expect(stillSection).not.toMatch(unconfirmedLanguages);
   const hub = await (await request.get('/')).text();
   const graph = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]!)['@graph'];
   const app = graph.find((node: { '@type': string }) => node['@type'] === 'ItemList').itemListElement
@@ -78,6 +102,10 @@ for (const locale of locales) {
       expect(landingHtml).not.toMatch(prohibited);
       expect(landingHtml).not.toMatch(removedPencilKit);
       expect(landingHtml).not.toMatch(misleadingSampleLibrary);
+      expect(landingHtml).not.toMatch(unconfirmedLanguages);
+      for (const pattern of localeFeatureChecks[locale].landing) {
+        expect(landingHtml, `${locale} landing feature ${pattern}`).toMatch(pattern);
+      }
 
       // Verify STILL app icon metadata and loaded navigation emblem
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/still/assets/app-icon.png');
@@ -135,6 +163,12 @@ for (const locale of locales) {
         expect(docHtml).not.toMatch(prohibited);
         expect(docHtml).not.toMatch(removedPencilKit);
         expect(docHtml).not.toMatch(misleadingSampleLibrary);
+        expect(docHtml).not.toMatch(unconfirmedLanguages);
+        if (kind === 'support') {
+          for (const pattern of localeFeatureChecks[locale].support) {
+            expect(docHtml, `${locale} support feature ${pattern}`).toMatch(pattern);
+          }
+        }
         if (kind === 'privacy') {
           const body = page.locator('.document-body');
           await expect(body).toContainText('Byunghak Ko');
@@ -144,6 +178,9 @@ for (const locale of locales) {
           await expect(body).toContainText('Foundation Models');
           await expect(body).toContainText('GPS');
           await expect(body).toContainText('Firebase Analytics');
+          for (const pattern of localeFeatureChecks[locale].privacy) {
+            expect(docHtml, `${locale} privacy feature ${pattern}`).toMatch(pattern);
+          }
         }
         if (kind === 'terms') {
           await expect(page.locator('.document-body a.action')).toHaveAttribute(
