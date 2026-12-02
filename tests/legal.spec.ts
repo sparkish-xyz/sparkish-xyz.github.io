@@ -22,7 +22,7 @@ test.describe('Project-hosted support and legal documents', () => {
       const html = await response!.text();
       expect(html, path).not.toMatch(retiredHosts);
       const language = await page.locator('html').getAttribute('lang');
-      expect(['en', 'ko', 'ja']).toContain(language);
+      expect(['en', 'ko', 'ja', 'fr', 'de', 'es', 'it']).toContain(language);
       // Authored language variants must match the sitemap, including single-language originals.
       const sitemap = await (await request.get('/sitemap.xml')).text();
       const entry = sitemap.match(new RegExp(`<url>\\s*<loc>${BASE_URL.replaceAll('.', '\\.').replaceAll('/', '\\/')}${path.replaceAll('/', '\\/')}</loc>[\\s\\S]*?</url>`))?.[0];

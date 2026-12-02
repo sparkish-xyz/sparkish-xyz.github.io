@@ -317,6 +317,26 @@
             "ja": {
               "content": "still/privacy-ja.html",
               "title": "プライバシーポリシー"
+            },
+            "fr": {
+              "content": "still/privacy-fr.html",
+              "title": "Politique de confidentialité",
+              "route": "/still/fr/privacy/"
+            },
+            "de": {
+              "content": "still/privacy-de.html",
+              "title": "Datenschutzerklärung",
+              "route": "/still/de/privacy/"
+            },
+            "es": {
+              "content": "still/privacy-es.html",
+              "title": "Política de privacidad",
+              "route": "/still/es/privacy/"
+            },
+            "it": {
+              "content": "still/privacy-it.html",
+              "title": "Informativa sulla privacy",
+              "route": "/still/it/privacy/"
             }
           }
         },
