@@ -3,12 +3,13 @@
   "sourceRepository": "still-galleary",
   "sourceWorktree": "bengHak/prepare-ios-appstore-release",
   "sourceCommit": "167702a",
-  "appSourceCommit": "f1952a2",
+  "appSourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
   "submissionMaterialsCommit": "b946557",
   "provenanceAuditCommit": "75b981f",
   "editEvidenceCommit": "b24b2b0",
-  "sourceVersion": "0.3.0 (1)",
-  "updatedAt": "2026-11-29",
+  "latestReleaseCaptureCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+  "sourceVersion": "0.3.0 (18)",
+  "updatedAt": "2026-12-02",
   "releaseStatus": "in-preparation",
   "appIconApproval": {
     "concept": "Concept C (고요한 사진 카드 / Quiet Photo Card)",
@@ -99,14 +100,14 @@
       "note": "128x128 WebP derivative (cwebp -resize 128 128 -q 88 -m 6 -metadata none) of owner-approved Concept C ('고요한 사진 카드', #126 e1114) for Sparkish hub and navigation."
     },
     "screenshots/iphone-01-photos.webp": {
-      "source": "release/screenshots/iphone/01-photos.jpg",
-      "sourceCommit": "b946557",
-      "source_sha256": "3994e1736a38dabadce7216f2acdee82dd1bd6910a6cf0b5311409457ab38edb",
-      "sha256": "8ec7a82d212f0ce0d96982f36939f44c08f0adaf81095dad99b95dacdc2e51e1",
+      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/01-iphone-photos.png",
+      "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+      "source_sha256": "a963aefe58b4ade8fb8d2de9a64df1e246230206221e48dd4fa22c476441913d",
+      "sha256": "8baa630f411c041abeceaf018ebe09e986312ebd846d23cfd57348decf331c4c",
       "width": 720,
       "height": 1566,
-      "device": "iPhone",
-      "description": "STILL 0.3.0 final iPhone Photos tab timeline with RAW and LIVE badges"
+      "device": "iPhone 17 Pro",
+      "description": "STILL 0.3.0 Release (432fba23) iPhone Photos tab with 4-tab bar (Photos, Calendar, Albums, Search), top-right '...' photo menu, and device Photo Library chronological grid"
     },
     "screenshots/iphone-02-viewer.webp": {
       "source": "release/screenshots/iphone/02-viewer.jpg",
@@ -119,24 +120,34 @@
       "description": "STILL 0.3.0 final iPhone single-photo original-ratio viewer with title, caption, and EXIF"
     },
     "screenshots/iphone-03-albums.webp": {
-      "source": "release/screenshots/iphone/03-albums.jpg",
-      "sourceCommit": "b946557",
-      "source_sha256": "288344e9cd4fdf10459cf4c469c314905b1598d7c1c6c770b262e3fa9865bedd",
-      "sha256": "d8b2f8c79dfed11a00140da5e1cb1880ea2a048bea85c2e3b2dacfb7ad249bb4",
+      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/03-iphone-albums.png",
+      "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+      "source_sha256": "5905ee4203b46820274975d3683c0ab2c4304db8734dc196fe5259625fe38973",
+      "sha256": "97138e5a96865a42c3b7fbb3305165131d3da1d72b491e8b721794265776c4f7",
       "width": 720,
       "height": 1566,
-      "device": "iPhone",
-      "description": "STILL 0.3.0 final iPhone Albums tab with Favorites, user albums, and EXIF smart collection chips"
+      "device": "iPhone 17 Pro",
+      "description": "STILL 0.3.0 Release (432fba23) iPhone Albums tab with 4-tab bar, Favorites, View Options (sort and Show Empty Albums), user albums, and EXIF smart collections"
+    },
+    "screenshots/iphone-04-calendar.webp": {
+      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/02-iphone-calendar.png",
+      "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+      "source_sha256": "23e192f1f2df11e3fc0ea0aee6c3b592c4b6e85fdd4e8db468a40994444ce91c",
+      "sha256": "3cc32da5087573b910c4b04608472186a0259914553234c08fa30a9e3ddd4520",
+      "width": 720,
+      "height": 1566,
+      "device": "iPhone 17 Pro",
+      "description": "STILL 0.3.0 Release (432fba23) iPhone Calendar tab with 4-tab bar, Today/filter controls, month switcher, and photo thumbnail monthly calendar grid supporting horizontal drag paging"
     },
     "screenshots/ipad-01-photos.webp": {
-      "source": "release/screenshots/ipad/01-photos.jpg",
-      "sourceCommit": "b946557",
-      "source_sha256": "f6d2445919146346a32812f09d5e6bd11e6d8a6ed2422ab284e13f150ce3f097",
-      "sha256": "4185aee3a990c83383edc2cb78b17bd6304a7ce5107640a57440fb11e5c7bdb1",
+      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/04-ipad-photos.png",
+      "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+      "source_sha256": "365aeb730faa6b73aa2f4bdc742a70f819536adf48f2117420a4d029b421d150",
+      "sha256": "9d20b858fe1bd1a5560f35446ce2be1c0262fc703b1541760d4eef280469f6c8",
       "width": 1080,
       "height": 1440,
-      "device": "iPad",
-      "description": "STILL 0.3.0 final iPad Photos tab 6-column timeline grid"
+      "device": "iPad Pro 13-inch (M5)",
+      "description": "STILL 0.3.0 Release (432fba23) iPad Photos tab with top 4-tab bar, top-right '...' photo menu, and adaptive photo grid"
     },
     "screenshots/ipad-02-viewer.webp": {
       "source": "release/screenshots/ipad/02-viewer.jpg",
@@ -159,26 +170,26 @@
       "description": "STILL 0.3.0 final iPad Photo Share and Photo Card screen with separate toggles for EXIF text, card location label, and file GPS metadata"
     },
     "edit/ipad-tone-curve.webp": {
-      "source": "release/edit-evidence/02-ipad-tone.jpg",
-      "sourceCommit": "b24b2b0",
-      "appSourceCommit": "f1952a2",
-      "source_sha256": "54bd9b5b1c32072d7ecd5eabcd1c5467c1382403a352945b6106338c51fcb5ce",
-      "sha256": "402d094eaa8c7169557a02530d57d9e6a0395db8ffd9b40d3751d751683cb620",
+      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/05-ipad-tone-curve.png",
+      "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+      "appSourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+      "source_sha256": "865123af24e52aa90fa712aa32c4b0fa61367ccfa90f329016dbc0d561e59ae2",
+      "sha256": "2c6f97ab22889289fa4af2794f87e2751ddf56d96f95c3b13ffa569c347d57e5",
       "width": 1080,
       "height": 1440,
-      "device": "iPad",
-      "description": "STILL Release build f1952a2/b24b2b0 iPad Precision editor showing 3-band tone curve (Shadows, Midtones, Highlights) with 4-tab UI (Adjust, Precision, Filter, Crop)"
+      "device": "iPad Pro 13-inch (M5)",
+      "description": "STILL 0.3.0 Release (432fba23) iPad Precision editor showing docked interactive 3-point tone curve control (Shadows, Midtones, Highlights) with 4-tab UI (Adjust, Precision, Filter, Crop)"
     },
     "edit/iphone-hsl.webp": {
-      "source": "release/edit-evidence/03-phone-hsl.jpg",
-      "sourceCommit": "b24b2b0",
-      "appSourceCommit": "f1952a2",
-      "source_sha256": "8ec9f4ad316c5ff039529ad7a26d9e46df60a51986cc1d5b75921ea990abb533",
-      "sha256": "adaac983bf1e2941914e5335ae41f0525938a179b9054312cccb13a8b9b8b5bc",
+      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/06-iphone-color-mixer.png",
+      "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+      "appSourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+      "source_sha256": "bf2d0a4f8d65e871c66d4c7db2692134050350caba5c8d2c4daf0e2d6ffbe674",
+      "sha256": "dfcbbe9100291ea185e505eca9f65cdaa7191a9d0d7cfebb8d427569843907f2",
       "width": 720,
       "height": 1566,
-      "device": "iPhone",
-      "description": "STILL Release build f1952a2/b24b2b0 iPhone Precision editor showing 6-color HSL mixer (Hue, Saturation, Luminance) with 4-tab UI (Adjust, Precision, Filter, Crop)"
+      "device": "iPhone 17 Pro",
+      "description": "STILL 0.3.0 Release (432fba23) iPhone Precision editor showing docked 6-color swatch bar and 3 simultaneous HSL sliders (Hue, Saturation, Luminance) with 4-tab UI (Adjust, Precision, Filter, Crop)"
     },
     "edit/iphone-partial-exposure.webp": {
       "source": "release/edit-evidence/06-phone-mask.jpg",

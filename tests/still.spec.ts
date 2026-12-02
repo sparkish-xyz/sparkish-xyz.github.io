@@ -10,6 +10,7 @@ const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|a
 const removedPencilKit = /PencilKit|그리기|마크업|drawing|markup|描画|マークアップ/i;
 const misleadingSampleLibrary = /샘플\s*보관함|기본\s*샘플|내장\s*샘플|샘플\s*12장|보관함\s*소스|12\s*bundled\s*samples?|12-photo\s*Sample\s*Library|Sample\s*Library|12\s*samples\s*included|Library\s*Source|サンプルライブラリ|12枚の内蔵サンプル|内蔵サンプル|サンプル12枚|ライブラリソース/i;
 const unconfirmedLanguages = /프랑스어|독일어|스페인어|이탈리아어|\b(?:French|German|Spanish|Italian)\b|フランス語|ドイツ語|スペイン語|イタリア語/i;
+const fixedSixColumnGrid = /6열|6-column|6列/i;
 const localeFeatureChecks: Record<(typeof locales)[number], { landing: RegExp[]; support: RegExp[]; privacy: RegExp[] }> = {
   ko: {
     landing: [/달력 월 좌우 드래그/, /빈 앨범 보기/, /파일 선택기/, /한국어/],
@@ -30,8 +31,9 @@ const localeFeatureChecks: Record<(typeof locales)[number], { landing: RegExp[];
 const expectedScreenshots = [
   '/still/assets/screenshots/ipad-02-viewer.webp',
   '/still/assets/screenshots/iphone-01-photos.webp',
-  '/still/assets/screenshots/iphone-02-viewer.webp',
+  '/still/assets/screenshots/iphone-04-calendar.webp',
   '/still/assets/screenshots/iphone-03-albums.webp',
+  '/still/assets/screenshots/iphone-02-viewer.webp',
   '/still/assets/screenshots/ipad-01-photos.webp',
   '/still/assets/screenshots/ipad-03-card.webp',
 ];
@@ -62,6 +64,7 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
   expect(cover).not.toMatch(removedPencilKit);
   expect(cover).not.toMatch(misleadingSampleLibrary);
   expect(cover).not.toMatch(unconfirmedLanguages);
+  expect(cover).not.toMatch(fixedSixColumnGrid);
   for (const locale of locales) {
     expect(cover).toContain('href="/still/' + locale + '/"');
     for (const suffix of ['', ...docs.map(doc => doc + '/')]) {
@@ -78,6 +81,7 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
   expect(stillSection).not.toMatch(removedPencilKit);
   expect(stillSection).not.toMatch(misleadingSampleLibrary);
   expect(stillSection).not.toMatch(unconfirmedLanguages);
+  expect(stillSection).not.toMatch(fixedSixColumnGrid);
   const hub = await (await request.get('/')).text();
   const graph = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]!)['@graph'];
   const app = graph.find((node: { '@type': string }) => node['@type'] === 'ItemList').itemListElement
@@ -92,7 +96,7 @@ for (const locale of locales) {
   test.describe(locale + ' STILL edition', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('content, 6 release screenshots, sample photos, and localized legal pages work without JavaScript', async ({ page, request }) => {
+    test('content, 7 release screenshots, sample photos, and localized legal pages work without JavaScript', async ({ page, request }) => {
       const base = '/still/' + locale + '/';
       await page.goto(base);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
@@ -103,6 +107,7 @@ for (const locale of locales) {
       expect(landingHtml).not.toMatch(removedPencilKit);
       expect(landingHtml).not.toMatch(misleadingSampleLibrary);
       expect(landingHtml).not.toMatch(unconfirmedLanguages);
+      expect(landingHtml).not.toMatch(fixedSixColumnGrid);
       for (const pattern of localeFeatureChecks[locale].landing) {
         expect(landingHtml, `${locale} landing feature ${pattern}`).toMatch(pattern);
       }
@@ -117,9 +122,9 @@ for (const locale of locales) {
       expect((await request.get('/still/assets/app-icon-128.webp')).ok()).toBe(true);
       await expect.poll(() => brandIcon.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
-      // Verify all 6 official release screenshots are rendered and loaded
-      const screenImgs = page.locator('.hero-stage img, .screens-trio img, .export-shot img');
-      await expect(screenImgs).toHaveCount(6);
+      // Verify all 7 official release screenshots (including Calendar tab) are rendered and loaded
+      const screenImgs = page.locator('.hero-stage img, .screens-quad img, .export-shot img');
+      await expect(screenImgs).toHaveCount(7);
       const renderedSrcs: string[] = [];
       for (const pic of await screenImgs.all()) {
         const url = (await pic.getAttribute('src'))!;
@@ -164,6 +169,7 @@ for (const locale of locales) {
         expect(docHtml).not.toMatch(removedPencilKit);
         expect(docHtml).not.toMatch(misleadingSampleLibrary);
         expect(docHtml).not.toMatch(unconfirmedLanguages);
+        expect(docHtml).not.toMatch(fixedSixColumnGrid);
         if (kind === 'support') {
           for (const pattern of localeFeatureChecks[locale].support) {
             expect(docHtml, `${locale} support feature ${pattern}`).toMatch(pattern);
@@ -225,6 +231,13 @@ for (const locale of locales) {
       expect(aboveFold.leadBottom, `${locale} 1280x800 lead`).toBeLessThanOrEqual(800);
       expect(aboveFold.actionsBottom, `${locale} 1280x800 actions`).toBeLessThanOrEqual(800);
       expect(aboveFold.stageBottom, `${locale} 1280x800 hero screens`).toBeLessThanOrEqual(800);
+
+      // Verify .screens-quad aligns all 4 screen frames to equal desktop height
+      const quadHeights = await page.locator('.screens-quad .screen-frame').evaluateAll(
+        frames => frames.map(el => Math.round(el.getBoundingClientRect().height)),
+      );
+      expect(quadHeights, `${locale} 1280px screens-quad count`).toHaveLength(4);
+      expect(Math.max(...quadHeights) - Math.min(...quadHeights), `${locale} 1280px screens-quad height spread`).toBeLessThanOrEqual(3);
     });
   });
 }
@@ -248,10 +261,13 @@ test('interactive EXIF filter and share mode tabs respond to pointer and keyboar
 test('STILL media files match recorded provenance hashes', () => {
   const provenance = JSON.parse(readFileSync('still/assets/provenance.json', 'utf8')) as {
     sourceCommit: string;
+    appSourceCommit: string;
     appIconApproval: { sourceSha256: string; ownerApproval: { item: string; responseId: string } };
     sources: Record<string, { sha256: string; source_sha256?: string }>;
   };
   expect(provenance.sourceCommit).toBe('167702a');
+  expect(provenance.appSourceCommit).toBe('432fba235a0c35fa195dbe970796ca50dec8b57f');
+  expect(Object.keys(provenance.sources)).toContain('screenshots/iphone-04-calendar.webp');
   const iconPng = provenance.sources['app-icon.png']!;
   const iconWebp = provenance.sources['app-icon-128.webp']!;
   expect(iconPng.sha256).toBe(iconPng.source_sha256);
