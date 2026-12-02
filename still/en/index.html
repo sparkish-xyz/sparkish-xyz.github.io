@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STILL | Browse by EXIF, Precision Edit, and Share Photo Cards on iOS</title>
-  <meta name="description" content="Find photos by camera EXIF, refine with tone curve, 6-color HSL mixer, and localized exposure, and share Photo Cards with separate GPS controls on iPhone and iPad.">
+  <title>STILL | Browse by Calendar &amp; EXIF, Precision Edit, and Share Photo Cards on iOS</title>
+  <meta name="description" content="A Korean-language iPhone and iPad photo gallery with Calendar horizontal month drag, empty-album view options, EXIF search, read-only iOS file picker, precision edits, and Photo Cards with separate GPS controls.">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://sparking.win/still/en/">
   <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/">
@@ -13,13 +13,13 @@
   <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sparking.win/still/en/">
-  <meta property="og:title" content="STILL | Browse by EXIF, Precision Edit, and Share Photo Cards on iOS">
-  <meta property="og:description" content="EXIF photo browsing, tone curve, HSL mixer, and localized exposure edits, plus Photo Card sharing with separate file GPS controls for iPhone and iPad.">
+  <meta property="og:title" content="STILL | Browse by Calendar &amp; EXIF, Precision Edit, and Share Photo Cards on iOS">
+  <meta property="og:description" content="Korean-language iPhone and iPad gallery with Calendar month drag, empty-album view options, EXIF search, read-only JPEG/HEIC file picker, precision edits, and Photo Card GPS controls.">
   <meta property="og:image" content="https://sparking.win/still/assets/app-icon.png">
   <link rel="icon" href="/still/assets/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/still/assets/app-icon.png">
   <link rel="stylesheet" href="/still/assets/still.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | Browse by EXIF, Precision Edit, and Share Photo Cards on iOS","description":"Find photos by camera EXIF, refine with tone curve, 6-color HSL mixer, and localized exposure, and share Photo Cards with separate GPS controls on iPhone and iPad.","url":"https://sparking.win/still/en/","inLanguage":"en","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS, iPadOS (in preparation)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | Browse by Calendar & EXIF, Precision Edit, and Share Photo Cards on iOS","description":"A Korean-language iPhone and iPad photo gallery with Calendar horizontal month drag, empty-album view options, EXIF search, read-only iOS file picker, precision edits, and Photo Cards with separate GPS controls.","url":"https://sparking.win/still/en/","inLanguage":"en","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS, iPadOS (in preparation)","url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
   <script type="module" src="/assets/site-analytics.js"></script>
 </head>
 <body>
@@ -29,7 +29,7 @@
       <a class="brand" href="/still/en/" aria-label="STILL home"><img src="/still/assets/app-icon-128.webp" width="30" height="30" alt="">STILL</a>
       <div class="nav-group">
         <nav class="section-nav" aria-label="Page sections">
-          <a href="#screens">EXIF screens</a>
+          <a href="#screens">Calendar &amp; EXIF</a>
           <a href="#craft">Precision edit</a>
           <a href="#sharing">Photo Card</a>
         </nav>
@@ -47,13 +47,13 @@
       <div class="shell hero">
         <div class="hero-copy">
           <h1 id="hero-title"><span>Find by EXIF,</span><span>refine, and share.</span></h1>
-          <p class="lead">A Korean-language iPhone and iPad gallery to browse by camera EXIF, refine with tone curve, color mixer, and partial exposure, and share Photo Cards.</p>
+          <p class="lead">A Korean-language iPhone and iPad gallery with Photos, Calendar, Albums, and Search, EXIF browsing, precision editing, and Photo Cards.</p>
           <div class="hero-actions">
             <a class="btn" href="#screens">View app screens</a>
             <a class="btn-quiet" href="#release">Release status</a>
           </div>
           <ol class="hero-flow" aria-label="Core workflow">
-            <li><a href="#screens"><span class="step-num">01</span><span class="step-label">EXIF browsing</span></a></li>
+            <li><a href="#screens"><span class="step-num">01</span><span class="step-label">Calendar &amp; EXIF</span></a></li>
             <li><a href="#craft"><span class="step-num">02</span><span class="step-label">Precision editing</span></a></li>
             <li><a href="#sharing"><span class="step-num">03</span><span class="step-label">Photo Card &amp; GPS</span></a></li>
           </ol>
@@ -64,7 +64,7 @@
               <img src="/still/assets/screenshots/ipad-02-viewer.webp" width="1080" height="1440" alt="STILL 0.3.0 iPad full-screen viewer with original-ratio photograph, title, EXIF metadata, and action bar" fetchpriority="high">
             </div>
             <div class="screen-frame">
-              <img src="/still/assets/screenshots/iphone-01-photos.webp" width="720" height="1566" alt="STILL 0.3.0 iPhone Photos timeline grid with date sections and RAW and LIVE badges">
+              <img src="/still/assets/screenshots/iphone-01-photos.webp" width="720" height="1566" alt="STILL 0.3.0 iPhone Photos tab with bottom 4-tab bar (Photos, Calendar, Albums, Search), top-right photo menu (⋯), and chronological device library grid">
             </div>
           </div>
           <figcaption class="stage-caption">
@@ -78,38 +78,65 @@
     <section class="screens-band" id="screens" aria-labelledby="screens-title">
       <div class="shell">
         <header class="section-head">
-          <h2 id="screens-title">Browse by EXIF and view every frame intact</h2>
-          <p>Opens your device Photo Library directly via PhotoKit with Full Access or Limited Selected Photos Access. Move between date grids, uncropped viewing, and EXIF smart collections without duplicating originals.</p>
+          <h2 id="screens-title">Move across Photos, Calendar, Albums, and Search</h2>
+          <p>Opens your permitted device Photo Library directly via PhotoKit (Full Access or Limited Selected Photos Access). Move between chronological grids, horizontal Calendar paging, empty-album view options, and local EXIF search without duplicating originals.</p>
         </header>
-        <div class="screens-trio">
+        <div class="screens-quad">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/screenshots/iphone-04-calendar.webp" width="720" height="1566" alt="STILL iPhone Calendar tab with 4-tab bar, Today and filter controls, month switcher, and photo thumbnail monthly calendar grid">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>Calendar month view (iPhone)</h3>
+              <p>Drag left or right across the month grid to slide between months, and tap any day for its photos.</p>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img loading="lazy" src="/still/assets/screenshots/iphone-03-albums.webp" width="720" height="1566" alt="STILL iPhone Albums tab with 4-tab bar, Favorites, View Options button, custom albums, and focal-length EXIF collection cards">
+            </div>
+            <figcaption class="screen-meta">
+              <h3>Albums, View Options &amp; EXIF (iPhone)</h3>
+              <p>Open Favorites, EXIF groupings by camera, focal length, aperture, and ISO, and toggle empty albums in View Options.</p>
+            </figcaption>
+          </figure>
           <figure class="screen-card">
             <div class="screen-frame">
               <img loading="lazy" src="/still/assets/screenshots/iphone-02-viewer.webp" width="720" height="1566" alt="STILL iPhone single-photo viewer showing custom title, caption, and 24 mm, f/2.8, 1/500 s, ISO 64 EXIF">
             </div>
             <figcaption class="screen-meta">
               <h3>Original-ratio viewer (iPhone)</h3>
-              <p>Keep custom titles and notes while reading focal length, aperture, shutter, and ISO at a glance.</p>
+              <p>Keep custom titles and notes while reading focal length, aperture, shutter, and ISO, and drag down to dismiss.</p>
             </figcaption>
           </figure>
           <figure class="screen-card">
             <div class="screen-frame">
-              <img loading="lazy" src="/still/assets/screenshots/iphone-03-albums.webp" width="720" height="1566" alt="STILL iPhone Albums tab showing Favorites, custom albums, and EXIF smart collection chips">
+              <img loading="lazy" src="/still/assets/screenshots/ipad-01-photos.webp" width="1080" height="1440" alt="STILL iPad Photos tab with top 4-tab bar (Photos, Calendar, Albums, Search), top-right photo menu (⋯), and adaptive photo grid">
             </div>
             <figcaption class="screen-meta">
-              <h3>Albums &amp; EXIF collections (iPhone)</h3>
-              <p>Open Favorites and albums alongside automatic groupings by camera, focal length, aperture, and ISO.</p>
-            </figcaption>
-          </figure>
-          <figure class="screen-card">
-            <div class="screen-frame">
-              <img loading="lazy" src="/still/assets/screenshots/ipad-01-photos.webp" width="1080" height="1440" alt="STILL iPad Photos tab showing a 6-column chronological grid with RAW and LIVE badges">
-            </div>
-            <figcaption class="screen-meta">
-              <h3>Wide timeline grid (iPad)</h3>
-              <p>Browse All Photos, Month, or Year with RAW and LIVE badges arranged for the iPad canvas.</p>
+              <h3>Wide timeline &amp; menu (iPad)</h3>
+              <p>Browse All Photos, Month, or Year with EXIF filters and the file-open menu in an adaptive photo grid on iPad.</p>
             </figcaption>
           </figure>
         </div>
+        <ul class="browse-pillars" aria-label="Latest browsing and file-open features">
+          <li class="pillar-item">
+            <h3>Horizontal Calendar month drag</h3>
+            <p>In the dedicated Calendar tab, drag left or right across the month grid so adjacent months and photos slide smoothly with your finger and settle on release (respecting Reduce Motion), alongside month arrows, month jump sheet, Today, On This Day, and wide-screen split day detail.</p>
+          </li>
+          <li class="pillar-item">
+            <h3>Empty albums view option</h3>
+            <p>The Albums tab hides confirmed empty albums (0 photos) by default to keep your list quiet. Open View Options to switch sort order (Recently Edited, Name, Most Photos) or toggle Show Empty Albums anytime.</p>
+          </li>
+          <li class="pillar-item">
+            <h3>Photos, Search &amp; EXIF exploration</h3>
+            <p>A local on-device EXIF index powers fast filtering and search across Photos, Calendar, Albums, and Search by camera type, model, focal length, aperture, ISO, date, and place, including album-scoped search.</p>
+          </li>
+          <li class="pillar-item">
+            <h3>Read-only iOS system file picker</h3>
+            <p>From the Photos tab menu (⋯), open a single JPEG or HEIC photo (up to 128 MB, 120 MP) read-only from Files, iCloud Drive, or an SMB/NAS connected in Apple Files (with an in-app NAS help sheet) to view and read EXIF without modifying the original or writing to the Photo Library.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -124,20 +151,20 @@
           <div class="edit-screens">
             <figure class="screen-card">
               <div class="screen-frame">
-                <img loading="lazy" src="/still/assets/edit/ipad-tone-curve.webp" width="1080" height="1440" alt="STILL iPad precision editor showing the 3-band tone curve for shadows, midtones, and highlights">
+                <img loading="lazy" src="/still/assets/edit/ipad-tone-curve.webp" width="1080" height="1440" alt="STILL iPad precision editor showing 4 tabs and the docked interactive 3-point tone curve plot for shadows, midtones, and highlights">
               </div>
               <figcaption class="screen-meta">
                 <h3>3-band tone curve (iPad)</h3>
-                <p>Shape shadows, midtones, and highlights independently on the curve.</p>
+                <p>Drag shadow, midtone, and highlight points directly on the docked tone curve plot.</p>
               </figcaption>
             </figure>
             <figure class="screen-card">
               <div class="screen-frame">
-                <img loading="lazy" src="/still/assets/edit/iphone-hsl.webp" width="720" height="1566" alt="STILL iPhone precision editor showing the 6-color HSL mixer controls">
+                <img loading="lazy" src="/still/assets/edit/iphone-hsl.webp" width="720" height="1566" alt="STILL iPhone precision editor showing 6 color swatch buttons and three simultaneous Hue, Saturation, and Luminance sliders">
               </div>
               <figcaption class="screen-meta">
                 <h3>6-color HSL mixer (iPhone)</h3>
-                <p>Tune hue, saturation, and luminance across six color channels.</p>
+                <p>Pick any of six color swatches and adjust hue, saturation, and luminance together.</p>
               </figcaption>
             </figure>
             <figure class="screen-card">
@@ -187,19 +214,19 @@
         <ul class="craft-pillars" aria-label="Core viewing and library architecture">
           <li class="pillar-item">
             <h3>Original aspect ratio and slideshow</h3>
-            <p>Opens uncropped by default, toggles fill-screen anytime, hides chrome on tap, and plays 3s, 5s, or 8s slideshows.</p>
+            <p>Opens uncropped by default, toggles fill-screen anytime, hides chrome on tap, dismisses with a deliberate downward drag, and plays 3s, 5s, or 8s slideshows.</p>
           </li>
           <li class="pillar-item">
-            <h3>Direct PhotoKit without duplicates</h3>
-            <p>Connects Full or Limited device Photo Library access directly without copying originals; iCloud originals download via PhotoKit.</p>
+            <h3>Scoped PhotoKit access without duplicates</h3>
+            <p>Respects Full Access or Limited Selected Photos Access across every tab without copying originals; iCloud originals download via PhotoKit.</p>
           </li>
           <li class="pillar-item">
             <h3>On-device photo title suggestions</h3>
             <p>Titles and captions save locally in <code>UserDefaults</code>; title suggestions run on-device via Apple Vision and Foundation Models.</p>
           </li>
           <li class="pillar-item">
-            <h3>Responsive single-photo detail opening</h3>
-            <p>Tapping a grid tile opens the selected photo directly without rescanning the entire library before requesting the display frame.</p>
+            <h3>Clean first frame and responsive detail opening</h3>
+            <p>Photos, Calendar, Albums, and Search render current permission and selection state before the first layout, and tapping a tile opens detail directly without rescanning the library.</p>
           </li>
         </ul>
       </div>
@@ -240,6 +267,10 @@
             <div class="mode-item">
               <dt>Original</dt>
               <dd>Exports the original file format and metadata as stored, which may include shooting location.</dd>
+            </div>
+            <div class="mode-item">
+              <dt>File-picker JPEG copy share</dt>
+              <dd>JPEG or HEIC files opened from Files or SMB/NAS share as a temporary bounded JPEG copy (1600, 2400, or 4096 px; 70%, 85%, or 95% quality; GPS off by default) without writing to your Photo Library.</dd>
             </div>
           </dl>
         </div>
@@ -368,11 +399,11 @@
         <dl class="facts-list">
           <div class="fact-item">
             <dt>Devices and language</dt>
-            <dd>Korean-language photo gallery app for iPhone and iPad (version 0.3.0), with no account required.</dd>
+            <dd>Korean-language photo gallery app for iPhone and iPad (version 0.3.0), with no account required. The verified app UI is in Korean.</dd>
           </div>
           <div class="fact-item">
-            <dt>Device Photo Library only</dt>
-            <dd>Release builds open only your device Photo Library via PhotoKit (Full or Limited Access) and do not include local development sample photos.</dd>
+            <dt>Permitted Photo Library &amp; file picker</dt>
+            <dd>Release builds open only your permitted device Photo Library via PhotoKit (Full or Limited Access), and open single external JPEG or HEIC files read-only via the iOS file picker without writing to the Photo Library.</dd>
           </div>
           <div class="fact-item">
             <dt>No ads, analytics, or external SDKs</dt>
