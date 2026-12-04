@@ -41,9 +41,7 @@ const localeFeatureChecks: Record<(typeof locales)[number], { landing: RegExp[];
     privacy: [/ファイルピッカー/, /NSFileCoordinator/, /128 MB/, /カメラロール保存を除外/, /7言語/, /縦方向のスペースが狭い画面/, /Limited Ads、LTD/, /canRequestAds/, /不正トラフィック保護/],
   },
 };
-const expectedScreenshots = [
-  '/still/assets/screenshots/ipad-02-viewer.webp',
-  '/still/assets/screenshots/iphone-01-photos.webp',
+const supportingScreenshots = [
   '/still/assets/screenshots/iphone-04-calendar.webp',
   '/still/assets/screenshots/iphone-03-albums.webp',
   '/still/assets/screenshots/iphone-02-viewer.webp',
@@ -136,7 +134,7 @@ for (const locale of locales) {
   test.describe(locale + ' STILL edition', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('content, 7 release screenshots, sample photos, and localized legal pages work without JavaScript', async ({ page, request }) => {
+    test('content, localized photo workflow, sample photos, and localized legal pages work without JavaScript', async ({ page, request }) => {
       const base = '/still/' + locale + '/';
       await page.goto(base);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
@@ -167,9 +165,9 @@ for (const locale of locales) {
       expect((await request.get('/still/assets/app-icon-128.webp')).ok()).toBe(true);
       await expect.poll(() => brandIcon.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
-      // Verify all 7 official release screenshots (including Calendar tab) are rendered and loaded
+      // The same localized photo moves through search, the viewer, and the card share sheet.
       const screenImgs = page.locator('.hero-stage img, .screens-quad img, .export-shot img');
-      await expect(screenImgs).toHaveCount(7);
+      await expect(screenImgs).toHaveCount(8);
       const renderedSrcs: string[] = [];
       for (const pic of await screenImgs.all()) {
         const url = (await pic.getAttribute('src'))!;
@@ -178,7 +176,10 @@ for (const locale of locales) {
         await pic.scrollIntoViewIfNeeded();
         await expect.poll(() => pic.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       }
-      expect(renderedSrcs).toEqual(expectedScreenshots);
+      expect(renderedSrcs).toEqual([
+        ...['01-search', '02-viewer', '03-card'].map(name => `/still/assets/screenshots/${locale}/${name}.webp`),
+        ...supportingScreenshots,
+      ]);
 
       // Verify all 5 verified precision-editing captures and before/after export proofs
       const editImgs = page.locator('.edit-studio img');
@@ -264,16 +265,16 @@ for (const locale of locales) {
         await expect(page.locator('.skip')).toBeFocused();
         const metrics = await page.evaluate(() => {
           const controls = Array.from(document.querySelectorAll('.hero-actions a, .langs a, .footlinks a, .brand, .mode-tabs button'));
-          const pair = document.querySelector('.release-pair')!.getBoundingClientRect();
+          const sequence = document.querySelector('.photo-sequence')!.getBoundingClientRect();
           const heroShell = document.querySelector('.hero')!.getBoundingClientRect();
           return {
             overflow: document.documentElement.scrollWidth - window.innerWidth,
-            pairOverhang: Math.round(pair.right - heroShell.right),
+            sequenceOverhang: Math.round(sequence.right - heroShell.right),
             wraps: controls.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
           };
         });
         expect(metrics.overflow, `${locale} ${width}px overflow`).toBe(0);
-        expect(metrics.pairOverhang, `${locale} ${width}px release-pair right edge`).toBeLessThanOrEqual(1);
+        expect(metrics.sequenceOverhang, `${locale} ${width}px photo sequence right edge`).toBeLessThanOrEqual(1);
         expect(metrics.wraps, `${locale} ${width}px wraps`).toEqual([]);
       }
       // Verify desktop hero (1280x800) keeps headline, lead, actions, and real screens visible above the fold

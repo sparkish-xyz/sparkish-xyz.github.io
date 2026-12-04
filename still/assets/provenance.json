@@ -279,6 +279,87 @@
       "height": 587,
       "description": "Bend, Oregon — sunlit path through mossy forest (sample fixture)",
       "note": "Bundled AI-generated sample tile (888,593) from gallery-contact-sheet.png (see sampleOriginAudit); converted to WebP without cropping."
+    },
+    "screenshots/en/01-search.webp": {
+      "source": "originals/en-US/APP_IPHONE_67/01-search.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "5e324809c1385a2f7293745269ddb5cab023c5048e0c1bc1606c028d6db0192f",
+      "sha256": "d233d7d3055c4c8a409aef69958144ab37d627ab97aecb778de881b64a43d982",
+      "width": 720,
+      "height": 1565
+    },
+    "screenshots/en/02-viewer.webp": {
+      "source": "originals/en-US/APP_IPHONE_67/02-viewer.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "098c12b673ec1b48b0dfbe3552bee57045e6baa9045707209eca63b9310f4698",
+      "sha256": "a711feedce415e50c3d872c771ea5f4935897f51e4405f9d41dad24d6a432a9d",
+      "width": 720,
+      "height": 1565
+    },
+    "screenshots/en/03-card.webp": {
+      "source": "originals/en-US/APP_IPHONE_67/03-card.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "4ddb6a97450d43d1e68825220fa898add11ae2de7c92f25f217d64fd27e5d8c5",
+      "sha256": "c6e6901e65c644953a29b6b834e337644ac0ca027c62d8fb80ee61ac71c840b2",
+      "width": 720,
+      "height": 1565
+    },
+    "screenshots/ko/01-search.webp": {
+      "source": "originals/ko/APP_IPHONE_67/01-search.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "245290881acc0c9bec54b312325e6866913288a28551e102d0e5589af0bc7e7b",
+      "sha256": "5ea289de555ba9bfe29ba4c405e01537fdd4350784b863e3d1502a95f5184296",
+      "width": 720,
+      "height": 1565
+    },
+    "screenshots/ko/02-viewer.webp": {
+      "source": "originals/ko/APP_IPHONE_67/02-viewer.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "c71ced9e4834000c0d5023c44e01cf6ea661a7fdda9a4f64a3fee0c09c1f6428",
+      "sha256": "382cdfd6e4822b9f8637df9619ac8d3112b042977d5260f1a0da1bf781581700",
+      "width": 720,
+      "height": 1565
+    },
+    "screenshots/ko/03-card.webp": {
+      "source": "originals/ko/APP_IPHONE_67/03-card.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "60f3a701171ebad665cbda54e540b7840c23d2f1775be47227f4fb84f92e1e4b",
+      "sha256": "04b8806c097c288c20902eb844ab6d067c0f077f74f4776e95e8a7acda1bb29f",
+      "width": 720,
+      "height": 1565
+    },
+    "screenshots/ja/01-search.webp": {
+      "source": "originals/ja/APP_IPHONE_67/01-search.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "96bb6c782fef56ff93c09b1b320df209d38d9f00624a39321e058f52ecb79aba",
+      "sha256": "46f2a9a5284a0f8a44351cf208b33a64525424e0e66596f0430df4aa92e8b7f1",
+      "width": 720,
+      "height": 1565
+    },
+    "screenshots/ja/02-viewer.webp": {
+      "source": "originals/ja/APP_IPHONE_67/02-viewer.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "5517ab5057d40d4b849b15d3172b29e1ad485d3360f90dadd1c349be4f5209b8",
+      "sha256": "0c81d4365b6b2cd39a78af98077b8f21aaf3d12e92c8cc63a3a71f9551a4ed79",
+      "width": 720,
+      "height": 1565
+    },
+    "screenshots/ja/03-card.webp": {
+      "source": "originals/ja/APP_IPHONE_67/03-card.png",
+      "sourceCommit": "4dac6ff54c0eff81ea3a92fc6b7d0dfe6e941f69",
+      "sourceVersion": "0.3.0 (21)",
+      "source_sha256": "f74d6dbb3f1b58fce7870122c6178f69e2175188971fb200202afac0befe2cd2",
+      "sha256": "6b617757305ee47ce026f3f6ecbe08410608cc2587b8a4dca054c579b96feb1d",
+      "width": 720,
+      "height": 1565
     }
   }
 }
