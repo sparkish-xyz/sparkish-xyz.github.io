@@ -1,84 +1,56 @@
+// Direct WebP links still work without scripts or dialog support.
 (() => {
-  // Progressive enhancement: EXIF sample filter bar and export preview mode switcher.
-  // Without JavaScript, all six sample photographs and all export mode descriptions remain readable.
-  const filterGroup = document.querySelector('[data-exif-filters]');
-  const statusEl = document.querySelector('[data-exif-status]');
-  const cards = Array.from(document.querySelectorAll('[data-exif-card]'));
+  const dialog = document.querySelector('dialog');
+  if (!dialog?.showModal) return;
 
-  if (filterGroup && cards.length > 0) {
-    const buttons = Array.from(filterGroup.querySelectorAll('button[data-filter]'));
+  const viewport = dialog.querySelector('.preview-image');
+  const caption = dialog.querySelector('#preview-caption');
+  const zoom = dialog.querySelector('[data-zoom]');
+  const enlargeLabel = zoom.textContent;
 
-    const applyFilter = (key) => {
-      let visibleCount = 0;
-      for (const card of cards) {
-        const tokens = (card.getAttribute('data-tags') || '').split(/\s+/).filter(Boolean);
-        const match = key === 'all' || tokens.includes(key);
-        card.setAttribute('data-muted', match ? 'false' : 'true');
-        if (match) visibleCount += 1;
+  for (const link of document.querySelectorAll('.screen')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    // Some browsers leave the next capture only partly visible when tabbing into it.
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible') && link.parentElement.scrollWidth > link.parentElement.clientWidth) {
+        link.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
       }
-
-      for (const button of buttons) {
-        const active = button.getAttribute('data-filter') === key;
-        button.setAttribute('aria-pressed', active ? 'true' : 'false');
-      }
-
-      if (statusEl) {
-        const template = statusEl.getAttribute('data-template') || '{n} / {total}';
-        statusEl.textContent = template
-          .replace('{n}', String(visibleCount))
-          .replace('{total}', String(cards.length));
-      }
-    };
-
-    filterGroup.addEventListener('click', (event) => {
-      const button = event.target instanceof Element ? event.target.closest('button[data-filter]') : null;
-      if (!button) return;
-      applyFilter(button.getAttribute('data-filter') || 'all');
     });
-  }
-
-  const exportStage = document.querySelector('[data-export-stage]');
-  if (exportStage) {
-    const tabs = Array.from(exportStage.querySelectorAll('[role="tab"][data-mode]'));
-    const labelEl = exportStage.querySelector('[data-export-label]');
-    const detailEl = exportStage.querySelector('[data-export-detail]');
-
-    const activateMode = (tab) => {
-      const mode = tab.getAttribute('data-mode') || 'photoCard';
-      exportStage.setAttribute('data-mode', mode);
-      for (const item of tabs) {
-        const selected = item === tab;
-        item.setAttribute('aria-selected', selected ? 'true' : 'false');
-        item.setAttribute('tabindex', selected ? '0' : '-1');
-      }
-      if (labelEl) labelEl.textContent = tab.getAttribute('data-summary-label') || '';
-      if (detailEl) detailEl.textContent = tab.getAttribute('data-summary-detail') || '';
-    };
-
-    exportStage.addEventListener('click', (event) => {
-      const tab = event.target instanceof Element ? event.target.closest('[role="tab"][data-mode]') : null;
-      if (!tab) return;
-      activateMode(tab);
-    });
-
-    exportStage.addEventListener('keydown', (event) => {
-      const current = event.target instanceof Element ? event.target.closest('[role="tab"][data-mode]') : null;
-      if (!current) return;
-      const index = tabs.indexOf(current);
-      if (index === -1) return;
-
-      let nextIndex = -1;
-      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') nextIndex = 0;
-      else if (event.key === 'End') nextIndex = tabs.length - 1;
-
-      if (nextIndex !== -1) {
+    link.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (link.parentElement.scrollWidth <= link.parentElement.clientWidth) return;
+      const next = event.key === 'ArrowRight' ? link.nextElementSibling
+        : event.key === 'ArrowLeft' ? link.previousElementSibling : null;
+      if (next?.matches('.screen')) {
         event.preventDefault();
-        const nextTab = tabs[nextIndex];
-        activateMode(nextTab);
-        nextTab.focus();
+        next.focus();
       }
     });
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const capture = link.querySelector('img');
+      const image = new Image();
+      image.src = capture.currentSrc || capture.src;
+      caption.textContent = capture.alt;
+      image.alt = '';
+      viewport.replaceChildren(image);
+      viewport.classList.remove('enlarged');
+      zoom.textContent = enlargeLabel;
+      dialog.showModal();
+    });
   }
+
+  zoom.addEventListener('click', () => {
+    const image = viewport.querySelector('img');
+    if (!image.naturalWidth) return;
+    const ratio = image.naturalWidth / image.naturalHeight;
+    const fittedWidth = Math.min(viewport.clientWidth, viewport.clientHeight * ratio);
+    viewport.style.setProperty('--zoom-width', fittedWidth * 2 + 'px');
+    const enlarged = viewport.classList.toggle('enlarged');
+    zoom.textContent = enlarged ? zoom.dataset.fit : enlargeLabel;
+    viewport.scrollTo((viewport.scrollWidth - viewport.clientWidth) / 2,
+      (viewport.scrollHeight - viewport.clientHeight) / 2);
+    viewport.focus();
+  });
 })();

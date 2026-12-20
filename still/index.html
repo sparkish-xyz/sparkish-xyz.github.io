@@ -3,44 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STILL | Quiet iOS Photo Gallery</title>
-  <meta name="description" content="A dark-canvas photo gallery for iPhone and iPad in 7 languages (Korean, English, Japanese, French, German, Spanish, and Italian) with Calendar month drag, EXIF search, empty-album view options, read-only file picker, precision edits, and Photo Card sharing. Choose your language.">
+  <title>STILL | Photo gallery, EXIF search and editing for iPhone and iPad</title>
+  <meta name="description" content="Browse a photo calendar, search by camera or lens, and adjust exposure with a brush. Share an EXIF Photo Card without GPS coordinates from your iPhone or iPad.">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="apple-itunes-app" content="app-id=6840361114">
   <link rel="canonical" href="https://sparking.win/still/">
   <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/">
   <link rel="alternate" hreflang="en" href="https://sparking.win/still/en/">
   <link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/">
   <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="STILL">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://sparking.win/still/">
-  <meta property="og:title" content="STILL | Quiet iOS Photo Gallery">
-  <meta property="og:description" content="Browse Photos, Calendar, Albums, and Search by EXIF, open JPEG/HEIC files read-only via the iOS file picker, refine with tone curve, HSL mixer, and localized exposure, and share Photo Cards with separate location controls.">
-  <meta property="og:image" content="https://sparking.win/still/assets/app-icon.png">
+  <meta property="og:title" content="STILL | Photo gallery, EXIF search and editing for iPhone and iPad">
+  <meta property="og:description" content="Browse a photo calendar, search by camera or lens, and adjust exposure with a brush. Share an EXIF Photo Card without GPS coordinates from your iPhone or iPad.">
+  <meta property="og:image" content="https://sparking.win/still/assets/release-049/en/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="STILL photo editor and library grid">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sparking.win/still/assets/release-049/en/share.jpg">
+  <meta name="twitter:image:alt" content="STILL photo editor and library grid">
   <link rel="icon" href="/still/assets/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/still/assets/app-icon.png">
-  <link rel="stylesheet" href="/still/assets/still.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | Quiet iOS Photo Gallery","description":"A dark-canvas photo gallery for iPhone and iPad in 7 languages (Korean, English, Japanese, French, German, Spanish, and Italian) with Calendar month drag, EXIF search, empty-album view options, read-only file picker, precision edits, and Photo Card sharing. Choose your language.","url":"https://sparking.win/still/","inLanguage":"en","about":{"@type":"MobileApplication","name":"STILL","applicationCategory":"PhotographyApplication","operatingSystem":"iOS, iPadOS (in preparation)","inLanguage":["ko","en","ja","fr","de","es","it"],"url":"https://sparking.win/still/","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
+  <link rel="stylesheet" href="/still/assets/still.css?v=049-35">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STILL | Photo gallery, EXIF search and editing for iPhone and iPad","description":"Browse a photo calendar, search by camera or lens, and adjust exposure with a brush. Share an EXIF Photo Card without GPS coordinates from your iPhone or iPad.","url":"https://sparking.win/still/","inLanguage":"en","dateModified":"2026-12-20","about":{"@type":"MobileApplication","name":"STILL","alternateName":"STILL: Photo Gallery & EXIF","applicationCategory":"PhotographyApplication","operatingSystem":"iOS 18.0+, iPadOS 18.0+","softwareVersion":"0.4.9","inLanguage":["ko","en","ja","fr","de","es","it"],"url":"https://sparking.win/still/","installUrl":"https://apps.apple.com/app/id6840361114","image":"https://sparking.win/still/assets/app-icon.png"}}</script>
 </head>
 <body>
-  <div class="masthead-wrap">
-    <header class="shell masthead">
-      <a class="brand" href="/" aria-label="Sparkish home"><img src="/still/assets/app-icon-128.webp" width="30" height="30" alt="">Sparkish</a>
-      <span class="filter-status">In preparation</span>
-    </header>
-  </div>
-  <main class="shell language-cover">
-    <div class="cover-inner">
-      <h1>STILL</h1>
-      <p>A dark-canvas photo gallery for iPhone and iPad supporting 7 languages (Korean, English, Japanese, French, German, Spanish, and Italian) with no account or developer server. Browse your permitted device Photo Library across Photos, Calendar with horizontal month drag, Albums with empty-album view options, and EXIF Search, open single JPEG or HEIC files read-only via the iOS file picker, refine with tone curve, color mixer, and localized exposure, and share Photo Cards with separate location controls. Browsing in the Photos tab displays Limited Ads (LTD) and non-personalized Google AdMob banners in a separate bottom dock (hidden on screens with limited vertical space, without requesting ATT; personalized ads and local-identifier ad features are restricted, while limited storage for invalid traffic protection and IP/device processing may remain) without including photos, EXIF, or search queries in ad requests. Currently preparing for iOS release.</p>
-      <nav class="cover-langs" aria-label="Choose your language">
-        <a class="btn-quiet" href="/still/ko/" hreflang="ko" lang="ko">한국어</a>
-        <a class="btn-quiet" href="/still/en/" hreflang="en" lang="en">English</a>
-        <a class="btn-quiet" href="/still/ja/" hreflang="ja" lang="ja">日本語</a>
-      </nav>
-    </div>
+  <main class="shell cover">
+    <img src="/still/assets/app-icon-128.webp" width="96" height="96" alt="">
+    <h1>STILL</h1>
+    <p>Photo gallery and editor for iPhone and iPad</p>
+    <nav class="langs" aria-label="Choose your language">
+      <a href="/still/ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/still/en/" hreflang="en" lang="en">English</a>
+      <a href="/still/ja/" hreflang="ja" lang="ja">日本語</a>
+    </nav>
+    <a href="https://apps.apple.com/app/id6840361114" class="download">Download on the App Store<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a href="/">Sparkish</a>
   </main>
   <script>
-    // Direct locale URLs stay in their chosen language. This cover works without scripts.
+    // Keep explicit locale URLs stable and preserve incoming campaign links and anchors.
     const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
     const locale = languages
       .map((tag) => (tag || '').toLowerCase().split('-')[0])

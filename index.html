@@ -7,7 +7,7 @@
   <title>Sparkish — Small apps. More good days.</title>
   <meta name="description" content="Small apps with a little character. Meet AquaTick for hydration, KINETTO for running, AlarmCrew for shared mornings, Lookfold for your wardrobe, and STILL for your photos.">
   <meta property="og:title" content="Sparkish — Small apps. More good days.">
-  <meta property="og:description" content="Thoughtful apps for everyday life. Build a water habit with AquaTick, meet KINETTO for running, wake up with friends in AlarmCrew, explore Lookfold, and preview STILL for your photos.">
+  <meta property="og:description" content="Thoughtful apps for everyday life. Build a water habit with AquaTick, meet KINETTO for running, wake up with friends in AlarmCrew, explore Lookfold, and edit photos with STILL.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sparking.win/">
   <meta property="og:site_name" content="Sparkish">
@@ -100,11 +100,12 @@
             "@type": "MobileApplication",
             "name": "STILL",
             "applicationCategory": "PhotographyApplication",
-            "operatingSystem": "iOS, iPadOS (in preparation)",
+            "operatingSystem": "iOS 18.0+, iPadOS 18.0+",
             "inLanguage": ["ko", "en", "ja", "fr", "de", "es", "it"],
             "url": "https://sparking.win/still/",
+            "installUrl": "https://apps.apple.com/app/id6840361114",
             "image": "https://sparking.win/still/assets/app-icon.png",
-            "description": "A quiet 7-language dark-canvas photo gallery for iPhone and iPad (Korean, English, Japanese, French, German, Spanish, and Italian) with Calendar month drag, EXIF search, empty-album view options, read-only file picker, precision edits, and Photo Card sharing. In preparation."
+            "description": "A photo gallery for iPhone and iPad with a photo calendar, camera and lens filters, selective exposure adjustments and EXIF Photo Cards."
           }
         }
       ]
@@ -164,10 +165,10 @@
     .lookfold-art { background: #eae5db; color: var(--hub-ink); }
     .lookfold-art .art-copy { position: relative; z-index: 1; }
     .lookfold-shirt { position: absolute; width: 58%; right: 2%; bottom: 2%; mix-blend-mode: multiply; }
-    .still-art { background: #101211; color: #f5f5ef; }
-    .still-art .art-copy { position: relative; z-index: 2; color: #f5f5ef; }
-    .still-art .art-note { z-index: 2; color: #dde5d2; }
-    .still-plate { position: absolute; right: 24px; bottom: 0; width: 43%; max-width: 220px; aspect-ratio: 3 / 4; object-fit: cover; outline: 1px solid rgba(245, 245, 239, 0.16); outline-offset: -1px; }
+    .still-art { background: #0d0d0f; color: #f8f8fa; }
+    .still-art .art-copy { color: #f8f8fa; }
+    .still-art .art-note { color: #bdbdc3; }
+    .still-plate { position: absolute; right: 6%; bottom: 5%; width: auto; height: 64%; border-radius: 14px; outline: 1px solid #ffffff30; outline-offset: -1px; }
     .project-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
     .app-icon { width: 40px; height: 40px; border-radius: 10px; }
     .project-heading h2 { font-size: 25px; font-weight: 700; letter-spacing: -0.055em; }
@@ -295,9 +296,9 @@
         </article>
         <article class="app-card">
           <a class="project-link" href="/still/" aria-labelledby="still-name still-cta" aria-describedby="still-description still-status">
-            <div class="project-heading"><img class="app-icon" src="/still/assets/app-icon-128.webp" width="128" height="128" alt=""><h2 id="still-name">STILL</h2><span class="status" id="still-status">In preparation</span></div>
-            <div class="project-art still-art" aria-hidden="true"><p class="art-copy">Quiet gallery.<br>Every frame intact.</p><img class="still-plate" src="/still/assets/screenshots/ipad-02-viewer.webp" width="1080" height="1440" loading="lazy" alt=""><p class="art-note">iPhone &amp; iPad<br>Photo Gallery</p></div>
-            <p class="project-description" id="still-description">Browse Photos, Calendar with month drag, Albums, and EXIF Search, open JPEG/HEIC files read-only, precision-edit, and share Photo Cards with separate GPS controls. 7-language iPhone and iPad app preparing for iOS.</p>
+            <div class="project-heading"><img class="app-icon" src="/still/assets/app-icon-128.webp" width="128" height="128" alt=""><h2 id="still-name">STILL</h2><span class="status" id="still-status">Available on iOS</span></div>
+            <div class="project-art still-art" aria-hidden="true"><p class="art-copy">Find the shot.<br>Refine the light.</p><img class="still-plate" src="/still/assets/release-049/en/portrait.webp" width="864" height="1878" loading="lazy" alt=""><p class="art-note">iPhone &amp; iPad<br>Photo Gallery</p></div>
+            <p class="project-description" id="still-description">Find photos by date, camera or lens. Brush light onto part of a shot and share the settings on a Photo Card without GPS coordinates.</p>
             <span class="project-cta" id="still-cta">View STILL</span>
           </a>
         </article>

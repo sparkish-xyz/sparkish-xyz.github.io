@@ -7,7 +7,13 @@ const privacyLocales = ['ko', 'en', 'ja', 'fr', 'de', 'es', 'it'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
 const contact = 'mailto:alarmcrew.support@gmail.com';
-const prohibited = /apps\.apple\.com|itunes\.apple\.com|testflight\.apple\.com|apple-itunes-app|installUrl|downloadUrl|href="tel:|\{\{[^}]+\}\}|0\.3\.0\s*\(\d+\)|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc|a9fe0dc|432fba23|432fba2|8c55ecd|dc4096b|c640e4c|63d9fdd|c13eebd|0a462b3|368d60b|7ccc6ce|bd469de|0dd78a3|21e11877|21e1187|75ffaca|458e07c|d19bbae0|d19bbae|6840361114/i;
+const prohibited = /itunes\.apple\.com|testflight\.apple\.com|href="tel:|\{\{[^}]+\}\}|0\.3\.0\s*\(\d+\)|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc|a9fe0dc|432fba23|432fba2|8c55ecd|dc4096b|c640e4c|63d9fdd|c13eebd|0a462b3|368d60b|7ccc6ce|bd469de|0dd78a3|21e11877|21e1187|75ffaca|458e07c|d19bbae0|d19bbae/i;
+const unreleased = /출시 준비|출시를 준비|in preparation|preparing for|TestFlight|pre-release|公開準備|準備中/i;
+const stores = {
+  ko: 'https://apps.apple.com/kr/app/id6840361114',
+  en: 'https://apps.apple.com/app/id6840361114',
+  ja: 'https://apps.apple.com/jp/app/id6840361114',
+};
 const removedPencilKit = /PencilKit|그리기|마크업|drawing|markup|描画|マークアップ/i;
 const misleadingSampleLibrary = /샘플\s*보관함|기본\s*샘플|내장\s*샘플|샘플\s*12장|보관함\s*소스|12\s*bundled\s*samples?|12-photo\s*Sample\s*Library|Sample\s*Library|12\s*samples\s*included|Library\s*Source|サンプルライブラリ|12枚の内蔵サンプル|内蔵サンプル|サンプル12枚|ライブラリソース/i;
 const legacyKoreanOnlyAppUi = /한국어\s*단일|한국어\s+iPhone|한국어\s+사진\s+갤러리|한국어\s+iOS|앱\s*UI는\s*한국어를\s*지원|Korean-language|Korean\s+only|app\s+UI\s+is\s+in\s+Korean|韓国語UI(?:の|写真ギャラリー)|アプリUIは韓国語/i;
@@ -26,48 +32,46 @@ const adSettingsLabels: Record<(typeof privacyLocales)[number], { privacy: strin
 };
 const localeFeatureChecks: Record<(typeof locales)[number], { landing: RegExp[]; support: RegExp[]; privacy: RegExp[] }> = {
   ko: {
-    landing: [/달력 월 좌우 드래그/, /빈 앨범 보기/, /파일 선택기/, /7개 언어/, /세로 공간이 좁은 화면/, /제한 광고\(LTD\)/, /부정 트래픽 보호/],
+    landing: [/촬영 기간/, /렌즈/, /초점거리/, /브러쉬/, /GPS/, /7개 언어/, /세로 공간이 좁은 화면/, /제한 광고\(LTD\)/, /부정 트래픽 보호/],
     support: [/달력 월 좌우 드래그/, /빈 앨범 보기/, /파일에서 사진 열기/, /128 MB/, /7개 언어/, /세로 공간이 좁은 화면/, /Limited Ads, LTD/, /canRequestAds/, /부정 트래픽 보호/],
     privacy: [/파일 선택기/, /NSFileCoordinator/, /128 MB/, /카메라 롤 저장 제외/, /7개 언어/, /세로 공간이 좁은 화면/, /Limited Ads, LTD/, /canRequestAds/, /부정 트래픽 보호/],
   },
   en: {
-    landing: [/Horizontal Calendar month drag/, /Empty albums view option/, /file picker/i, /7 (?:app UI )?languages/i, /screens with limited vertical space/, /Limited Ads \(LTD\)/, /invalid traffic protection/i],
+    landing: [/date range/i, /lens/i, /focal length/i, /brush/i, /GPS/, /7 (?:app UI )?languages/i, /screens with limited vertical space/, /Limited Ads \(LTD\)/, /invalid traffic protection/i],
     support: [/Horizontal Calendar month drag/, /Show Empty Albums/, /Open Photo from Files/, /128 MB/, /7 app UI languages/i, /screens with limited vertical space/, /Limited Ads \(LTD\)/, /canRequestAds/, /invalid traffic protection/i],
     privacy: [/file picker/i, /NSFileCoordinator/, /128 MB/, /Save to Camera Roll excluded/, /7 languages/i, /screens with limited vertical space/, /Limited Ads \(LTD\)/, /canRequestAds/, /invalid traffic protection/i],
   },
   ja: {
-    landing: [/カレンダーの月左右ドラッグ/, /空のアルバム表示オプション/, /ファイルピッカー/, /7言語/, /縦方向のスペースが狭い画面/, /制限付き広告（LTD）/, /不正トラフィック保護/],
+    landing: [/撮影期間/, /レンズ/, /焦点距離/, /ブラシ/, /GPS/, /7言語/, /縦方向のスペースが狭い画面/, /制限付き広告（LTD）/, /不正トラフィック保護/],
     support: [/カレンダーの月左右ドラッグ/, /空のアルバムを表示/, /ファイルピッカー/, /128 MB/, /7言語/, /縦方向のスペースが狭い画面/, /Limited Ads、LTD/, /canRequestAds/, /不正トラフィック保護/],
     privacy: [/ファイルピッカー/, /NSFileCoordinator/, /128 MB/, /カメラロール保存を除外/, /7言語/, /縦方向のスペースが狭い画面/, /Limited Ads、LTD/, /canRequestAds/, /不正トラフィック保護/],
   },
 };
-const supportingScreenshots = [
-  '/still/assets/screenshots/iphone-04-calendar.webp',
-  '/still/assets/screenshots/iphone-03-albums.webp',
-  '/still/assets/screenshots/iphone-02-viewer.webp',
-  '/still/assets/screenshots/ipad-01-photos.webp',
-  '/still/assets/screenshots/ipad-03-card.webp',
-];
-const expectedEditAssets = [
-  '/still/assets/edit/ipad-tone-curve.webp',
-  '/still/assets/edit/iphone-hsl.webp',
-  '/still/assets/edit/iphone-partial-exposure.webp',
-  '/still/assets/edit/before-original.webp',
-  '/still/assets/edit/after-copy.webp',
-];
 
 test('the STILL language cover routes readers to their preferred locale', async ({ browser }) => {
-  for (const [browserLocale, edition] of [['ko-KR', 'ko'], ['ja-JP', 'ja'], ['fr-FR', 'en']]) {
+  for (const [browserLocale, edition] of [['ko-KR', 'ko'], ['ja-JP', 'ja'], ['en-US', 'en'], ['fr-FR', 'en'], ['de-DE', 'en'], ['es-ES', 'en'], ['it-IT', 'en']]) {
     const context = await browser.newContext({ locale: browserLocale! });
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:8080/still/');
-    await expect(page).toHaveURL(new RegExp('/still/' + edition + '/$'));
+    await page.goto('/still/?ref=store#craft');
+    await expect(page).toHaveURL(new RegExp('/still/' + edition + '/[?]ref=store#craft$'));
     await expect(page.locator('html')).toHaveAttribute('lang', edition!);
     await context.close();
   }
 });
 
-test('STILL discovery metadata and Sparkish hub entry keep pre-release status accurate', async ({ request }) => {
+test('the STILL language chooser and store link work with scripting disabled', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/still/');
+  await expect(page.locator('.download')).toHaveAttribute('href', stores.en);
+  for (const lang of locales) {
+    await expect(page.locator('.langs [lang="' + lang + '"]')).toHaveAttribute('href', '/still/' + lang + '/');
+  }
+  await page.locator('.langs [lang="ja"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await page.close();
+});
+
+test('STILL discovery metadata and Sparkish hub entry match the public App Store listing', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const summary = await (await request.get('/llms.txt')).text();
   const cover = await (await request.get('/still/')).text();
@@ -79,10 +83,8 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
   expect(cover).not.toMatch(fixedSixColumnGrid);
   expect(cover).not.toMatch(conflictingNoAdsClaims);
   expect(cover).not.toMatch(blanketNoTrackingClaims);
-  expect(cover).toContain('7 languages');
-  expect(cover).toContain('screens with limited vertical space');
-  expect(cover).toContain('Limited Ads (LTD)');
-  expect(cover).toContain('invalid traffic protection');
+  expect(cover).not.toMatch(unreleased);
+  expect(cover).toContain(stores.en);
   for (const locale of locales) {
     expect(cover).toContain('href="/still/' + locale + '/"');
     for (const suffix of ['', ...docs.map(doc => doc + '/')]) {
@@ -93,7 +95,9 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
     expect(sitemap).toContain('<loc>' + origin + '/still/' + locale + '/privacy/</loc>');
   }
   const stillSection = summary.slice(summary.indexOf('## STILL'), summary.indexOf('## Product guides'));
-  expect(stillSection).toMatch(/STILL 0\.3\.0[\s\S]*release preparation/);
+  expect(stillSection).toContain('STILL 0.4.9');
+  expect(stillSection).toContain(stores.en);
+  expect(stillSection).not.toMatch(unreleased);
   expect(stillSection).toMatch(/horizontal drag month paging/i);
   expect(stillSection).toMatch(/Show Empty Albums/i);
   expect(stillSection).toMatch(/system file picker/i);
@@ -119,13 +123,15 @@ test('STILL discovery metadata and Sparkish hub entry keep pre-release status ac
   expect(stillSection).not.toMatch(blanketNoTrackingClaims);
   const hub = await (await request.get('/')).text();
   expect(hub).not.toMatch(legacyKoreanOnlyAppUi);
-  expect(hub).toContain('7-language iPhone and iPad app preparing for iOS.');
+  expect(hub).toContain('id="still-status">Available on iOS');
   const graph = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]!)['@graph'];
   const app = graph.find((node: { '@type': string }) => node['@type'] === 'ItemList').itemListElement
     .find((entry: { item: { name: string } }) => entry.item.name === 'STILL');
   expect(app.item.url).toBe(origin + '/still/');
   expect(app.item.inLanguage).toEqual(['ko', 'en', 'ja', 'fr', 'de', 'es', 'it']);
-  for (const property of ['offers', 'installUrl', 'downloadUrl', 'aggregateRating']) {
+  expect(app.item.installUrl).toBe(stores.en);
+  expect(app.item.operatingSystem).not.toMatch(unreleased);
+  for (const property of ['offers', 'downloadUrl', 'aggregateRating']) {
     expect(app.item).not.toHaveProperty(property);
   }
 });
@@ -134,14 +140,40 @@ for (const locale of locales) {
   test.describe(locale + ' STILL edition', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('content, localized photo workflow, sample photos, and localized legal pages work without JavaScript', async ({ page, request }) => {
+    test('release screenshots, download links and legal pages work without JavaScript', async ({ page, request }) => {
       const base = '/still/' + locale + '/';
       await page.goto(base);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
-      await expect(page.locator('.langs a[aria-current="page"]')).toHaveAttribute('href', base);
-      await expect(page.locator('#release-title')).toContainText(/준비|Preparing|準備/);
+      for (const region of ['header', 'footer']) {
+        const links = page.locator(region + ' .langs a');
+        await expect(links).toHaveCount(3);
+        await expect(links.and(page.locator('[aria-current="page"]'))).toHaveAttribute('href', base);
+        for (const other of locales) {
+          await expect(page.locator(region + ' [hreflang="' + other + '"]')).toHaveAttribute('href', '/still/' + other + '/');
+        }
+      }
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', origin + base);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', origin + base);
+      await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveAttribute('content', 'app-id=6840361114');
+      for (const lang of [...locales, 'x-default']) {
+        const url = origin + '/still/' + (lang === 'x-default' ? '' : lang + '/');
+        await expect(page.locator('link[hreflang="' + lang + '"]')).toHaveAttribute('href', url);
+      }
+      const app = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!).about;
+      expect(app.installUrl).toBe(stores[locale]);
+      expect(app.softwareVersion).toBe('0.4.9');
+      expect(app.inLanguage).toEqual(privacyLocales);
+      await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(2);
+      for (const section of ['.hero', '#release']) {
+        await expect(page.locator(section + ' .download')).toHaveAttribute('href', stores[locale]);
+      }
+      await expect(page.locator('#faq details')).toHaveCount(4);
+      await expect(page.locator('#faq .contact a')).toHaveAttribute('href', contact);
+      await page.locator('#faq summary').first().click();
+      await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
       const landingHtml = await page.content();
       expect(landingHtml).not.toMatch(prohibited);
+      expect(landingHtml).not.toMatch(unreleased);
       expect(landingHtml).not.toMatch(removedPencilKit);
       expect(landingHtml).not.toMatch(misleadingSampleLibrary);
       expect(landingHtml).not.toMatch(legacyKoreanOnlyAppUi);
@@ -158,51 +190,29 @@ for (const locale of locales) {
       // Verify STILL app icon metadata and loaded navigation emblem
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/still/assets/app-icon.png');
       await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/still/assets/app-icon.png');
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', origin + '/still/assets/app-icon.png');
+      const assets = '/still/assets/release-049/' + locale + '/';
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', origin + assets + 'share.jpg');
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', origin + assets + 'share.jpg');
+      expect((await request.get(assets + 'share.jpg')).ok()).toBe(true);
       expect((await request.get('/still/assets/app-icon.png')).ok()).toBe(true);
       const brandIcon = page.locator('.brand img');
       await expect(brandIcon).toHaveAttribute('src', '/still/assets/app-icon-128.webp');
       expect((await request.get('/still/assets/app-icon-128.webp')).ok()).toBe(true);
       await expect.poll(() => brandIcon.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
-      // The same localized photo moves through search, the viewer, and the card share sheet.
-      const screenImgs = page.locator('.hero-stage img, .screens-quad img, .export-shot img');
-      await expect(screenImgs).toHaveCount(8);
-      const renderedSrcs: string[] = [];
-      for (const pic of await screenImgs.all()) {
-        const url = (await pic.getAttribute('src'))!;
-        renderedSrcs.push(url);
-        expect((await request.get(url)).ok()).toBe(true);
-        await pic.scrollIntoViewIfNeeded();
-        await expect.poll(() => pic.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-      }
-      expect(renderedSrcs).toEqual([
-        ...['01-search', '02-viewer', '03-card'].map(name => `/still/assets/screenshots/${locale}/${name}.webp`),
-        ...supportingScreenshots,
-      ]);
-
-      // Verify all 5 verified precision-editing captures and before/after export proofs
-      const editImgs = page.locator('.edit-studio img');
-      await expect(editImgs).toHaveCount(5);
-      const editSrcs: string[] = [];
-      for (const pic of await editImgs.all()) {
-        const url = (await pic.getAttribute('src'))!;
-        editSrcs.push(url);
-        expect((await request.get(url)).ok()).toBe(true);
-        await pic.scrollIntoViewIfNeeded();
-        await expect.poll(() => pic.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-      }
-      expect(editSrcs).toEqual(expectedEditAssets);
-
-      // Verify all 6 bundled sample photos in the EXIF contact sheet
-      const sampleImages = page.locator('.contact-grid img');
-      await expect(sampleImages).toHaveCount(6);
-      for (const pic of await sampleImages.all()) {
-        const url = (await pic.getAttribute('src'))!;
-        expect(url).toMatch(/^\/still\/assets\/sample\/.+\.webp$/);
-        expect((await request.get(url)).ok()).toBe(true);
-        await pic.scrollIntoViewIfNeeded();
-        await expect.poll(() => pic.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      const screens = page.locator('.screen img');
+      const sources = await screens.evaluateAll(images => images.map(image => image.getAttribute('src')));
+      expect(sources).toEqual(['portrait', 'grid', 'calendar', 'filter', 'circle', 'brush', 'card']
+        .map(name => assets + name + '.webp'));
+      for (const screen of await screens.all()) {
+        await screen.scrollIntoViewIfNeeded();
+        await expect(screen).toHaveAttribute('alt', /.+/);
+        await expect.poll(() => screen.evaluate((img: HTMLImageElement) => {
+          const source = img.closest('picture')?.querySelector('source') ?? img;
+          return img.naturalWidth > 0 && img.naturalWidth === Number(source.getAttribute('width')) &&
+            img.naturalHeight === Number(source.getAttribute('height'));
+        })).toBe(true);
+        expect(await screen.evaluate(img => img.closest('a')!.getAttribute('href'))).toBe(await screen.getAttribute('src'));
       }
 
       for (const kind of docs) {
@@ -212,6 +222,7 @@ for (const locale of locales) {
         await expect(page.locator('.document-body a[href="' + contact + '"]').first()).toBeVisible();
         const docHtml = await page.content();
         expect(docHtml).not.toMatch(prohibited);
+        expect(docHtml).not.toMatch(unreleased);
         expect(docHtml).not.toMatch(removedPencilKit);
         expect(docHtml).not.toMatch(misleadingSampleLibrary);
         expect(docHtml).not.toMatch(legacyKoreanOnlyAppUi);
@@ -258,47 +269,92 @@ for (const locale of locales) {
     });
 
     test('layout fits mobile, tablet, and desktop with zero overflow and intact controls', async ({ page }) => {
-      for (const width of [320, 375, 414, 768, 1280, 1440]) {
-        await page.setViewportSize({ width, height: 900 });
+      for (const width of [320, 375, 390, 414, 768, 820, 984, 1280, 1440, 1920]) {
+        await page.setViewportSize({ width, height: width < 500 ? 640 : 900 });
         await page.goto('/still/' + locale + '/');
         await page.keyboard.press('Tab');
         await expect(page.locator('.skip')).toBeFocused();
         const metrics = await page.evaluate(() => {
-          const controls = Array.from(document.querySelectorAll('.hero-actions a, .langs a, .footlinks a, .brand, .mode-tabs button'));
-          const sequence = document.querySelector('.photo-sequence')!.getBoundingClientRect();
-          const heroShell = document.querySelector('.hero')!.getBoundingClientRect();
+          const controls = Array.from(document.querySelectorAll('.download, .langs a, .footlinks a, .brand'));
+          const editor = document.querySelector('.portrait')!.getBoundingClientRect();
+          const cta = document.querySelector('.hero .download')!.getBoundingClientRect();
           return {
             overflow: document.documentElement.scrollWidth - window.innerWidth,
-            sequenceOverhang: Math.round(sequence.right - heroShell.right),
-            wraps: controls.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
+            clipped: controls.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
+            editor: { left: editor.left, top: editor.top, width: editor.width, right: editor.right },
+            ctaBottom: cta.bottom,
           };
         });
-        expect(metrics.overflow, `${locale} ${width}px overflow`).toBe(0);
-        expect(metrics.sequenceOverhang, `${locale} ${width}px photo sequence right edge`).toBeLessThanOrEqual(1);
-        expect(metrics.wraps, `${locale} ${width}px wraps`).toEqual([]);
+        expect(metrics.overflow, locale + ' ' + width).toBe(0);
+        expect(metrics.clipped).toEqual([]);
+        expect(metrics.editor.left).toBeGreaterThanOrEqual(0);
+        expect(metrics.editor.right).toBeLessThanOrEqual(width);
+        expect(metrics.editor.width).toBeGreaterThanOrEqual(width < 500 ? width * .68 : 190);
+        expect(metrics.editor.top).toBeLessThan(480);
+        expect(metrics.ctaBottom).toBeLessThan(720);
       }
-      // Verify desktop hero (1280x800) keeps headline, lead, actions, and real screens visible above the fold
       await page.setViewportSize({ width: 1280, height: 800 });
-      await page.goto('/still/' + locale + '/');
-      const aboveFold = await page.evaluate(() => {
-        const h1 = document.querySelector('h1')!.getBoundingClientRect();
-        const lead = document.querySelector('.lead')!.getBoundingClientRect();
-        const actions = document.querySelector('.hero-actions')!.getBoundingClientRect();
-        const stage = document.querySelector('.hero-stage')!.getBoundingClientRect();
-        return { h1Bottom: h1.bottom, leadBottom: lead.bottom, actionsBottom: actions.bottom, stageBottom: stage.bottom };
-      });
-      expect(aboveFold.h1Bottom, `${locale} 1280x800 h1`).toBeLessThanOrEqual(800);
-      expect(aboveFold.leadBottom, `${locale} 1280x800 lead`).toBeLessThanOrEqual(800);
-      expect(aboveFold.actionsBottom, `${locale} 1280x800 actions`).toBeLessThanOrEqual(800);
-      expect(aboveFold.stageBottom, `${locale} 1280x800 hero screens`).toBeLessThanOrEqual(800);
-
-      // Verify .screens-quad aligns all 4 screen frames to equal desktop height
-      const quadHeights = await page.locator('.screens-quad .screen-frame').evaluateAll(
-        frames => frames.map(el => Math.round(el.getBoundingClientRect().height)),
-      );
-      expect(quadHeights, `${locale} 1280px screens-quad count`).toHaveLength(4);
-      expect(Math.max(...quadHeights) - Math.min(...quadHeights), `${locale} 1280px screens-quad height spread`).toBeLessThanOrEqual(3);
+      await expect(page.locator('.hero-stage')).toBeInViewport({ ratio: .99 });
     });
+
+    test('the calendar and Photo Card use the matching localized capture at each width', async ({ page }) => {
+      await page.goto('/still/' + locale + '/');
+      for (const width of [1440, 820, 390, 960]) {
+        await page.setViewportSize({ width, height: 900 });
+        const expected = {
+          calendar: width >= 960 ? 'tablet' : 'calendar',
+          card: width > 720 ? 'card-wide' : 'card',
+        };
+        for (const [section, name] of Object.entries(expected)) {
+          const img = page.locator('.' + section + ' img');
+          await img.scrollIntoViewIfNeeded();
+          const src = '/still/assets/release-049/' + locale + '/' + name + '.webp';
+          await expect.poll(() => img.evaluate((el: HTMLImageElement) =>
+            el.complete && el.naturalWidth > 0 ? new URL(el.currentSrc).pathname : '')).toBe(src);
+        }
+      }
+    });
+  });
+
+  test(locale + ' keyboard access to screenshots, zoom, language links and disclosures', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/still/' + locale + '/');
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+    for (const row of ['.hero-stage', '.library']) {
+      const shots = page.locator(row + ' .screen');
+      await shots.first().focus();
+      await page.keyboard.press('Tab');
+      await expect(shots.last()).toBeFocused();
+      await expect.poll(() => shots.last().evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(390);
+      await page.keyboard.press('ArrowLeft');
+      await expect(shots.first()).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await expect(shots.last()).toBeFocused();
+      await page.keyboard.press('Enter');
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('#preview-caption')).toHaveText((await shots.last().locator('img').getAttribute('alt'))!);
+      const zoom = dialog.locator('[data-zoom]');
+      await zoom.click();
+      await expect(dialog.locator('.preview-image')).toHaveClass(/enlarged/);
+      await expect(zoom).toHaveText((await zoom.getAttribute('data-fit'))!);
+      await zoom.click();
+      await page.keyboard.press('Escape');
+      await expect(dialog).not.toBeVisible();
+      await expect(shots.last()).toBeFocused();
+    }
+    for (const disclosure of await page.locator('details').all()) {
+      await disclosure.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      await expect(disclosure.locator('p')).toBeVisible();
+    }
+    const target = locale === 'en' ? 'ko' : 'en';
+    await page.locator('footer a[hreflang="' + target + '"]').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', target);
   });
 }
 
@@ -381,24 +437,22 @@ test.describe('STILL 7-language privacy policy candidate (0dd78a3 evidence)', ()
   });
 });
 
-test('interactive EXIF filter and share mode tabs respond to pointer and keyboard', async ({ page }) => {
-  await page.goto('/still/ko/');
-  await page.getByRole('button', { name: 'SONY ILCE-7M2' }).click();
-  await expect(page.locator('[data-exif-status]')).toContainText('2 / 6');
-  await expect(page.locator('[data-exif-card][data-muted="false"]')).toHaveCount(2);
-
-  await page.getByRole('button', { name: '전체 보기' }).click();
-  await expect(page.locator('[data-exif-status]')).toContainText('6 / 6');
-
-  const photoCardTab = page.getByRole('tab', { name: '사진 카드' });
-  await photoCardTab.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: '원본 그대로' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('[data-export-stage]')).toHaveAttribute('data-mode', 'original');
+test('landing anchors and the language chooser remain usable without redirects from locale URLs', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const lang of locales) {
+    await page.goto('/still/' + lang + '/');
+    for (const link of await page.locator('.section-nav a').all()) {
+      const id = (await link.getAttribute('href'))!;
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(id + '$'));
+      await expect(page.locator(id)).toBeInViewport();
+    }
+  }
 });
 
 test('STILL media files match recorded provenance hashes', () => {
   const provenance = JSON.parse(readFileSync('still/assets/provenance.json', 'utf8')) as {
+    release: { version: string; assets: Record<string, { sha256: string }> };
     sourceCommit: string;
     appSourceCommit: string;
     appIconApproval: { sourceSha256: string; ownerApproval: { item: string; responseId: string } };
@@ -414,7 +468,12 @@ test('STILL media files match recorded provenance hashes', () => {
   expect(provenance.appIconApproval.sourceSha256).toBe(iconPng.sha256);
   expect(provenance.appIconApproval.ownerApproval.item).toBe('#126');
   expect(provenance.appIconApproval.ownerApproval.responseId).toBe('e1114');
-  for (const [name, entry] of Object.entries(provenance.sources)) {
+  expect(provenance.release.version).toBe('0.4.9 (35)');
+  const captures = ['portrait', 'grid', 'calendar', 'tablet', 'filter', 'circle', 'brush', 'card', 'card-wide'];
+  const published = locales.flatMap(locale =>
+    [...captures.map(name => name + '.webp'), 'share.jpg'].map(file => 'release-049/' + locale + '/' + file));
+  expect(Object.keys(provenance.release.assets).sort()).toEqual(published.sort());
+  for (const [name, entry] of Object.entries({ ...provenance.sources, ...provenance.release.assets })) {
     const hash = createHash('sha256').update(readFileSync('still/assets/' + name)).digest('hex');
     expect(hash, name).toBe(entry.sha256);
   }

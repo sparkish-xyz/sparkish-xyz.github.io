@@ -7,13 +7,14 @@
   "submissionMaterialsCommit": "b946557",
   "provenanceAuditCommit": "75b981f",
   "editEvidenceCommit": "b24b2b0",
-  "latestReleaseCaptureCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
-  "sourceVersion": "0.3.0 (18)",
-  "updatedAt": "2026-12-02",
-  "releaseStatus": "in-preparation",
+  "previousReleaseCaptureCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+  "previousSourceVersion": "0.3.0 (18)",
+  "sourceVersion": "0.4.9 (35)",
+  "updatedAt": "2026-12-20",
+  "releaseStatus": "published",
   "appIconApproval": {
     "concept": "Concept C (고요한 사진 카드 / Quiet Photo Card)",
-    "sourcePath": "/Users/byunghak/.orca/bots/bot-5/deliverables/still-icon/still-icon-recommended-1024.png",
+    "sourcePath": "still-icon/still-icon-recommended-1024.png",
     "sourceSha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
     "dimensions": "1024x1024",
     "ownerConfirmationStatus": "approved",
@@ -80,7 +81,7 @@
   },
   "sources": {
     "app-icon.png": {
-      "source": "/Users/byunghak/.orca/bots/bot-5/deliverables/still-icon/still-icon-recommended-1024.png",
+      "source": "still-icon/still-icon-recommended-1024.png",
       "approval": "#126 e1114",
       "concept": "추천 시안 C (고요한 사진 카드)",
       "source_sha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
@@ -90,7 +91,7 @@
       "note": "Owner-approved recommended Concept C ('고요한 사진 카드', #126 e1114); byte-for-byte copy of still-icon-recommended-1024.png."
     },
     "app-icon-128.webp": {
-      "source": "/Users/byunghak/.orca/bots/bot-5/deliverables/still-icon/still-icon-recommended-1024.png",
+      "source": "still-icon/still-icon-recommended-1024.png",
       "approval": "#126 e1114",
       "concept": "추천 시안 C (고요한 사진 카드)",
       "source_sha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
@@ -100,7 +101,7 @@
       "note": "128x128 WebP derivative (cwebp -resize 128 128 -q 88 -m 6 -metadata none) of owner-approved Concept C ('고요한 사진 카드', #126 e1114) for Sparkish hub and navigation."
     },
     "screenshots/iphone-01-photos.webp": {
-      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/01-iphone-photos.png",
+      "source": "web-432fba2/originals/01-iphone-photos.png",
       "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
       "source_sha256": "a963aefe58b4ade8fb8d2de9a64df1e246230206221e48dd4fa22c476441913d",
       "sha256": "8baa630f411c041abeceaf018ebe09e986312ebd846d23cfd57348decf331c4c",
@@ -120,7 +121,7 @@
       "description": "STILL 0.3.0 final iPhone single-photo original-ratio viewer with title, caption, and EXIF"
     },
     "screenshots/iphone-03-albums.webp": {
-      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/03-iphone-albums.png",
+      "source": "web-432fba2/originals/03-iphone-albums.png",
       "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
       "source_sha256": "5905ee4203b46820274975d3683c0ab2c4304db8734dc196fe5259625fe38973",
       "sha256": "97138e5a96865a42c3b7fbb3305165131d3da1d72b491e8b721794265776c4f7",
@@ -130,7 +131,7 @@
       "description": "STILL 0.3.0 Release (432fba23) iPhone Albums tab with 4-tab bar, Favorites, View Options (sort and Show Empty Albums), user albums, and EXIF smart collections"
     },
     "screenshots/iphone-04-calendar.webp": {
-      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/02-iphone-calendar.png",
+      "source": "web-432fba2/originals/02-iphone-calendar.png",
       "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
       "source_sha256": "23e192f1f2df11e3fc0ea0aee6c3b592c4b6e85fdd4e8db468a40994444ce91c",
       "sha256": "3cc32da5087573b910c4b04608472186a0259914553234c08fa30a9e3ddd4520",
@@ -140,7 +141,7 @@
       "description": "STILL 0.3.0 Release (432fba23) iPhone Calendar tab with 4-tab bar, Today/filter controls, month switcher, and photo thumbnail monthly calendar grid supporting horizontal drag paging"
     },
     "screenshots/ipad-01-photos.webp": {
-      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/04-ipad-photos.png",
+      "source": "web-432fba2/originals/04-ipad-photos.png",
       "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
       "source_sha256": "365aeb730faa6b73aa2f4bdc742a70f819536adf48f2117420a4d029b421d150",
       "sha256": "9d20b858fe1bd1a5560f35446ce2be1c0262fc703b1541760d4eef280469f6c8",
@@ -170,7 +171,7 @@
       "description": "STILL 0.3.0 final iPad Photo Share and Photo Card screen with separate toggles for EXIF text, card location label, and file GPS metadata"
     },
     "edit/ipad-tone-curve.webp": {
-      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/05-ipad-tone-curve.png",
+      "source": "web-432fba2/originals/05-ipad-tone-curve.png",
       "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
       "appSourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
       "source_sha256": "865123af24e52aa90fa712aa32c4b0fa61367ccfa90f329016dbc0d561e59ae2",
@@ -181,7 +182,7 @@
       "description": "STILL 0.3.0 Release (432fba23) iPad Precision editor showing docked interactive 3-point tone curve control (Shadows, Midtones, Highlights) with 4-tab UI (Adjust, Precision, Filter, Crop)"
     },
     "edit/iphone-hsl.webp": {
-      "source": "/Users/byunghak/orca/evidence/still-localized-screenshots-237/web-432fba2/originals/06-iphone-color-mixer.png",
+      "source": "web-432fba2/originals/06-iphone-color-mixer.png",
       "sourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
       "appSourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
       "source_sha256": "bf2d0a4f8d65e871c66d4c7db2692134050350caba5c8d2c4daf0e2d6ffbe674",
@@ -360,6 +361,260 @@
       "sha256": "6b617757305ee47ce026f3f6ecbe08410608cc2587b8a4dca054c579b96feb1d",
       "width": 720,
       "height": 1565
+    }
+  },
+  "release": {
+    "version": "0.4.9 (35)",
+    "appStore": "https://apps.apple.com/app/id6840361114",
+    "captured": "2026-12-20",
+    "encoding": "cwebp -q 89 -m 6 -metadata none, aspect ratio preserved without cropping. Social previews are JPEG browser captures of the gallery and editor with the localized headline and app mark.",
+    "assets": {
+      "release-049/en/brush.webp": {
+        "source": "en/phone-forest-brush.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "3920b75cad898d9c1b80d5fa8ca8733cd29011de2e4608a19300eebaac8fe6d3",
+        "sha256": "959c3649d1901af83588bea08d43410370183519836d55e2fecd2be29edc13fa",
+        "width": 1728,
+        "height": 796
+      },
+      "release-049/en/calendar.webp": {
+        "source": "en/phone-calendar.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "3f6bf936506a706a343bb323fa835c84a1f13e6567e16b01afc519f8dddeba00",
+        "sha256": "4403f4d4629d623064dae79336a6ac3dee35a594c1d5428c304ac1015fc9c647",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/en/card-wide.webp": {
+        "source": "en/phone-card-landscape.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "b697c26e666c0e269f7234f3e8bb4977d3b4d271aedc7791d0b95d483033773f",
+        "sha256": "60920e42e7ed2fef9848adb8f6b9e647a04aada06b5ab0cec9e46efc76c83105",
+        "width": 1728,
+        "height": 796
+      },
+      "release-049/en/card.webp": {
+        "source": "en/phone-card.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "673989a7541cc89c596410a300bec4d8ee2540df546c745fe4faf27c0a366fe8",
+        "sha256": "475ec438b9dcd6d810b5ac56f83a33237bf59fd09e87c8ae7211e76e418c60c3",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/en/circle.webp": {
+        "source": "en/phone-light-radial.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "da54cf908bb39f5f68bdd8ecbb13c23dbe4dc98e5adf879ea5c4841532c3fa37",
+        "sha256": "357eb59304645de3382117da139a8dfea90bb56d4735dd9f167c2414a40edadc",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/en/filter.webp": {
+        "source": "en/phone-filter.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "b586ad052f8a685e1cfcc04f7b1b842d7af1a9b800985d65e0d58ac2a6f87b51",
+        "sha256": "6a16af474ec6793d03ab5c75b3d8d158c7042a2eaa340d9f1c017f083f0e5817",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/en/grid.webp": {
+        "source": "en/phone-gallery.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "add488bba76b575a1771e95616b558135a1159372fdf14836c09a9ed6a10938c",
+        "sha256": "a84d30ee7b3b0c752d6a6f65c71edd0eba88bd455680b2f4210d6bca52c3999c",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/en/portrait.webp": {
+        "source": "en/phone-editor.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "86b5a0163f06128025d8c1b3abd5434326354169a86ffb24bce5149e8d866e6a",
+        "sha256": "314e02e98085cb7dcf0cfab75a731c13fd229202d27cde8b3240a889b49de428",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/en/share.jpg": {
+        "source": [
+          "en/portrait.webp",
+          "en/grid.webp",
+          "app-icon-128.webp"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "d453d480c18a3f5fe799e76c34cdf3e29baa001018bc6055579ac45726cf7162"
+      },
+      "release-049/en/tablet.webp": {
+        "source": "en/pad-calendar.png",
+        "device": "iPad Pro 13-inch (M5)",
+        "source_sha256": "0ced89002290de5f3936249eed00409a8f9d0301134113eab80dad0da9bff004",
+        "sha256": "d877161cf4ebb4c663747ba2852da6599adbd9c0993582c95b5244abefdfd2c8",
+        "width": 1728,
+        "height": 1296
+      },
+      "release-049/ja/brush.webp": {
+        "source": "ja/phone-forest-brush.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "0e2f56a961b297da3212bbefa25733e5342e15e354dc0617f8622a03b06506f5",
+        "sha256": "7a46b1d1722be4c810b8fab5e65acf25a676bd757c2f4b49c9599793a228ac05",
+        "width": 1728,
+        "height": 796
+      },
+      "release-049/ja/calendar.webp": {
+        "source": "ja/phone-calendar.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "7f35451697e46616205bd74e687a4378ac0eb46a581022874cd2ec4e56f26667",
+        "sha256": "79ead2f4bb9103d78c75165e031b11d431ed65a5b79c7df91355102a91a5eab7",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ja/card-wide.webp": {
+        "source": "ja/phone-card-landscape.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "957748b72e5dd357d31d3e2e813ee762b3f8671b0a05b595ff843d7663fb1087",
+        "sha256": "5b957227ba8cafb0da72bb896eb8fd9a1499e08b724e95061bf9debf465fbf08",
+        "width": 1728,
+        "height": 796
+      },
+      "release-049/ja/card.webp": {
+        "source": "ja/phone-card.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "c72885912ec6858ffe62bb045b017aed03120bb6ecc2f2cd09ea2a1819d71ae9",
+        "sha256": "ccac9f823175cf10c739116b994bf6bcdb29eb97fe52fc469c2028b5a73225eb",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ja/circle.webp": {
+        "source": "ja/phone-light-radial.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "07385899c606b434773033564dba0363cb73e48fc2e2f8d9d0faf9de69b30ecc",
+        "sha256": "bc1dc0f35b601d38cc607c7a6e527117627ae68c03f4b9de84c3f3da0022a047",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ja/filter.webp": {
+        "source": "ja/phone-filter.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "f592f3757655e1450e23e3c47da345bcf737cff5f252e90086387106167c305d",
+        "sha256": "1591ed02d805ef1ad9e3991780e41565f37ecaa7872000773314300faeadfb53",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ja/grid.webp": {
+        "source": "ja/phone-gallery.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "061c4db4b4ab9318d62061aff5ecf01b48f109ee40cdec5c79710955d9b1c8f2",
+        "sha256": "90c4c7f31f6d4a1958f9e7d0899641c410939b05bca8fd399077382f92a29da8",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ja/portrait.webp": {
+        "source": "ja/phone-editor.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "8c9a3df4083cca7845737858359ee3ef188fd5dbdc8365e0086d3f7399c17fd0",
+        "sha256": "d70250b24a5c86f017607a0318d00e2cf7ad4365597767a6a2ae9c61249a471f",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ja/share.jpg": {
+        "source": [
+          "ja/portrait.webp",
+          "ja/grid.webp",
+          "app-icon-128.webp"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "6782e7886ef992263e875d44007d8d31c52bacf39c8fe932e1174b9aa88a8e8f"
+      },
+      "release-049/ja/tablet.webp": {
+        "source": "ja/pad-calendar.png",
+        "device": "iPad Pro 13-inch (M5)",
+        "source_sha256": "25441ebb2abce6185b12427b93ba524de1e02237f302a68796197514baedd1ba",
+        "sha256": "fbc711ec396c26123e9babe130a680fcd22b366d31eb6dd6934272e8b4014490",
+        "width": 1728,
+        "height": 1296
+      },
+      "release-049/ko/brush.webp": {
+        "source": "ko/phone-forest-brush.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "e6f1cb0251900bfe6befcc1c3b567d3957b860457a651fdb7c3fb6c6d4c93beb",
+        "sha256": "c38d2fce7e35b3dd0f74b4aec9bc1e3327d0da80dfdc1786872c932a0edd019f",
+        "width": 1728,
+        "height": 796
+      },
+      "release-049/ko/calendar.webp": {
+        "source": "ko/phone-calendar.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "a10416ec37990d35a0c51a3a4af644e11388cc4df2bd49d46977acafc2dea76a",
+        "sha256": "a74ef367860a4adbb3cd2e61c6beb6a3852154c9f95e6c882ab3f2e1798975e0",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ko/card-wide.webp": {
+        "source": "ko/phone-card-landscape.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "87c35a551bf46187bbe0c7859eff9a6da124ec61ceb02207c1f3d283414d9233",
+        "sha256": "c9c2e94fb8aabb368d7ca53b168050036c2a5498f5740e163c86b941398d70b2",
+        "width": 1728,
+        "height": 796
+      },
+      "release-049/ko/card.webp": {
+        "source": "ko/phone-card.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "2154ebcfdcdfd789c2ebc74a4c9428f4b8e48ac75d98e6f515db1f39682aae8d",
+        "sha256": "4bd397e8053d5d85850dc3cb9e5d4bb66291b1aa177a6325e2b56bd20af866ae",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ko/circle.webp": {
+        "source": "ko/phone-light-radial.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "02e2f2c4af906f5bbae5e319d3fc602fc7e0b044451dc9dcd5e47620b84eedd1",
+        "sha256": "920d9fdfac518211a0480c2bf6a60b62b12162a00236e4b7eec766e020c9a513",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ko/filter.webp": {
+        "source": "ko/phone-filter.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "19d9ecea3dc4f2b3e8732bbb8ed37f51bab17a1ac9fa4e559690445b385e8427",
+        "sha256": "07324cd1941dcfe90881710dd2f748af7d5de7ccfc9d1c2ae2e6762aa6dc056b",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ko/grid.webp": {
+        "source": "ko/phone-gallery.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "5b2bb74df493528eb2063943d1e22d3ac8a20fdf4e9b16431105fce6438c1d43",
+        "sha256": "8530e8e9692da3e323f2b9a4319e530e93fb4e86eb5b4350b724018a6e5965bb",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ko/portrait.webp": {
+        "source": "ko/phone-editor.png",
+        "device": "iPhone 17 Pro Max",
+        "source_sha256": "eba8e22cb63358db916187865343cb428978981840627fd1c1cfe685c100fdcf",
+        "sha256": "eb493aa958a8d7bf1647fc3b4d32786f7ffe0779c58141e16c51c3353628b0e0",
+        "width": 864,
+        "height": 1878
+      },
+      "release-049/ko/share.jpg": {
+        "source": [
+          "ko/portrait.webp",
+          "ko/grid.webp",
+          "app-icon-128.webp"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "e87f043a5dcc791542a22de0443fc433edacbf54358f689da159bae65020e3bf"
+      },
+      "release-049/ko/tablet.webp": {
+        "source": "ko/pad-calendar.png",
+        "device": "iPad Pro 13-inch (M5)",
+        "source_sha256": "34628d966df9e1cf1161f934dabf588c4f56ffd49436fc223bbb8d763de3f26a",
+        "sha256": "5c748e9d738077cb804463704bb7617aad41770c41dfd0c79b631ecbbc3f9d3f",
+        "width": 1728,
+        "height": 1296
+      }
     }
   }
 }

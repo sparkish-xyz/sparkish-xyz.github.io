@@ -70,7 +70,7 @@ test.describe('Sparkish hub route contracts', () => {
       await expect(page.locator('#aquatick-status')).toHaveText('Available now');
       await expect(page.locator('#kinetto-status')).toHaveText('In the making');
       await expect(page.locator('#alarmcrew-status')).toHaveText('Available on iOS');
-      await expect(page.locator('#still-status')).toHaveText('In preparation');
+      await expect(page.locator('#still-status')).toHaveText('Available on iOS');
       const metrics = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         wrappedLabels: Array.from(document.querySelectorAll('.site-header nav a, .project-cta, .status, .footer-links a')).filter(element => {
