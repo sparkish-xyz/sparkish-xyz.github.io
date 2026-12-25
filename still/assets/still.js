@@ -8,8 +8,17 @@
   const zoom = dialog.querySelector('[data-zoom]');
   const enlargeLabel = zoom.textContent;
 
-  for (const link of document.querySelectorAll('.screen')) {
+  for (const link of document.querySelectorAll('.screen, .feature-screen')) {
     link.setAttribute('aria-haspopup', 'dialog');
+    // Keep "Open link in new tab" in sync with the selected picture source.
+    const responsiveImage = link.querySelector('picture img');
+    if (responsiveImage) {
+      const syncSource = () => {
+        if (responsiveImage.currentSrc) link.href = responsiveImage.currentSrc;
+      };
+      responsiveImage.addEventListener('load', syncSource);
+      syncSource();
+    }
     // Some browsers leave the next capture only partly visible when tabbing into it.
     link.addEventListener('focus', () => {
       if (link.matches(':focus-visible') && link.parentElement.scrollWidth > link.parentElement.clientWidth) {
@@ -31,8 +40,13 @@
       event.preventDefault();
       const capture = link.querySelector('img');
       const image = new Image();
-      image.src = capture.currentSrc || capture.src;
-      caption.textContent = capture.alt;
+      // The update links load their full screen only when opened.
+      zoom.disabled = true;
+      image.onload = () => {
+        if (image.parentElement === viewport) zoom.disabled = false;
+      };
+      image.src = capture?.currentSrc || link.href;
+      caption.textContent = capture?.alt || link.dataset.caption;
       image.alt = '';
       viewport.replaceChildren(image);
       viewport.classList.remove('enlarged');

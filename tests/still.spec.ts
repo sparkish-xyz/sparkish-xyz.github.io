@@ -6,6 +6,16 @@ const locales = ['ko', 'en', 'ja'] as const;
 const privacyLocales = ['ko', 'en', 'ja', 'fr', 'de', 'es', 'it'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
+const publicVersion = '0.4.11';
+const icon = '/still/assets/app-icon.png?v=3fbb4c5f';
+const emblem = '/still/assets/app-icon-128.webp?v=3fbb4c5f';
+const favicon = '/still/assets/favicon-64.png';
+const colors = ['deep-teal', 'cobalt-blue', 'sky-blue', 'forest-green', 'sage', 'butter-yellow', 'burgundy', 'lavender', 'dusty-rose'];
+const previewCopy = {
+  ko: { map: /지도에서 핀/, note: /다음 업데이트 미리보기/, features: [/차콜/, /오렌지/, /휴지통을 한 번/, /바로 지워지지 않고 삭제 후보/, /목록 아래에서/, /남길 사진을 뺀 뒤/, /한꺼번에 지울/, /설정에서/, /아홉 가지 앱 아이콘/] },
+  en: { map: /pin on the map/, note: /preview of the next update/, features: [/charcoal/, /orange/, /trash icon once/, /without deleting it/, /Review marked photos at the bottom of the list/, /unmark/, /delete the rest together/, /nine app icons in Settings/] },
+  ja: { map: /地図のピン/, note: /次回アップデートのプレビュー/, features: [/チャコール/, /オレンジ/, /ゴミ箱を一度/, /すぐには消えず、削除候補/, /一覧の下で/, /残したい写真を外して/, /一度に削除/, /設定では/, /9種類のアプリアイコン/] },
+};
 const contact = 'mailto:alarmcrew.support@gmail.com';
 const prohibited = /itunes\.apple\.com|testflight\.apple\.com|href="tel:|\{\{[^}]+\}\}|0\.3\.0\s*\(\d+\)|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc|a9fe0dc|432fba23|432fba2|8c55ecd|dc4096b|c640e4c|63d9fdd|c13eebd|0a462b3|368d60b|7ccc6ce|bd469de|0dd78a3|21e11877|21e1187|75ffaca|458e07c|d19bbae0|d19bbae/i;
 const unreleased = /출시 준비|출시를 준비|in preparation|preparing for|TestFlight|pre-release|公開準備|準備中/i;
@@ -85,6 +95,10 @@ test('STILL discovery metadata and Sparkish hub entry match the public App Store
   expect(cover).not.toMatch(blanketNoTrackingClaims);
   expect(cover).not.toMatch(unreleased);
   expect(cover).toContain(stores.en);
+  expect(cover).toContain('href="' + favicon + '"');
+  expect(cover).toContain('href="' + icon + '"');
+  expect(cover).toContain('"softwareVersion":"' + publicVersion + '"');
+  expect(cover).toContain(origin + '/still/assets/charcoal/en/share.jpg');
   for (const locale of locales) {
     expect(cover).toContain('href="/still/' + locale + '/"');
     for (const suffix of ['', ...docs.map(doc => doc + '/')]) {
@@ -95,7 +109,10 @@ test('STILL discovery metadata and Sparkish hub entry match the public App Store
     expect(sitemap).toContain('<loc>' + origin + '/still/' + locale + '/privacy/</loc>');
   }
   const stillSection = summary.slice(summary.indexOf('## STILL'), summary.indexOf('## Product guides'));
-  expect(stillSection).toContain('STILL 0.4.9');
+  expect(stillSection).toContain('STILL ' + publicVersion);
+  expect(stillSection).toContain('Tap a pin on the map');
+  expect(stillSection).toContain('preview the next update');
+  expect(stillSection).toContain('nine app icons in Settings');
   expect(stillSection).toContain(stores.en);
   expect(stillSection).not.toMatch(unreleased);
   expect(stillSection).toMatch(/horizontal drag month paging/i);
@@ -130,6 +147,11 @@ test('STILL discovery metadata and Sparkish hub entry match the public App Store
   expect(app.item.url).toBe(origin + '/still/');
   expect(app.item.inLanguage).toEqual(['ko', 'en', 'ja', 'fr', 'de', 'es', 'it']);
   expect(app.item.installUrl).toBe(stores.en);
+  expect(app.item.softwareVersion).toBe(publicVersion);
+  expect(app.item.image).toBe(origin + icon);
+  expect(hub).toContain('src="' + emblem + '"');
+  expect(hub).toContain('/still/assets/charcoal/en/portrait.webp');
+  expect(hub).toContain('Preview the next update');
   expect(app.item.operatingSystem).not.toMatch(unreleased);
   for (const property of ['offers', 'downloadUrl', 'aggregateRating']) {
     expect(app.item).not.toHaveProperty(property);
@@ -140,7 +162,7 @@ for (const locale of locales) {
   test.describe(locale + ' STILL edition', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('release screenshots, download links and legal pages work without JavaScript', async ({ page, request }) => {
+    test('preview screenshots, public downloads and legal pages work without JavaScript', async ({ page, request }) => {
       const base = '/still/' + locale + '/';
       await page.goto(base);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
@@ -161,7 +183,30 @@ for (const locale of locales) {
       }
       const app = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!).about;
       expect(app.installUrl).toBe(stores[locale]);
-      expect(app.softwareVersion).toBe('0.4.9');
+      expect(app.softwareVersion).toBe(publicVersion);
+      expect(app.image).toBe(origin + icon);
+      for (const property of ['offers', 'downloadUrl', 'aggregateRating']) {
+        expect(app).not.toHaveProperty(property);
+      }
+      await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#141416');
+      await expect(page.locator('#release p')).toContainText(publicVersion);
+      await expect(page.locator('#screens')).toContainText(previewCopy[locale].map);
+      const notice = page.locator('.preview-note a');
+      await expect(notice).toHaveAttribute('href', '#update');
+      await expect(notice).toHaveText(previewCopy[locale].note);
+      await expect(notice).toBeInViewport();
+      await notice.click();
+      await expect(page.locator('#update-title')).toBeInViewport();
+      for (const feature of previewCopy[locale].features) {
+        await expect(page.locator('#update')).toContainText(feature);
+      }
+      const prints = page.locator('.icon-prints img');
+      await expect(page.locator('.icon-prints')).toHaveAccessibleName(/.+/);
+      await expect(prints).toHaveCount(9);
+      for (const [i, color] of colors.entries()) {
+        await expect(prints.nth(i)).toHaveAttribute('src', '/still/assets/charcoal/icons/' + color + '.webp');
+        await expect.poll(() => prints.nth(i).evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(192);
+      }
       expect(app.inLanguage).toEqual(privacyLocales);
       await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(2);
       for (const section of ['.hero', '#release']) {
@@ -172,6 +217,7 @@ for (const locale of locales) {
       await page.locator('#faq summary').first().click();
       await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
       const landingHtml = await page.content();
+      expect(landingHtml).not.toMatch(/release-049|0\.4\.(?:9|12)\b|\/Users\/|appstoreconnect\.apple\.com/i);
       expect(landingHtml).not.toMatch(prohibited);
       expect(landingHtml).not.toMatch(unreleased);
       expect(landingHtml).not.toMatch(removedPencilKit);
@@ -188,15 +234,32 @@ for (const locale of locales) {
       }
 
       // Verify STILL app icon metadata and loaded navigation emblem
-      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/still/assets/app-icon.png');
-      await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/still/assets/app-icon.png');
-      const assets = '/still/assets/release-049/' + locale + '/';
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', favicon);
+      await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', icon);
+      const assets = '/still/assets/charcoal/' + locale + '/';
+      const updateScreens = page.locator('.feature-screen');
+      await expect(updateScreens).toHaveCount(2);
+      for (const [index, screen] of ['queue', 'icons'].entries()) {
+        await expect(updateScreens.nth(index)).toHaveAttribute('href', assets + screen + '.webp');
+        await expect(updateScreens.nth(index)).toHaveAccessibleName(/.+/);
+        expect((await request.get(assets + screen + '.webp')).ok()).toBe(true);
+      }
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', origin + assets + 'share.jpg');
       await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', origin + assets + 'share.jpg');
       expect((await request.get(assets + 'share.jpg')).ok()).toBe(true);
+      const share = await page.evaluate(async (src) => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return [image.naturalWidth, image.naturalHeight];
+      }, assets + 'share.jpg');
+      expect(share).toEqual([1200, 630]);
+      expect((await request.get(favicon)).ok()).toBe(true);
+      expect((await request.get(icon)).ok()).toBe(true);
       expect((await request.get('/still/assets/app-icon.png')).ok()).toBe(true);
       const brandIcon = page.locator('.brand img');
-      await expect(brandIcon).toHaveAttribute('src', '/still/assets/app-icon-128.webp');
+      await expect(brandIcon).toHaveAttribute('src', emblem);
+      expect((await request.get(emblem)).ok()).toBe(true);
       expect((await request.get('/still/assets/app-icon-128.webp')).ok()).toBe(true);
       await expect.poll(() => brandIcon.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
@@ -219,6 +282,7 @@ for (const locale of locales) {
         await page.goto(base);
         await page.locator('footer a[href="' + base + kind + '/"]').click();
         await expect(page.locator('.document-body')).toBeVisible();
+        await expect(page.locator('.product-link img')).toHaveAttribute('src', emblem);
         await expect(page.locator('.document-body a[href="' + contact + '"]').first()).toBeVisible();
         const docHtml = await page.content();
         expect(docHtml).not.toMatch(prohibited);
@@ -299,7 +363,7 @@ for (const locale of locales) {
 
     test('the calendar and Photo Card use the matching localized capture at each width', async ({ page }) => {
       await page.goto('/still/' + locale + '/');
-      for (const width of [1440, 820, 390, 960]) {
+      for (const width of [1440, 820, 390, 720, 721, 959, 960]) {
         await page.setViewportSize({ width, height: 900 });
         const expected = {
           calendar: width >= 960 ? 'tablet' : 'calendar',
@@ -308,7 +372,7 @@ for (const locale of locales) {
         for (const [section, name] of Object.entries(expected)) {
           const img = page.locator('.' + section + ' img');
           await img.scrollIntoViewIfNeeded();
-          const src = '/still/assets/release-049/' + locale + '/' + name + '.webp';
+          const src = '/still/assets/charcoal/' + locale + '/' + name + '.webp';
           await expect.poll(() => img.evaluate((el: HTMLImageElement) =>
             el.complete && el.naturalWidth > 0 ? new URL(el.currentSrc).pathname : '')).toBe(src);
         }
@@ -324,6 +388,15 @@ for (const locale of locales) {
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
     await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+    const hint = page.locator('.brush-hint');
+    await expect(hint).toHaveText({ ko: '눌러서 확대', en: 'Tap to enlarge', ja: 'タップで拡大' }[locale]);
+    await hint.scrollIntoViewIfNeeded();
+    expect(await hint.evaluate(el =>
+      el.getBoundingClientRect().top >= el.previousElementSibling!.getBoundingClientRect().bottom)).toBe(true);
+    await hint.click();
+    await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', new RegExp('/' + locale + '/brush\\.webp$'));
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.brush')).toBeFocused();
     for (const row of ['.hero-stage', '.library']) {
       const shots = page.locator(row + ' .screen');
       await shots.first().focus();
@@ -352,9 +425,59 @@ for (const locale of locales) {
       await page.keyboard.press('Enter');
       await expect(disclosure.locator('p')).toBeVisible();
     }
+    for (const link of await page.locator('.feature-screen').all()) {
+      await link.focus();
+      await page.keyboard.press('Enter');
+      const preview = page.getByRole('dialog');
+      await expect(preview.locator('#preview-caption')).toHaveText((await link.getAttribute('data-caption'))!);
+      await expect(preview.locator('img')).toHaveAttribute('src', await link.evaluate((el: HTMLAnchorElement) => el.href));
+      await preview.locator('[data-zoom]').click();
+      await expect(preview.locator('.preview-image')).toHaveClass(/enlarged/);
+      await page.keyboard.press('Escape');
+      await expect(link).toBeFocused();
+    }
     const target = locale === 'en' ? 'ko' : 'en';
     await page.locator('footer a[hreflang="' + target + '"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', target);
+  });
+
+  test(locale + ' enlarged text fits small phones, tablets and desktops', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/still/' + locale + '/');
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    for (const width of [320, 390, 768, 959, 960, 1024, 1440]) {
+      await page.setViewportSize({ width, height: width <= 390 ? 640 : 900 });
+      const clips = await page.evaluate(() => {
+        const controls = document.querySelectorAll('a:not(.screen), summary, h1, h2, p');
+        return Array.from(controls)
+          .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
+          .map(el => el.textContent?.trim().slice(0, 45));
+      });
+      expect(clips, 'clipped text at ' + width).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+      if (locale === 'ja') {
+        for (const link of await page.locator('.feature-screen').all()) {
+          expect(await link.evaluate(el => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return new Set(Array.from(range.getClientRects(), box => box.top)).size;
+          }), 'Japanese link wraps at ' + width).toBe(1);
+        }
+      }
+      const calendar = page.locator('.calendar');
+      const selected = new RegExp('/charcoal/' + locale + '/' + (width >= 960 ? 'tablet' : 'calendar') + '\\.webp$');
+      await calendar.scrollIntoViewIfNeeded();
+      await expect(calendar).toHaveAttribute('href', selected);
+      await calendar.click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog.locator('.preview-image img')).toHaveAttribute('src', selected);
+      await dialog.locator('[data-zoom]').click();
+      await expect(dialog.locator('.preview-image')).toHaveClass(/enlarged/);
+      await expect(dialog.locator('form button')).toBeInViewport();
+      await dialog.locator('form button').click();
+      await expect(dialog).not.toBeVisible();
+      await expect(page.locator('.calendar')).toBeFocused();
+    }
   });
 }
 
@@ -451,29 +574,83 @@ test('landing anchors and the language chooser remain usable without redirects f
 });
 
 test('STILL media files match recorded provenance hashes', () => {
-  const provenance = JSON.parse(readFileSync('still/assets/provenance.json', 'utf8')) as {
-    release: { version: string; assets: Record<string, { sha256: string }> };
-    sourceCommit: string;
-    appSourceCommit: string;
-    appIconApproval: { sourceSha256: string; ownerApproval: { item: string; responseId: string } };
-    sources: Record<string, { sha256: string; source_sha256?: string }>;
+  type Asset = {
+    sha256: string;
+    source: string | string[];
+    source_sha256?: string | string[];
+    sourceCommit?: string;
+    width: number;
+    height: number;
+    sourceWidth?: number;
+    sourceHeight?: number;
   };
-  expect(provenance.sourceCommit).toBe('167702a');
-  expect(provenance.appSourceCommit).toBe('432fba235a0c35fa195dbe970796ca50dec8b57f');
+  const provenance = JSON.parse(readFileSync('still/assets/provenance.json', 'utf8')) as {
+    release: { version: string; appStore: string };
+    previousRelease: { version: string; assets: Record<string, Asset> };
+    preview: { assets: Record<string, Asset> };
+    content: Record<string, { page: string; publicListing: string; sha256: string; previewSourceCommit: string }>;
+    legacySourceCommit: string;
+    legacyAppSourceCommit: string;
+    appSourceCommit: string;
+    previousIconApproval: { sourceSha256: string; ownerApproval: { item: string; responseId: string } };
+    appIconApproval: { sourceSha256: string; ownerConfirmationStatus: string };
+    sources: Record<string, Asset>;
+  };
+  expect(provenance.legacySourceCommit).toBe('167702a');
+  expect(provenance.legacyAppSourceCommit).toBe('432fba235a0c35fa195dbe970796ca50dec8b57f');
+  expect(provenance.appSourceCommit).toBe('72dba86d6332585ba5a50de4b2a90d23a87af332');
   expect(Object.keys(provenance.sources)).toContain('screenshots/iphone-04-calendar.webp');
   const iconPng = provenance.sources['app-icon.png']!;
   const iconWebp = provenance.sources['app-icon-128.webp']!;
   expect(iconPng.sha256).toBe(iconPng.source_sha256);
+  expect(iconPng.sha256).toBe('3fbb4c5f0368a7708d15a9f0ce015e3e3c798455d14040317aa1517f5153cb65');
   expect(iconWebp.source_sha256).toBe(iconPng.sha256);
+  expect(provenance.sources['favicon-64.png']?.source_sha256).toBe(iconPng.sha256);
+  expect(provenance.sources['charcoal/icons/deep-teal.webp']?.source_sha256).toBe(iconPng.sha256);
+  const prints = colors.map(name => provenance.sources['charcoal/icons/' + name + '.webp']!);
+  expect(new Set(prints.map(print => print.source_sha256)).size).toBe(9);
+  expect(new Set(prints.map(print => print.sha256)).size).toBe(9);
   expect(provenance.appIconApproval.sourceSha256).toBe(iconPng.sha256);
-  expect(provenance.appIconApproval.ownerApproval.item).toBe('#126');
-  expect(provenance.appIconApproval.ownerApproval.responseId).toBe('e1114');
-  expect(provenance.release.version).toBe('0.4.9 (35)');
+  expect(provenance.appIconApproval.ownerConfirmationStatus).toBe('approved');
+  expect(provenance.previousIconApproval.sourceSha256).toBe('70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7');
+  expect(provenance.previousIconApproval.ownerApproval.item).toBe('#126');
+  expect(provenance.previousIconApproval.ownerApproval.responseId).toBe('e1114');
+  expect(provenance.previousRelease.version).toBe('0.4.9 (35)');
+  expect(provenance.release.version).toBe(publicVersion + ' (39)');
+  expect(provenance.release.appStore).toBe(stores.en);
+  for (const locale of locales) {
+    const copy = provenance.content[locale]!;
+    expect(copy.page).toBe('/still/' + locale + '/');
+    expect(copy.publicListing).toBe(stores[locale]);
+    expect(copy.previewSourceCommit).toBe(provenance.appSourceCommit);
+    expect(copy.sha256).toBe(createHash('sha256').update(readFileSync('still/' + locale + '/index.html')).digest('hex'));
+  }
   const captures = ['portrait', 'grid', 'calendar', 'tablet', 'filter', 'circle', 'brush', 'card', 'card-wide'];
   const published = locales.flatMap(locale =>
     [...captures.map(name => name + '.webp'), 'share.jpg'].map(file => 'release-049/' + locale + '/' + file));
-  expect(Object.keys(provenance.release.assets).sort()).toEqual(published.sort());
-  for (const [name, entry] of Object.entries({ ...provenance.sources, ...provenance.release.assets })) {
+  expect(Object.keys(provenance.previousRelease.assets).sort()).toEqual(published.sort());
+  const previewFiles = locales.flatMap(locale =>
+    [...captures, 'queue', 'icons'].map(name => 'charcoal/' + locale + '/' + name + '.webp')
+      .concat('charcoal/' + locale + '/share.jpg'));
+  expect(Object.keys(provenance.preview.assets).sort()).toEqual(previewFiles.sort());
+  const allAssets = { ...provenance.sources, ...provenance.previousRelease.assets, ...provenance.preview.assets };
+  for (const [name, entry] of Object.entries(provenance.preview.assets)) {
+    if (name.endsWith('share.jpg')) {
+      expect([entry.width, entry.height]).toEqual([1200, 630]);
+      const directory = name.slice(0, -'share.jpg'.length);
+      const sources = [directory + 'portrait.webp', directory + 'grid.webp', 'charcoal/icons/deep-teal.webp'];
+      expect(entry.source).toEqual(sources);
+      expect(entry.source_sha256).toEqual(sources.map(file => allAssets[file]!.sha256));
+    } else {
+      expect(entry.source).toBe(name.replace('charcoal/', '').replace('.webp', '.png'));
+      expect(entry.sourceCommit).toBe(provenance.appSourceCommit);
+      expect(entry.source_sha256).toMatch(/^[a-f0-9]{64}$/);
+      expect(Math.abs(entry.height - entry.width * entry.sourceHeight! / entry.sourceWidth!), name).toBeLessThan(1);
+      const previous = provenance.previousRelease.assets[name.replace('charcoal/', 'release-049/')];
+      if (previous) expect(entry.sha256).not.toBe(previous.sha256);
+    }
+  }
+  for (const [name, entry] of Object.entries(allAssets)) {
     const hash = createHash('sha256').update(readFileSync('still/assets/' + name)).digest('hex');
     expect(hash, name).toBe(entry.sha256);
   }

@@ -1,64 +1,502 @@
 {
   "product": "STILL",
-  "sourceRepository": "still-galleary",
-  "sourceWorktree": "bengHak/prepare-ios-appstore-release",
-  "sourceCommit": "167702a",
-  "appSourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
-  "submissionMaterialsCommit": "b946557",
-  "provenanceAuditCommit": "75b981f",
-  "editEvidenceCommit": "b24b2b0",
-  "previousReleaseCaptureCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
-  "previousSourceVersion": "0.3.0 (18)",
-  "sourceVersion": "0.4.9 (35)",
-  "updatedAt": "2026-12-20",
-  "releaseStatus": "published",
+  "updatedAt": "2026-12-25",
+  "appSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+  "release": {
+    "version": "0.4.11 (39)",
+    "appStore": "https://apps.apple.com/app/id6840361114"
+  },
   "appIconApproval": {
-    "concept": "Concept C (고요한 사진 카드 / Quiet Photo Card)",
-    "sourcePath": "still-icon/still-icon-recommended-1024.png",
-    "sourceSha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
+    "concept": "Deep Teal",
+    "sourcePath": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+    "sourceSha256": "3fbb4c5f0368a7708d15a9f0ce015e3e3c798455d14040317aa1517f5153cb65",
     "dimensions": "1024x1024",
-    "ownerConfirmationStatus": "approved",
-    "ownerApproval": {
-      "item": "#126",
-      "responseId": "e1114",
-      "selection": "추천 시안 C (고요한 사진 카드)",
-      "scope": [
-        "STILL iOS/iPadOS AppIcon",
-        "sparking.win public landing, hub, and legal pages"
-      ],
-      "summary": "Owner approved recommended Concept C ('고요한 사진 카드') for STILL app icon and public web landing deployment (#126 e1114)."
+    "ownerConfirmationStatus": "approved"
+  },
+  "preview": {
+    "status": "Next update preview",
+    "description": "Uncropped, localized app screens from iPhone and iPad simulators using the approved photo set. The App Store version is listed separately.",
+    "encoding": "WebP quality 89, method 6, sharp YUV, metadata removed. The long and short sides retain their original proportions. Share cards are 1200 × 630 JPEGs of the localized headline, preview notice, icon and complete editor and grid screenshots.",
+    "assets": {
+      "charcoal/en/brush.webp": {
+        "source": "en/brush.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "ebf98884dca12a980f0f54d471e9c7b72bba37c7bdd7fbf04fb36fdc21e8e219",
+        "sourceWidth": 2868,
+        "sourceHeight": 1320,
+        "sha256": "a9cec8661711c83d5f492e8e830dc2b9ae04f837917f60ecfae981249e5a1064",
+        "width": 1728,
+        "height": 796
+      },
+      "charcoal/en/calendar.webp": {
+        "source": "en/calendar.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "604a13940a6c523aeebb22afcd389e00d842bdd708ec503d4031b0f2eac78dca",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "1c76ea40018dd7e5065b59158cd7a561e97e87d1cae7a569ac199f9671d50fb0",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/en/card-wide.webp": {
+        "source": "en/card-wide.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "27d2fcc1b26981ad1e8afe2acdd8112eb3b1fbf887d1d7e604d52cc0aa119193",
+        "sourceWidth": 2868,
+        "sourceHeight": 1320,
+        "sha256": "5d33ecf3a2d301e93f046fac8dcc910a0c7b41a1a225e76e018e190191befa4e",
+        "width": 1728,
+        "height": 796
+      },
+      "charcoal/en/card.webp": {
+        "source": "en/card.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "bd78d9030f4dc2e816a7fe6e9dee99284163ec8327ff0cabe781e76679d15c07",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "e69635239d57753bd43736de84e1d74361e64a77be6f4bfd23202095535cf6b9",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/en/circle.webp": {
+        "source": "en/circle.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "41f7f55a73ebf1f08955db81230161a7de2a2da42723e5a04373a729775708b9",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "edec5135f9763ea74b71ad2387070c182b5ff074cc8673df1b1abc6ea5817cde",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/en/filter.webp": {
+        "source": "en/filter.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "0e76616b0961476398949556821ea537fb0b0860dab47e6cb0210a8b7bae6719",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "41c6764f4a14b534178fe0e0ed93268d749437a937cc6f7a0d0b04db808e274b",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/en/grid.webp": {
+        "source": "en/grid.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "1c771745220cfac2eff4bc1fb64ae56bbad2fcf7f2fea368c96710beae0fa22b",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "3e1c460a36a68f07d7376ffbdffb9c2d8179f1ed71937feea1214b2ab202cc34",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/en/icons.webp": {
+        "source": "en/icons.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "40e7d55308d4142c7450d609b10bf1ee6e640e470fe0f2534b1bf14465b05937",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "50ec9d20e29485897a8f9b1a05a93769d37d4d261ae7a634f8f45dc22b0e7297",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/en/portrait.webp": {
+        "source": "en/portrait.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "b15a9b4bdb3fad3d4b42264fd92aa0e2841ed230e8b6178a8f3b342658c6ce64",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "dc9fc3d6173334a153b02ddd56f4ac73af186419ef5852382958edce406f03aa",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/en/queue.webp": {
+        "source": "en/queue.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "b41893e4b5f1eb5a390f8e78bebe894671cc9a8d062ab3239c34ca0e060985f0",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "d8e49786a02b7c8277a218561573de89daf5b2c10392e998a309f626fb23c10e",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/en/share.jpg": {
+        "source": [
+          "charcoal/en/portrait.webp",
+          "charcoal/en/grid.webp",
+          "charcoal/icons/deep-teal.webp"
+        ],
+        "source_sha256": [
+          "dc9fc3d6173334a153b02ddd56f4ac73af186419ef5852382958edce406f03aa",
+          "3e1c460a36a68f07d7376ffbdffb9c2d8179f1ed71937feea1214b2ab202cc34",
+          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "a98a7c70c963d9fc87f6bb9a897124b87f92c4b5db1b3c08eb7da270797d6fc4"
+      },
+      "charcoal/en/tablet.webp": {
+        "source": "en/tablet.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPad Pro 13-inch (M5)",
+        "locale": "en_US",
+        "captured": "2026-12-25",
+        "source_sha256": "2165d3240602d135a828349fb48335254926f80f1374f6c35c3435c25e85b3fd",
+        "sourceWidth": 2752,
+        "sourceHeight": 2064,
+        "sha256": "56cc127c9b9563ef91b23bd5f174819170b9ce440c065b731832134804e46e54",
+        "width": 1728,
+        "height": 1296
+      },
+      "charcoal/ja/brush.webp": {
+        "source": "ja/brush.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "6c9d3da531a2c3e4b5f61a2ac1f590c01aa740fe30512413cb7bc4a24b102746",
+        "sourceWidth": 2868,
+        "sourceHeight": 1320,
+        "sha256": "5c94d24f66abeca94143119fbe8dc3872df989e7bb221c3e8b275709208ebd6d",
+        "width": 1728,
+        "height": 796
+      },
+      "charcoal/ja/calendar.webp": {
+        "source": "ja/calendar.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "1d48e608e1f8a2271b0888aa16d2f9276ba638fcc110a1b0a3eb5f22a694422e",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "addac3634a0e21e473bfe6c35d7fe1b5dc2a31d1267aad535f9d2195c2d5328f",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ja/card-wide.webp": {
+        "source": "ja/card-wide.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "4908321caef577dbc8377642075b49bdec7df89db191ea82c180497c9b2fea9a",
+        "sourceWidth": 2868,
+        "sourceHeight": 1320,
+        "sha256": "22b828328891b34a96a2603d1047f05b2c6412c773a8e929d32711c5344b7905",
+        "width": 1728,
+        "height": 796
+      },
+      "charcoal/ja/card.webp": {
+        "source": "ja/card.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "9dc38680b778a9bacad6ac1c110364644db65768207ce4423a15f37b5b5ff8be",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "3fbfc8c719e519ab4057aa8d4f4a3268d4c80532a3739dcb6aaee6f109f5441c",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ja/circle.webp": {
+        "source": "ja/circle.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "e16fd81e94da4921d30f154cbbec266444aed2ea80b0f8d64b327f7eb4db7825",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "9281b1b51cb988601217fc576dfaacbf664bf94308c3ffbb21a9310afd6b5ba1",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ja/filter.webp": {
+        "source": "ja/filter.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "5493428d41bc1187681c5d724eca0f19b94da3210d7bf975613ff67f1c63ef31",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "5b492228533a35d6d0a7037ed24450749b1a3167211fddd29722472d44ee743e",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ja/grid.webp": {
+        "source": "ja/grid.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "588d267c58a5209dac623c1b68f627627a768fc0f3eb101a852db60135dcefcf",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "4a1f6f7cb02e0598393213cdb17ec7795ed6e16b822d8a09faaed3aeb2211c94",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ja/icons.webp": {
+        "source": "ja/icons.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "00723711c9ad611ee0718b5f02e4021d944b5c9ebc0a5c7d99e8a29bb6748ca5",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "6439ae0f30cd374e0fa77596829a9610bd44949ee4ffc0ffec4b2e8b1d39fd2e",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ja/portrait.webp": {
+        "source": "ja/portrait.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "8a9e75f5017f445651e62a9fb62a9bab7631755cd9e265cadbd5f63775e2a963",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "2eb2515bcccdf1a8c725424a7de9a91cc29f26b2c30a319754ae0b2e940fdcfe",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ja/queue.webp": {
+        "source": "ja/queue.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "8339503cc6cb2d76af12198c934b7c0afb372aaefed30f1e7c46f36f0126a0ea",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "2b8dbb20d45a5989de564db678a3dcdc644cc6e7299fb74ba604a49be15f1572",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ja/share.jpg": {
+        "source": [
+          "charcoal/ja/portrait.webp",
+          "charcoal/ja/grid.webp",
+          "charcoal/icons/deep-teal.webp"
+        ],
+        "source_sha256": [
+          "2eb2515bcccdf1a8c725424a7de9a91cc29f26b2c30a319754ae0b2e940fdcfe",
+          "4a1f6f7cb02e0598393213cdb17ec7795ed6e16b822d8a09faaed3aeb2211c94",
+          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "e80685b61ad2c73a0077fc5a33de1795442a3e4cb9c198749712ebf35bde736b"
+      },
+      "charcoal/ja/tablet.webp": {
+        "source": "ja/tablet.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPad Pro 13-inch (M5)",
+        "locale": "ja_JP",
+        "captured": "2026-12-25",
+        "source_sha256": "fa4f3548c94cca5b7e0b9cd31686cad3f202a246bd31e583654e74713252b485",
+        "sourceWidth": 2752,
+        "sourceHeight": 2064,
+        "sha256": "5476059d6776f0f3978db61e80f71d769b63ddeeb40d23043db3d0cfccd50727",
+        "width": 1728,
+        "height": 1296
+      },
+      "charcoal/ko/brush.webp": {
+        "source": "ko/brush.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "60c4ec1f9967efaa7efb386a8c15afe6c1bb7cdc3e1b3cf1c345b692ef7a8c2f",
+        "sourceWidth": 2868,
+        "sourceHeight": 1320,
+        "sha256": "825d2a9521b90cbfdca8d17d49c2c8b92c7a016a689f29cfd6027dde355a7416",
+        "width": 1728,
+        "height": 796
+      },
+      "charcoal/ko/calendar.webp": {
+        "source": "ko/calendar.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "e37efc75bdb15d7f76256b0cbdf34a6fc1b561454ce0ecd246dd7137c01a57ac",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "d2d515640be4dd7b01eb376e678016f0847507b57c2e88cefc90210d7bcf612e",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ko/card-wide.webp": {
+        "source": "ko/card-wide.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "7dd063b95c5ef6734479870ea560730b7bd90db90cb2efcb8c4d58f60a3b3552",
+        "sourceWidth": 2868,
+        "sourceHeight": 1320,
+        "sha256": "91183415ead6c3a81e7470a1c7b9e99b1200bc668571793263e4b9422ac98671",
+        "width": 1728,
+        "height": 796
+      },
+      "charcoal/ko/card.webp": {
+        "source": "ko/card.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "4b123a826b0de5541ab68d3ddc36b52e8f0a767618c916e7a10372ba1c21fcde",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "e2be7c93c58261d2b31183010dffd3b4cc5e6cb68a95d99066a58a72c01eacb5",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ko/circle.webp": {
+        "source": "ko/circle.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "84cd33f14479d22fa22c7dd9ae2748d39135e9e82b4bfd2cd0928e057681bbb8",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "47400772a25974790cd80c66aa4d5ce4c829e4f0d32a2474394b85c15b6ce2a5",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ko/filter.webp": {
+        "source": "ko/filter.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "f22d0830062ce5c2133db31e2945ce1959fbe7133d6ce519bd80e96c7d396797",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "d29b686c2c6355052fffbe780b8e33728f6914fac39b14ac9387c25e7b8bc5ab",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ko/grid.webp": {
+        "source": "ko/grid.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "250c9dbcff7e24155ff250b830858bcfa20fabbf2f5ac80106079589ffcaa058",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "754a2a2c26d41c63b4c2783216673894e5d0afb6ffd19c58326dd934cf7b1f4d",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ko/icons.webp": {
+        "source": "ko/icons.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "ebbc0a1931d8e55cba0424f3865ef35bb041c30db4d10797c6d05ed41d03ebee",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "4d202fade54b31259fb130d7abed871b8079c905836c7ab8a11fe41794549f39",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ko/portrait.webp": {
+        "source": "ko/portrait.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "e185becd1b105eb33557d5f2525504f444824015ea378666c628f499ccdf2795",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "404238cd8a9f9efbdb81f693dc423c61bda89c5a479a8e80c92c75ef66e45733",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ko/queue.webp": {
+        "source": "ko/queue.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPhone 17 Pro Max",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "b7e1fc41585babf57497a60547193c1840e3e4d2fb30f312fbc761b8c934a21c",
+        "sourceWidth": 1320,
+        "sourceHeight": 2868,
+        "sha256": "86f3a90682c020111e0c5aa0a9d9473bfee1236277e9ef462d6c644313922766",
+        "width": 864,
+        "height": 1878
+      },
+      "charcoal/ko/share.jpg": {
+        "source": [
+          "charcoal/ko/portrait.webp",
+          "charcoal/ko/grid.webp",
+          "charcoal/icons/deep-teal.webp"
+        ],
+        "source_sha256": [
+          "404238cd8a9f9efbdb81f693dc423c61bda89c5a479a8e80c92c75ef66e45733",
+          "754a2a2c26d41c63b4c2783216673894e5d0afb6ffd19c58326dd934cf7b1f4d",
+          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "f916155de06422662aa159b3b7e31105edaefa59aa6b0757ad73f7c2cefa8cbc"
+      },
+      "charcoal/ko/tablet.webp": {
+        "source": "ko/tablet.png",
+        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
+        "device": "iPad Pro 13-inch (M5)",
+        "locale": "ko_KR",
+        "captured": "2026-12-25",
+        "source_sha256": "5c41326bfcd54547fb916025c6e111458c9460e37b36c2756ebc7fdb44da7a4f",
+        "sourceWidth": 2752,
+        "sourceHeight": 2064,
+        "sha256": "a961fde7bc9a05cc3e601041b4c6cad7fdf3fe94a571aa3a10657785600183a7",
+        "width": 1728,
+        "height": 1296
+      }
     }
   },
-  "sampleOriginAudit": {
-    "reference": "release/provenance/source-ko.md",
-    "contactSheet": "release/provenance/gallery-contact-sheet.png",
-    "contactSheetDimensions": "1330x1182",
-    "contactSheetSha256": "5089d237e7ac7626f4a509810b910c1a7bb2dd4c1b3df939e2302cd4ea5bfe30",
-    "c2paManifest": "urn:c2pa:8398cc66-0e47-44f7-92c1-a9d26d90dffe",
-    "generator": "ChatGPT / gpt-image (trainedAlgorithmicMedia, 2026-11-27T09:27:51Z)",
-    "ownerConfirmationStatus": "approved",
-    "ownerApproval": {
-      "item": "#102",
-      "responseId": "e889",
-      "webTrackItem": "#104",
-      "scope": [
-        "STILL app distribution",
-        "App Store promotional use",
-        "Web promotional use (6 web sample images, app screen captures, and before/after edit images)"
-      ],
-      "summary": "Owner verified generation account rights and approved gallery-contact-sheet.png and all derived assets for STILL app distribution, App Store, and web promotional use."
-    },
-    "note": "All 6 bundled sample JPEGs (used across 12 sample entries, store screenshots, and edit-evidence outputs) reproduce byte-for-byte from gallery-contact-sheet.png; owner approved app, App Store, and web promotional distribution under #102 (response e889)."
-  },
   "encoding": {
+    "appIcon": "Original 1024px sRGB PNG, 64px PNG favicon and lossless 128px and 192px WebP renditions. All nine 192px icons come from the corresponding native app assets.",
     "tool": "cwebp",
-    "appIcon": {
-      "resize": "128x128",
-      "quality": 88,
-      "method": 6,
-      "metadata": "none",
-      "command": "cwebp -resize 128 128 -q 88 -m 6 -metadata none still/assets/app-icon.png -o still/assets/app-icon-128.webp"
-    },
     "screenshots": {
       "quality": 88,
       "method": 6,
@@ -81,24 +519,100 @@
   },
   "sources": {
     "app-icon.png": {
-      "source": "still-icon/still-icon-recommended-1024.png",
-      "approval": "#126 e1114",
-      "concept": "추천 시안 C (고요한 사진 카드)",
-      "source_sha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
-      "sha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
+      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "3fbb4c5f0368a7708d15a9f0ce015e3e3c798455d14040317aa1517f5153cb65",
+      "sha256": "3fbb4c5f0368a7708d15a9f0ce015e3e3c798455d14040317aa1517f5153cb65",
       "width": 1024,
-      "height": 1024,
-      "note": "Owner-approved recommended Concept C ('고요한 사진 카드', #126 e1114); byte-for-byte copy of still-icon-recommended-1024.png."
+      "height": 1024
+    },
+    "favicon-64.png": {
+      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "3fbb4c5f0368a7708d15a9f0ce015e3e3c798455d14040317aa1517f5153cb65",
+      "sha256": "4c918750a3106ee10538fa9bb0b607f03a085d320aeea94455663f371f08413d",
+      "width": 64,
+      "height": 64
     },
     "app-icon-128.webp": {
-      "source": "still-icon/still-icon-recommended-1024.png",
-      "approval": "#126 e1114",
-      "concept": "추천 시안 C (고요한 사진 카드)",
-      "source_sha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
-      "sha256": "b91b0b0ab9ee5bfd1ecfe60df8976fa0fc77186a96b38153fcc412fcd3aa81d0",
+      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "3fbb4c5f0368a7708d15a9f0ce015e3e3c798455d14040317aa1517f5153cb65",
+      "sha256": "c0961212cc0091dce669775ef686ce82de7a77b0e5fc8e66c6d1dba3b76cc49f",
       "width": 128,
-      "height": 128,
-      "note": "128x128 WebP derivative (cwebp -resize 128 128 -q 88 -m 6 -metadata none) of owner-approved Concept C ('고요한 사진 카드', #126 e1114) for Sparkish hub and navigation."
+      "height": 128
+    },
+    "charcoal/icons/deep-teal.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "3fbb4c5f0368a7708d15a9f0ce015e3e3c798455d14040317aa1517f5153cb65",
+      "sha256": "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22",
+      "width": 192,
+      "height": 192
+    },
+    "charcoal/icons/cobalt-blue.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/CobaltBlue.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "245336d604f82b054daf0705f966da315ab9a65047ddfd3dd470196d344b6879",
+      "sha256": "d2b14bf936c8d40de0207ef3569cf9e444025c440eecf8fd1d5ce36ccc1a17ad",
+      "width": 192,
+      "height": 192
+    },
+    "charcoal/icons/sky-blue.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/SkyBlue.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "e1ea2da97a8eb2643180cb0c307712823cf2df998f87f67c1326d3de60df432d",
+      "sha256": "5c98266031ea9ef85ba2ff3dc5a527e79e13a36a00050a63eb5c5fde83638f6f",
+      "width": 192,
+      "height": 192
+    },
+    "charcoal/icons/forest-green.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/ForestGreen.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "5e0c351911f464b078d9c015e1c0ea0deb48641e9bcd1d545710475b4057547a",
+      "sha256": "346afc2e8194dfe674db126cdc15143048e7dd7536c38deaaa4780be81f3d6b2",
+      "width": 192,
+      "height": 192
+    },
+    "charcoal/icons/sage.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/Sage.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "0ff4d21f60dedb0885c7cb92e26f2ed14e4ed0dade3305e85f950c8d525f9b4f",
+      "sha256": "80aaff025d02f9b5329d34a2f48fea00c5a4af642d60d1186d7f7b3c42748238",
+      "width": 192,
+      "height": 192
+    },
+    "charcoal/icons/butter-yellow.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/ButterYellow.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "3a64cba089942f29face818bc2ed6e7600d5fcbb749f2f170e674625bfe4c940",
+      "sha256": "a2c436994567cbcde0b0ee62c95f776393dc0aaa24e532f3030c0a66cdf7fa4a",
+      "width": 192,
+      "height": 192
+    },
+    "charcoal/icons/burgundy.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/Burgundy.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "a87c76074ec6998aead5ee1db12eec92ee6778928d14b5d47b18e8a296a398bf",
+      "sha256": "289b5414d63ce3064f4a616660a7189379f33af1504dae2019486db64b917dfe",
+      "width": 192,
+      "height": 192
+    },
+    "charcoal/icons/lavender.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/Lavender.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "359b4738697bc83466ad4abffbe69dc43c692596e16fa59104b16f4842924b87",
+      "sha256": "6083660da83a1a686931894bdbd44d681bc2bbf23a294c15308ee6507672d21e",
+      "width": 192,
+      "height": 192
+    },
+    "charcoal/icons/dusty-rose.webp": {
+      "source": "Projects/App/Resources/Assets.xcassets/DustyRose.appiconset/Still.png",
+      "sourceCommit": "4a4b61c682126847c7f985586d258a085d7d00a3",
+      "source_sha256": "b2974dfc63b45858523d14fe18b75c12cfe8f7b47935910e822c9b3653e3094e",
+      "sha256": "2fcf4098017b2db95e93ca5df34bafb64d120994af8dcc5ca148bba7a37e4a65",
+      "width": 192,
+      "height": 192
     },
     "screenshots/iphone-01-photos.webp": {
       "source": "web-432fba2/originals/01-iphone-photos.png",
@@ -363,7 +877,26 @@
       "height": 1565
     }
   },
-  "release": {
+  "legacySourceCommit": "167702a",
+  "legacyAppSourceCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+  "previousIconApproval": {
+    "concept": "Concept C (고요한 사진 카드 / Quiet Photo Card)",
+    "sourcePath": "still-icon/still-icon-recommended-1024.png",
+    "sourceSha256": "70eaa104a1131f84af9d62ef81c1943950ed5e0ab050c6e84637016b92625fa7",
+    "dimensions": "1024x1024",
+    "ownerConfirmationStatus": "approved",
+    "ownerApproval": {
+      "item": "#126",
+      "responseId": "e1114",
+      "selection": "추천 시안 C (고요한 사진 카드)",
+      "scope": [
+        "STILL iOS/iPadOS AppIcon",
+        "sparking.win public landing, hub, and legal pages"
+      ],
+      "summary": "Owner approved recommended Concept C ('고요한 사진 카드') for STILL app icon and public web landing deployment (#126 e1114)."
+    }
+  },
+  "previousRelease": {
     "version": "0.4.9 (35)",
     "appStore": "https://apps.apple.com/app/id6840361114",
     "captured": "2026-12-20",
@@ -615,6 +1148,52 @@
         "width": 1728,
         "height": 1296
       }
+    }
+  },
+  "submissionMaterialsCommit": "b946557",
+  "provenanceAuditCommit": "75b981f",
+  "editEvidenceCommit": "b24b2b0",
+  "previousReleaseCaptureCommit": "432fba235a0c35fa195dbe970796ca50dec8b57f",
+  "previousSourceVersion": "0.3.0 (18)",
+  "sampleOriginAudit": {
+    "reference": "release/provenance/source-ko.md",
+    "contactSheet": "release/provenance/gallery-contact-sheet.png",
+    "contactSheetDimensions": "1330x1182",
+    "contactSheetSha256": "5089d237e7ac7626f4a509810b910c1a7bb2dd4c1b3df939e2302cd4ea5bfe30",
+    "c2paManifest": "urn:c2pa:8398cc66-0e47-44f7-92c1-a9d26d90dffe",
+    "generator": "ChatGPT / gpt-image (trainedAlgorithmicMedia, 2026-11-27T09:27:51Z)",
+    "ownerConfirmationStatus": "approved",
+    "ownerApproval": {
+      "item": "#102",
+      "responseId": "e889",
+      "webTrackItem": "#104",
+      "scope": [
+        "STILL app distribution",
+        "App Store promotional use",
+        "Web promotional use (6 web sample images, app screen captures, and before/after edit images)"
+      ],
+      "summary": "Owner verified generation account rights and approved gallery-contact-sheet.png and all derived assets for STILL app distribution, App Store, and web promotional use."
+    },
+    "note": "All 6 bundled sample JPEGs (used across 12 sample entries, store screenshots, and edit-evidence outputs) reproduce byte-for-byte from gallery-contact-sheet.png; owner approved app, App Store, and web promotional distribution under #102 (response e889)."
+  },
+  "content": {
+    "ko": {
+      "page": "/still/ko/",
+      "sha256": "155d1539137ff08c60794bac8854bc15a1c2f54c162911247ac8ed3fb2216ae2",
+      "publicListing": "https://apps.apple.com/kr/app/id6840361114",
+      "previewSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
+    },
+    "en": {
+      "page": "/still/en/",
+      "sha256": "1de6729e6817cf4bed7d60c8e05e60de7e10a94e2405fd45854c7fcb6ec62140",
+      "publicListing": "https://apps.apple.com/app/id6840361114",
+      "previewSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
+    },
+    "ja": {
+      "page": "/still/ja/",
+      "sha256": "a139c36478bc18b8b238f5df36df3ae11fa8fd8527bcfba3a4c40787e25209be",
+      "publicListing": "https://apps.apple.com/jp/app/id6840361114",
+      "previewSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     }
   }
 }

@@ -280,7 +280,7 @@
     },
     "still": {
       "name": "STILL",
-      "icon": "/still/assets/app-icon.png",
+      "icon": "/still/assets/app-icon-128.webp?v=3fbb4c5f",
       "defaultLanguage": "en",
       "landings": {
         "ko": "/still/ko/",
