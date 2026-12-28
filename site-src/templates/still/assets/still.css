@@ -112,8 +112,9 @@ nav a, footer > a { min-height: 44px; font-size: .9375rem; }
 }
 .download svg, .support svg { flex: none; }
 .explore, .support { font-weight: 500; }
-.preview-note { margin-top: 16px; font-size: .9375rem; color: var(--muted); }
-.preview-note a, .feature-screen { color: var(--secondary); text-decoration: underline; text-decoration-color: var(--accent); }
+.compare-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; font-weight: 600; }
+.compare-link svg { flex: none; color: var(--accent); }
+.compare-link, .feature-screen { color: var(--secondary); text-decoration: underline; text-decoration-color: var(--accent); }
 .feature-screen { color: var(--ink); cursor: zoom-in; }
 .feature-screen:lang(ja) { display: inline-block; max-width: 100%; word-break: keep-all; }
 .hero-stage, .library {
@@ -272,7 +273,7 @@ button {
   nav a:hover, .explore:hover, .support:hover, footer > a:hover { color: var(--ink); text-decoration: underline; }
   .screen:hover { outline-color: var(--secondary); }
   .download:hover { background: var(--focus); }
-  .preview-note a:hover, .feature-screen:hover { color: var(--focus); }
+  .compare-link:hover, .feature-screen:hover { color: var(--focus); }
   summary:hover { color: var(--secondary); }
   button:hover { background: var(--line); }
 }
@@ -290,7 +291,7 @@ button {
   .download, .explore { font-size: .9375rem; gap: 7px; }
   .download { padding: 12px 16px; }
   .hero-copy .lead { margin-top: 18px; }
-  .preview-note { font-size: .875rem; }
+  .compare-link { font-size: .9375rem; }
   .studio { row-gap: 28px; grid-template-columns: 34fr 60fr; }
   .copy h2 + p { margin-top: 16px; }
   .footlinks { gap: 16px; }
@@ -362,7 +363,7 @@ button {
   .brush-hint svg { flex: none; color: var(--accent); }
   .intro, .studio, .export, .update, .answers { grid-template-columns: 100%; gap: 20px; }
   .icon-prints { width: min(80%, 292px); margin-top: 8px; gap: 16px; }
-  .preview-note { margin-top: 12px; }
+  .compare-link { margin-top: 6px; }
   .intro { margin-bottom: 26px; }
   .copy p + p { margin-top: .7em; }
   .card, .studio .circle { width: min(78vw, 316px); justify-self: center; }

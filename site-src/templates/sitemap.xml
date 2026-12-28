@@ -5,7 +5,7 @@
   <!-- Sparkish app catalog hub -->
   <url>
     <loc>https://sparking.win/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -156,7 +156,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/"/>
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ko/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/"/>
@@ -172,7 +172,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/en/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/"/>
@@ -180,11 +180,35 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ja/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/"/>
+  </url>
+  <url>
+    <loc>https://sparking.win/still/ko/compare/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/compare/"/>
+  </url>
+  <url>
+    <loc>https://sparking.win/still/en/compare/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/compare/"/>
+  </url>
+  <url>
+    <loc>https://sparking.win/still/ja/compare/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/compare/"/>
   </url>
   <!-- Support and legal documents, with authored language variants only -->
   <url>
@@ -573,7 +597,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ko/support/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/support/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/support/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/support/"/>
@@ -581,7 +605,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/en/support/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/support/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/support/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/support/"/>
@@ -589,7 +613,7 @@
   </url>
   <url>
     <loc>https://sparking.win/still/ja/support/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/support/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sparking.win/still/en/support/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/support/"/>

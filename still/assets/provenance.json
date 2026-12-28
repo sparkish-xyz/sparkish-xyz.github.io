@@ -1,9 +1,8 @@
 {
   "product": "STILL",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-29",
   "appSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
   "release": {
-    "version": "0.4.11 (39)",
     "appStore": "https://apps.apple.com/app/id6840361114"
   },
   "appIconApproval": {
@@ -13,10 +12,10 @@
     "dimensions": "1024x1024",
     "ownerConfirmationStatus": "approved"
   },
-  "preview": {
-    "status": "Next update preview",
-    "description": "Uncropped, localized app screens from iPhone and iPad simulators using the approved photo set. The App Store version is listed separately.",
-    "encoding": "WebP quality 89, method 6, sharp YUV, metadata removed. The long and short sides retain their original proportions. Share cards are 1200 × 630 JPEGs of the localized headline, preview notice, icon and complete editor and grid screenshots.",
+  "charcoal": {
+    "status": "Published features",
+    "description": "Localized app screens with the approved photo set. Capture dates and sources are recorded per file.",
+    "encoding": "WebP quality 89, method 6, sharp YUV, metadata removed. Screens retain their original proportions. The 1200 × 630 JPEGs present the localized headline, icon, editor and grid screenshots.",
     "assets": {
       "charcoal/en/brush.webp": {
         "source": "en/brush.png",
@@ -161,7 +160,7 @@
         ],
         "width": 1200,
         "height": 630,
-        "sha256": "a98a7c70c963d9fc87f6bb9a897124b87f92c4b5db1b3c08eb7da270797d6fc4"
+        "sha256": "cf80d3e81e43d812a152228ac7974a436d53f455832e42e0add02e654ae22ec1"
       },
       "charcoal/en/tablet.webp": {
         "source": "en/tablet.png",
@@ -319,7 +318,7 @@
         ],
         "width": 1200,
         "height": 630,
-        "sha256": "e80685b61ad2c73a0077fc5a33de1795442a3e4cb9c198749712ebf35bde736b"
+        "sha256": "56042b0cf835af87b01d556990b80bda14008f8975289f9f6ddce9be09e88c27"
       },
       "charcoal/ja/tablet.webp": {
         "source": "ja/tablet.png",
@@ -477,7 +476,7 @@
         ],
         "width": 1200,
         "height": 630,
-        "sha256": "f916155de06422662aa159b3b7e31105edaefa59aa6b0757ad73f7c2cefa8cbc"
+        "sha256": "688b4847c239a67d443ddf83a050388bccb68f017517c5250fc313275c8c3b0f"
       },
       "charcoal/ko/tablet.webp": {
         "source": "ko/tablet.png",
@@ -875,6 +874,36 @@
       "sha256": "6b617757305ee47ce026f3f6ecbe08410608cc2587b8a4dca054c579b96feb1d",
       "width": 720,
       "height": 1565
+    },
+    "compare/ko.jpg": {
+      "source": [
+        "sample/sparks-lake.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "6b7ba5a0da1e06fed2eae73b7a560886633add5e034a7177365efe93d50a0854",
+      "description": "Localized focus challenge. The approved lake sample appears twice, with CSS blur on A."
+    },
+    "compare/en.jpg": {
+      "source": [
+        "sample/sparks-lake.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "cb6f248d5c2d039d9b5387c1d9b2467b1a1d9cbaab624d72701cc60da9abf59c",
+      "description": "Localized focus challenge. The approved lake sample appears twice, with CSS blur on A."
+    },
+    "compare/ja.jpg": {
+      "source": [
+        "sample/sparks-lake.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "5c877b09d077d08b32c9deb1a539d8e143459045e1a2c6895ae1e6352ffc349a",
+      "description": "Localized focus challenge. The approved lake sample appears twice, with CSS blur on A."
     }
   },
   "legacySourceCommit": "167702a",
@@ -1179,21 +1208,21 @@
   "content": {
     "ko": {
       "page": "/still/ko/",
-      "sha256": "155d1539137ff08c60794bac8854bc15a1c2f54c162911247ac8ed3fb2216ae2",
+      "sha256": "35209b4330cc21dbb56a48b66385170ca6be16c71e66e9a40f6a1aff22c99d6c",
       "publicListing": "https://apps.apple.com/kr/app/id6840361114",
-      "previewSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
+      "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     },
     "en": {
       "page": "/still/en/",
-      "sha256": "1de6729e6817cf4bed7d60c8e05e60de7e10a94e2405fd45854c7fcb6ec62140",
+      "sha256": "77e3a448cd9a5e1e3c249cd73d94933b92b9775e3e62e2ea478533f3ccbcb72c",
       "publicListing": "https://apps.apple.com/app/id6840361114",
-      "previewSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
+      "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     },
     "ja": {
       "page": "/still/ja/",
-      "sha256": "a139c36478bc18b8b238f5df36df3ae11fa8fd8527bcfba3a4c40787e25209be",
+      "sha256": "a5615917bed5fcf59b21124bc330257f48cbfa82a8483e2e6e7bfe37e29e52fe",
       "publicListing": "https://apps.apple.com/jp/app/id6840361114",
-      "previewSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
+      "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     }
   }
 }

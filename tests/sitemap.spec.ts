@@ -59,6 +59,7 @@ test.describe('sitemap route contracts', () => {
       `${BASE_URL}/alarmcrew/`, `${BASE_URL}/alarmcrew/en/`, `${BASE_URL}/alarmcrew/ja/`,
       ...['', 'ko/', 'en/', 'ja/'].map(path => BASE_URL + '/lookfold/' + path),
       ...['', 'ko/', 'en/', 'ja/'].map(path => BASE_URL + '/still/' + path),
+      ...['ko', 'en', 'ja'].map(lang => BASE_URL + '/still/' + lang + '/compare/'),
       ...(JSON.parse(readFileSync('site-src/routes.json', 'utf8')) as { legal: string[] }).legal
         .map(file => `${BASE_URL}/${file.replace(/index\.html$/, '')}`),
       ...(JSON.parse(readFileSync('site-src/routes.json', 'utf8')) as { guides: string[] }).guides

@@ -42,6 +42,11 @@
     "still/ko/index.html",
     "still/en/index.html",
     "still/ja/index.html",
+    "still/ko/compare/index.html",
+    "still/en/compare/index.html",
+    "still/ja/compare/index.html",
+    "still/assets/compare.css",
+    "still/assets/compare.js",
     "still/assets/still.css",
     "still/assets/still.js"
   ],

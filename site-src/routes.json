@@ -102,6 +102,9 @@
     "still/index.html",
     "still/ko/index.html",
     "still/en/index.html",
-    "still/ja/index.html"
+    "still/ja/index.html",
+    "still/ko/compare/index.html",
+    "still/en/compare/index.html",
+    "still/ja/compare/index.html"
   ]
 }

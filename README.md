@@ -47,6 +47,7 @@ When AquaTick images change, update **`aquatick/assets/`** and copy the same fil
 | `/alarmcrew/privacy/`, `/alarmcrew/terms/`, `/alarmcrew/support/` | AlarmCrew Korean documents |
 | `/alarmcrew/delete-account/` | Korean and English account/data deletion instructions |
 | `/still/` | STILL language detector / chooser |
+| `/still/{ko,en,ja}/compare/` | Linked photo comparison demo and iPhone / iPad guide |
 | `/still/ko/`, `/still/en/`, `/still/ja/` | Localized STILL landing pages |
 | `/still/{ko,en,ja}/{support,terms}/`, `/still/{ko,en,ja,fr,de,es,it}/privacy/` | Localized STILL support, terms, and 7-language privacy documents |
 
@@ -64,7 +65,9 @@ page links to its existing Apple Standard EULA on Apple's official website.
 
 `/still/` chooses the reading language; `/still/{ko,en,ja}/` contains the product overview for STILL. Support and terms live under `/still/{ko,en,ja}/`, and the privacy policy is published in 7 languages (`/still/{ko,en,ja,fr,de,es,it}/privacy/`). Edit `site-src/templates/still/` and `site-src/legal/content/still/`, then run `npm run generate`, `npm run check`, and `npx playwright test tests/still.spec.ts`.
 
-The public [App Store listing](https://apps.apple.com/app/id6840361114) is STILL 0.4.11 (39), including the photo map. The localized screens in `still/assets/charcoal/` preview the next update, including the new palette, deletion review and nine app icons. Keep preview features separate from the public version in structured data and download copy. Korean and Japanese links use the KR and JP storefronts. The English and default pages use a country-neutral link. See `still/assets/provenance.json` for the current captures, the approved icon and previous media. Keep the product pages, Sparkish hub entry, discovery metadata and tests in sync when the public listing changes.
+[STILL on the App Store](https://apps.apple.com/app/id6840361114) is free. The localized home pages use Korean, country-neutral and Japanese links. The comparison pages link to KR, US and JP respectively. Keep release numbers out of evergreen copy. See `still/assets/provenance.json` for the approved samples and screenshots.
+
+The comparison pages load only local assets, with no analytics. A CSS blur on one copy of the approved lake sample simulates a missed focus. Optional JPEG/PNG pairs are checked and decoded in memory, then cleared on reset or page exit. Share only the canonical demo URL. Run `npx playwright test tests/still-compare.spec.ts` after generation. See `tests/still-compare/` for the zoom and replacement specifications.
 
 ### Lookfold — Closet & Outfit Journal
 

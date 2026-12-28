@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhone・iPadで写真を2枚並べて比較する方法 | STILL</title>
+  <meta name="description" content="2枚の写真の同じ場所を同時に拡大して、ピントの違いを確かめましょう。ブラウザで試した後は、STILLアプリで撮影情報を見比べ、お気に入りだけを選べます。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141416">
+  <link rel="canonical" href="https://sparking.win/still/ja/compare/">
+  <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/compare/">
+  <link rel="alternate" hreflang="en" href="https://sparking.win/still/en/compare/">
+  <link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/compare/">
+  <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/compare/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="STILL">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://sparking.win/still/ja/compare/">
+  <meta property="og:title" content="写真を2枚並べて比較する | STILL">
+  <meta property="og:description" content="木の枝がくっきり見えるのはどちら？ 片方をタップして拡大し、ドラッグすると2枚が一緒に動きます。">
+  <meta property="og:image" content="https://sparking.win/still/assets/compare/ja.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="山と湖を写した2枚の写真で木の枝のピントを見比べるSTILLの体験ページ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="写真を2枚並べて比較する | STILL">
+  <meta name="twitter:description" content="木の枝がくっきり見えるのはどちら？ 片方をタップして拡大し、ドラッグすると2枚が一緒に動きます。">
+  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/ja.jpg">
+  <meta name="twitter:image:alt" content="山と湖を写した2枚の写真で木の枝のピントを見比べるSTILLの体験ページ">
+  <link rel="icon" sizes="64x64" href="/still/assets/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/still/assets/app-icon.png?v=3fbb4c5f">
+  <link rel="stylesheet" href="/still/assets/still.css?v=charcoal-2">
+  <link rel="stylesheet" href="/still/assets/compare.css">
+  <script defer src="/still/assets/compare.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <header class="masthead shell">
+    <a class="brand" href="/still/ja/" aria-label="STILL ホーム"><img src="/still/assets/app-icon-128.webp?v=3fbb4c5f" width="36" height="36" alt="">STILL</a>
+    <nav class="langs" aria-label="表示言語">
+      <a href="/still/ko/compare/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/still/en/compare/" hreflang="en" lang="en">English</a>
+      <a href="/still/ja/compare/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="main">
+    <section aria-labelledby="title">
+      <h1 id="title">写真を2枚並べて比較する</h1>
+      <p id="instructions" data-local="片方をタップして拡大し、ドラッグすると2枚の同じ場所を見比べられます。">木の枝がくっきり見えるのはどちら？ 片方をタップして拡大し、ドラッグすると2枚が一緒に動きます。</p>
+      <p id="shortcuts" class="sr-only">プラスとマイナスで拡大・縮小、矢印キーで移動、Homeキーで等倍に戻せます。</p>
+      <div class="pair" data-local="この端末で選んだ写真">
+        <div class="pane" role="group" aria-label="A" aria-describedby="instructions shortcuts">
+          <div class="frame">
+            <img src="/still/assets/sample/sparks-lake.webp" alt="雪を頂いた山と湖畔の木々 A" width="439" height="587" draggable="false" fetchpriority="high">
+          </div>
+          <span aria-hidden="true">A</span>
+        </div>
+        <div class="pane" role="group" aria-label="B" aria-describedby="instructions shortcuts">
+          <div class="frame">
+            <img src="/still/assets/sample/sparks-lake.webp" alt="雪を頂いた山と湖畔の木々 B" width="439" height="587" draggable="false" fetchpriority="high">
+          </div>
+          <span aria-hidden="true">B</span>
+        </div>
+      </div>
+      <noscript><p>2枚を同時に拡大するにはJavaScriptを有効にしてください。</p></noscript>
+      <div class="tools" hidden>
+        <div class="zoom">
+          <button id="out" aria-label="縮小"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+          <output aria-live="polite">1×</output>
+          <button id="in" aria-label="拡大"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <button id="reset"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>リセット</button>
+      </div>
+      <div class="result">
+        <div id="sample">
+          <p>ピントの違いを再現した作例です。</p>
+          <details id="answer">
+            <summary>答えを見る</summary>
+            <p>左側の木の枝を見ると、Bのほうがくっきりしています。同じサンプル画像を使い、Aだけにぼかしを加えました。</p>
+          </details>
+        </div>
+        <button id="share" data-copy="作例のリンクをコピー" data-done="作例のリンクをコピーしました。" data-manual="このリンクをコピーしてください。" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg><span>作例のリンクを共有</span></button>
+      </div>
+      <p role="status" id="feedback"></p>
+      <details id="local" hidden>
+        <summary>自分の写真で比べる</summary>
+        <p id="limits">JPEGまたはPNGを2枚選んでください。1枚あたり12 MiB、1,600万画素、長辺8,192pxまで対応しています。</p>
+        <p>写真はこのブラウザ内だけで開き、保存も送信もしません。リセットすると写真を閉じて作例に戻ります。</p>
+        <input type="file" accept="image/jpeg,image/png" multiple hidden>
+        <button id="choose" aria-describedby="limits">写真を2枚選ぶ</button>
+      </details>
+      <p role="status" id="message" data-loading="この端末で写真を開いています…" data-loaded="選んだ2枚の写真を開きました。" data-error="写真を開けませんでした。形式とサイズを確認して、もう一度2枚選んでください。" data-cancel="選択をキャンセルしました。"></p>
+    </section>
+    <section class="guide" aria-labelledby="guide-title">
+      <div>
+        <h2 id="guide-title">iPhone・iPadで自分の写真を比べる</h2>
+        <p>ここで選んだ写真はアプリに引き継がれません。STILLアプリを開いて写真を選び直してください。</p>
+      </div>
+      <a class="download" href="https://apps.apple.com/jp/app/id6840361114">App Storeで無料ダウンロード<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <ol>
+        <li><strong>「写真」</strong>タブで<strong>「選択」</strong>をタップし、写真を2枚選んで<strong>「比較」</strong>をタップします。</li>
+        <li>拡大と移動を連動させ、片方を拡大してピントを見比べます。撮影情報でシャッタースピードやISO感度も確認できます。</li>
+        <li>残したい写真のハートをタップし、<strong>「お気に入りのみ選択」</strong>でお気に入りだけを選択した状態にします。</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="shell">
+    <a href="/still/ja/">STILLホーム</a>
+    <nav class="footlinks">
+      <a href="/still/ja/support/">サポート</a>
+      <a href="/still/ja/privacy/">プライバシーポリシー</a>
+    </nav>
+  </footer>
+</body>
+</html>

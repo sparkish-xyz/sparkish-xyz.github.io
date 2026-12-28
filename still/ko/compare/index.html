@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아이폰·아이패드에서 사진 두 장 나란히 비교하는 법 | STILL</title>
+  <meta name="description" content="사진 두 장의 같은 부분을 함께 확대해 초점을 비교해 보세요. 웹에서 예시나 내 사진으로 체험하고, iPhone과 iPad용 STILL에서 촬영 정보와 즐겨찾기를 확인하는 방법을 알아보세요.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141416">
+  <link rel="canonical" href="https://sparking.win/still/ko/compare/">
+  <link rel="alternate" hreflang="ko" href="https://sparking.win/still/ko/compare/">
+  <link rel="alternate" hreflang="en" href="https://sparking.win/still/en/compare/">
+  <link rel="alternate" hreflang="ja" href="https://sparking.win/still/ja/compare/">
+  <link rel="alternate" hreflang="x-default" href="https://sparking.win/still/en/compare/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="STILL">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:url" content="https://sparking.win/still/ko/compare/">
+  <meta property="og:title" content="사진 두 장 나란히 비교하기 | STILL">
+  <meta property="og:description" content="어느 쪽 나뭇가지가 더 선명할까요? 한쪽을 눌러 확대하고 드래그하면 두 사진이 함께 움직여요.">
+  <meta property="og:image" content="https://sparking.win/still/assets/compare/ko.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="산과 호수를 담은 두 장의 사진에서 나뭇가지의 초점을 비교하는 STILL 체험">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="사진 두 장 나란히 비교하기 | STILL">
+  <meta name="twitter:description" content="어느 쪽 나뭇가지가 더 선명할까요? 한쪽을 눌러 확대하고 드래그하면 두 사진이 함께 움직여요.">
+  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/ko.jpg">
+  <meta name="twitter:image:alt" content="산과 호수를 담은 두 장의 사진에서 나뭇가지의 초점을 비교하는 STILL 체험">
+  <link rel="icon" sizes="64x64" href="/still/assets/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/still/assets/app-icon.png?v=3fbb4c5f">
+  <link rel="stylesheet" href="/still/assets/still.css?v=charcoal-2">
+  <link rel="stylesheet" href="/still/assets/compare.css">
+  <script defer src="/still/assets/compare.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+  <header class="masthead shell">
+    <a class="brand" href="/still/ko/" aria-label="STILL 홈"><img src="/still/assets/app-icon-128.webp?v=3fbb4c5f" width="36" height="36" alt="">STILL</a>
+    <nav class="langs" aria-label="페이지 언어">
+      <a href="/still/ko/compare/" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+      <a href="/still/en/compare/" hreflang="en" lang="en">English</a>
+      <a href="/still/ja/compare/" hreflang="ja" lang="ja">日本語</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="main">
+    <section aria-labelledby="title">
+      <h1 id="title">사진 두 장 나란히 비교하기</h1>
+      <p id="instructions" data-local="한쪽을 눌러 확대하고 드래그해 보세요. 두 사진의 같은 지점을 함께 볼 수 있어요.">어느 쪽 나뭇가지가 더 선명할까요? 한쪽을 눌러 확대하고 드래그하면 두 사진이 함께 움직여요.</p>
+      <p id="shortcuts" class="sr-only">더하기와 빼기 키로 확대·축소하고 방향키로 이동하세요. Home 키로 화면을 원래 크기로 돌려요.</p>
+      <div class="pair" data-local="이 기기에서 선택한 사진">
+        <div class="pane" role="group" aria-label="A" aria-describedby="instructions shortcuts">
+          <div class="frame">
+            <img src="/still/assets/sample/sparks-lake.webp" alt="눈 덮인 산과 호숫가의 나무 A" width="439" height="587" draggable="false" fetchpriority="high">
+          </div>
+          <span aria-hidden="true">A</span>
+        </div>
+        <div class="pane" role="group" aria-label="B" aria-describedby="instructions shortcuts">
+          <div class="frame">
+            <img src="/still/assets/sample/sparks-lake.webp" alt="눈 덮인 산과 호숫가의 나무 B" width="439" height="587" draggable="false" fetchpriority="high">
+          </div>
+          <span aria-hidden="true">B</span>
+        </div>
+      </div>
+      <noscript><p>두 사진을 함께 확대하려면 자바스크립트를 켜세요.</p></noscript>
+      <div class="tools" hidden>
+        <div class="zoom">
+          <button id="out" aria-label="축소"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+          <output aria-live="polite">1×</output>
+          <button id="in" aria-label="확대"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <button id="reset"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>초기화</button>
+      </div>
+      <div class="result">
+        <div id="sample">
+          <p>초점 차이를 연출한 예시예요.</p>
+          <details id="answer">
+            <summary>정답 보기</summary>
+            <p>B의 왼쪽 나뭇가지가 더 또렷해요. 같은 산과 호수를 담은 예시 이미지에서 A에만 흐림 효과를 줬어요.</p>
+          </details>
+        </div>
+        <button id="share" data-copy="예시 링크 복사" data-done="예시 링크를 복사했어요." data-manual="이 주소를 복사하세요." hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg><span>예시 링크 공유</span></button>
+      </div>
+      <p role="status" id="feedback"></p>
+      <details id="local" hidden>
+        <summary>내 사진으로 비교하기</summary>
+        <p id="limits">JPEG 또는 PNG 두 장을 고르세요. 한 장당 최대 12 MiB, 1,600만 화소, 긴 변 8,192px까지 지원해요.</p>
+        <p>이 브라우저에서만 열며 저장하거나 전송하지 않아요. 초기화하면 사진을 닫고 예시로 돌아가요.</p>
+        <input type="file" accept="image/jpeg,image/png" multiple hidden>
+        <button id="choose" aria-describedby="limits">사진 두 장 선택</button>
+      </details>
+      <p role="status" id="message" data-loading="이 기기에서 사진을 여는 중이에요…" data-loaded="내 사진 두 장을 열었어요." data-error="사진을 열 수 없어요. 형식과 크기를 확인한 뒤 두 장을 다시 골라 주세요." data-cancel="선택을 취소했어요."></p>
+    </section>
+    <section class="guide" aria-labelledby="guide-title">
+      <div>
+        <h2 id="guide-title">iPhone과 iPad에서 내 사진 비교하기</h2>
+        <p>웹에서 고른 사진은 앱으로 넘어가지 않아요. 아래 단계는 STILL 앱에서 진행하세요.</p>
+      </div>
+      <a class="download" href="https://apps.apple.com/kr/app/id6840361114">App Store에서 무료로 받기<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <ol>
+        <li><strong>사진</strong> 탭에서 <strong>선택</strong>을 누르고 사진 두 장을 골라 <strong>비교</strong>를 누르세요.</li>
+        <li>연동 확대를 켜고 한쪽을 확대하거나 움직여 초점을 확인하세요. 촬영 정보에서 셔터 속도와 ISO도 비교해 보세요.</li>
+        <li>마음에 드는 사진에 하트를 누른 뒤 <strong>즐겨찾기만 선택</strong>을 눌러 표시한 사진만 선택해 두세요.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="shell">
+    <a href="/still/ko/">STILL 홈</a>
+    <nav class="footlinks">
+      <a href="/still/ko/support/">고객지원</a>
+      <a href="/still/ko/privacy/">개인정보 처리방침</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -6,15 +6,15 @@ const locales = ['ko', 'en', 'ja'] as const;
 const privacyLocales = ['ko', 'en', 'ja', 'fr', 'de', 'es', 'it'] as const;
 const origin = 'https://sparking.win';
 const docs = ['support', 'privacy', 'terms'] as const;
-const publicVersion = '0.4.11';
+const staleRelease = /0\.4\.11|preview of the next update|preview the next update|다음 업데이트 미리보기|次回アップデートのプレビュー/i;
 const icon = '/still/assets/app-icon.png?v=3fbb4c5f';
 const emblem = '/still/assets/app-icon-128.webp?v=3fbb4c5f';
 const favicon = '/still/assets/favicon-64.png';
 const colors = ['deep-teal', 'cobalt-blue', 'sky-blue', 'forest-green', 'sage', 'butter-yellow', 'burgundy', 'lavender', 'dusty-rose'];
-const previewCopy = {
-  ko: { map: /지도에서 핀/, note: /다음 업데이트 미리보기/, features: [/차콜/, /오렌지/, /휴지통을 한 번/, /바로 지워지지 않고 삭제 후보/, /목록 아래에서/, /남길 사진을 뺀 뒤/, /한꺼번에 지울/, /설정에서/, /아홉 가지 앱 아이콘/] },
-  en: { map: /pin on the map/, note: /preview of the next update/, features: [/charcoal/, /orange/, /trash icon once/, /without deleting it/, /Review marked photos at the bottom of the list/, /unmark/, /delete the rest together/, /nine app icons in Settings/] },
-  ja: { map: /地図のピン/, note: /次回アップデートのプレビュー/, features: [/チャコール/, /オレンジ/, /ゴミ箱を一度/, /すぐには消えず、削除候補/, /一覧の下で/, /残したい写真を外して/, /一度に削除/, /設定では/, /9種類のアプリアイコン/] },
+const releaseCopy = {
+  ko: { map: /지도에서 핀/, note: /사진 두 장 나란히 비교해 보기/, features: [/차콜/, /오렌지/, /휴지통을 한 번/, /바로 지워지지 않고 삭제 후보/, /목록 아래에서/, /남길 사진을 뺀 뒤/, /한꺼번에 지울/, /설정에서/, /아홉 가지 앱 아이콘/] },
+  en: { map: /pin on the map/, note: /Try comparing two photos side by side/, features: [/charcoal/, /orange/, /trash icon once/, /without deleting it/, /Review marked photos at the bottom of the list/, /unmark/, /delete the rest together/, /nine app icons in Settings/] },
+  ja: { map: /地図のピン/, note: /写真を2枚並べて比較してみる/, features: [/チャコール/, /オレンジ/, /ゴミ箱を一度/, /すぐには消えず、削除候補/, /一覧の下で/, /残したい写真を外して/, /一度に削除/, /設定では/, /9種類のアプリアイコン/] },
 };
 const contact = 'mailto:alarmcrew.support@gmail.com';
 const prohibited = /itunes\.apple\.com|testflight\.apple\.com|href="tel:|\{\{[^}]+\}\}|0\.3\.0\s*\(\d+\)|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc|a9fe0dc|432fba23|432fba2|8c55ecd|dc4096b|c640e4c|63d9fdd|c13eebd|0a462b3|368d60b|7ccc6ce|bd469de|0dd78a3|21e11877|21e1187|75ffaca|458e07c|d19bbae0|d19bbae/i;
@@ -97,7 +97,7 @@ test('STILL discovery metadata and Sparkish hub entry match the public App Store
   expect(cover).toContain(stores.en);
   expect(cover).toContain('href="' + favicon + '"');
   expect(cover).toContain('href="' + icon + '"');
-  expect(cover).toContain('"softwareVersion":"' + publicVersion + '"');
+  expect(cover).not.toMatch(staleRelease);
   expect(cover).toContain(origin + '/still/assets/charcoal/en/share.jpg');
   for (const locale of locales) {
     expect(cover).toContain('href="/still/' + locale + '/"');
@@ -109,9 +109,9 @@ test('STILL discovery metadata and Sparkish hub entry match the public App Store
     expect(sitemap).toContain('<loc>' + origin + '/still/' + locale + '/privacy/</loc>');
   }
   const stillSection = summary.slice(summary.indexOf('## STILL'), summary.indexOf('## Product guides'));
-  expect(stillSection).toContain('STILL ' + publicVersion);
+  expect(stillSection).not.toMatch(staleRelease);
   expect(stillSection).toContain('Tap a pin on the map');
-  expect(stillSection).toContain('preview the next update');
+  for (const lang of locales) expect(stillSection).toContain(origin + '/still/' + lang + '/compare/');
   expect(stillSection).toContain('nine app icons in Settings');
   expect(stillSection).toContain(stores.en);
   expect(stillSection).not.toMatch(unreleased);
@@ -147,11 +147,11 @@ test('STILL discovery metadata and Sparkish hub entry match the public App Store
   expect(app.item.url).toBe(origin + '/still/');
   expect(app.item.inLanguage).toEqual(['ko', 'en', 'ja', 'fr', 'de', 'es', 'it']);
   expect(app.item.installUrl).toBe(stores.en);
-  expect(app.item.softwareVersion).toBe(publicVersion);
+  expect(app.item).not.toHaveProperty('softwareVersion');
   expect(app.item.image).toBe(origin + icon);
   expect(hub).toContain('src="' + emblem + '"');
   expect(hub).toContain('/still/assets/charcoal/en/portrait.webp');
-  expect(hub).toContain('Preview the next update');
+  expect(hub).not.toMatch(staleRelease);
   expect(app.item.operatingSystem).not.toMatch(unreleased);
   for (const property of ['offers', 'downloadUrl', 'aggregateRating']) {
     expect(app.item).not.toHaveProperty(property);
@@ -162,7 +162,7 @@ for (const locale of locales) {
   test.describe(locale + ' STILL edition', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('preview screenshots, public downloads and legal pages work without JavaScript', async ({ page, request }) => {
+    test('published screenshots, public downloads and legal pages work without JavaScript', async ({ page, request }) => {
       const base = '/still/' + locale + '/';
       await page.goto(base);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
@@ -183,21 +183,21 @@ for (const locale of locales) {
       }
       const app = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!).about;
       expect(app.installUrl).toBe(stores[locale]);
-      expect(app.softwareVersion).toBe(publicVersion);
+      expect(app).not.toHaveProperty('softwareVersion');
       expect(app.image).toBe(origin + icon);
       for (const property of ['offers', 'downloadUrl', 'aggregateRating']) {
         expect(app).not.toHaveProperty(property);
       }
       await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#141416');
-      await expect(page.locator('#release p')).toContainText(publicVersion);
-      await expect(page.locator('#screens')).toContainText(previewCopy[locale].map);
-      const notice = page.locator('.preview-note a');
-      await expect(notice).toHaveAttribute('href', '#update');
-      await expect(notice).toHaveText(previewCopy[locale].note);
+      await expect(page.locator('#release p')).toContainText(/무료|Free|無料/);
+      expect(await page.content()).not.toMatch(staleRelease);
+      await expect(page.locator('#screens')).toContainText(releaseCopy[locale].map);
+      const notice = page.locator('.hero .compare-link');
+      await expect(notice).toHaveAttribute('href', base + 'compare/');
+      await expect(notice).toHaveText(releaseCopy[locale].note);
       await expect(notice).toBeInViewport();
-      await notice.click();
-      await expect(page.locator('#update-title')).toBeInViewport();
-      for (const feature of previewCopy[locale].features) {
+      await expect(page.locator('#update-title')).not.toHaveText(staleRelease);
+      for (const feature of releaseCopy[locale].features) {
         await expect(page.locator('#update')).toContainText(feature);
       }
       const prints = page.locator('.icon-prints img');
@@ -585,10 +585,10 @@ test('STILL media files match recorded provenance hashes', () => {
     sourceHeight?: number;
   };
   const provenance = JSON.parse(readFileSync('still/assets/provenance.json', 'utf8')) as {
-    release: { version: string; appStore: string };
+    release: { appStore: string };
     previousRelease: { version: string; assets: Record<string, Asset> };
-    preview: { assets: Record<string, Asset> };
-    content: Record<string, { page: string; publicListing: string; sha256: string; previewSourceCommit: string }>;
+    charcoal: { assets: Record<string, Asset> };
+    content: Record<string, { page: string; publicListing: string; sha256: string; screenSourceCommit: string }>;
     legacySourceCommit: string;
     legacyAppSourceCommit: string;
     appSourceCommit: string;
@@ -616,25 +616,24 @@ test('STILL media files match recorded provenance hashes', () => {
   expect(provenance.previousIconApproval.ownerApproval.item).toBe('#126');
   expect(provenance.previousIconApproval.ownerApproval.responseId).toBe('e1114');
   expect(provenance.previousRelease.version).toBe('0.4.9 (35)');
-  expect(provenance.release.version).toBe(publicVersion + ' (39)');
   expect(provenance.release.appStore).toBe(stores.en);
   for (const locale of locales) {
     const copy = provenance.content[locale]!;
     expect(copy.page).toBe('/still/' + locale + '/');
     expect(copy.publicListing).toBe(stores[locale]);
-    expect(copy.previewSourceCommit).toBe(provenance.appSourceCommit);
+    expect(copy.screenSourceCommit).toBe(provenance.appSourceCommit);
     expect(copy.sha256).toBe(createHash('sha256').update(readFileSync('still/' + locale + '/index.html')).digest('hex'));
   }
   const captures = ['portrait', 'grid', 'calendar', 'tablet', 'filter', 'circle', 'brush', 'card', 'card-wide'];
   const published = locales.flatMap(locale =>
     [...captures.map(name => name + '.webp'), 'share.jpg'].map(file => 'release-049/' + locale + '/' + file));
   expect(Object.keys(provenance.previousRelease.assets).sort()).toEqual(published.sort());
-  const previewFiles = locales.flatMap(locale =>
+  const charcoalFiles = locales.flatMap(locale =>
     [...captures, 'queue', 'icons'].map(name => 'charcoal/' + locale + '/' + name + '.webp')
       .concat('charcoal/' + locale + '/share.jpg'));
-  expect(Object.keys(provenance.preview.assets).sort()).toEqual(previewFiles.sort());
-  const allAssets = { ...provenance.sources, ...provenance.previousRelease.assets, ...provenance.preview.assets };
-  for (const [name, entry] of Object.entries(provenance.preview.assets)) {
+  expect(Object.keys(provenance.charcoal.assets).sort()).toEqual(charcoalFiles.sort());
+  const allAssets = { ...provenance.sources, ...provenance.previousRelease.assets, ...provenance.charcoal.assets };
+  for (const [name, entry] of Object.entries(provenance.charcoal.assets)) {
     if (name.endsWith('share.jpg')) {
       expect([entry.width, entry.height]).toEqual([1200, 630]);
       const directory = name.slice(0, -'share.jpg'.length);
