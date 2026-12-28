@@ -35,26 +35,32 @@ for (const [lang, country] of Object.entries(regions)) {
   test(lang + ' discoverable HTML, matched language links and a direct regional download', async ({ browser, request }) => {
     const page = await browser.newPage({ javaScriptEnabled: false });
     const target = path(lang);
+    await page.goto('/still/' + lang + '/support/');
+    await expect(page.locator('a[href="' + target + '"]')).toHaveText(/확대|Zoom|拡大/);
     await page.goto('/still/' + lang + '/');
     await page.locator('.hero .compare-link').click();
     await expect(page).toHaveURL(new RegExp(target + '$'));
     expect((await page.reload())!.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await expect(page).toHaveTitle(/iPhone|아이폰/);
+    await expect(page).toHaveTitle(/두 장|two photos|2枚/);
+    await expect(page.locator('.guide h2')).toContainText(/iPhone.*iPad/);
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('.guide li')).toHaveCount(3);
-    await expect(page.locator('.guide')).toContainText(/ISO/);
+    await expect(page.locator('.guide li').nth(0)).toContainText(/비교|Compare|比較/);
+    await expect(page.locator('.guide li').nth(1)).toContainText(/연결 아이콘|link icon|リンクアイコン/);
+    await expect(page.locator('.guide li').nth(2)).toContainText(/하트|heart|ハート/);
+    await expect(page.locator('.download')).toContainText(/무료|free|無料/);
     await expect(page.locator('.download')).toHaveAttribute('href', 'https://apps.apple.com/' + country + '/app/id6840361114');
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', origin + target);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', origin + target);
     await expect(page.locator('meta[name=viewport]')).toHaveAttribute('content', /width=device-width/);
     await expect(page.locator('meta[name=robots]')).toHaveCount(0);
     await expect(page.locator('script')).toHaveCount(1);
-    await expect(page.locator('script')).toHaveAttribute('src', '/still/assets/compare.js');
+    await expect(page.locator('script')).toHaveAttribute('src', '/still/assets/compare.js?v=linked-1');
     await expect(page.locator('.frame img')).toHaveCount(2);
     await expect(page.locator('.tools')).toBeHidden();
     await expect(page.locator('#local')).toBeHidden();
-    const asset = '/still/assets/compare/' + lang + '.jpg';
+    const asset = '/still/assets/compare/linked-' + lang + '.jpg';
     for (const meta of ['[property="og:image"]', '[name="twitter:image"]']) {
       await expect(page.locator('meta' + meta)).toHaveAttribute('content', origin + asset);
     }
@@ -70,6 +76,60 @@ for (const [lang, country] of Object.entries(regions)) {
     await page.close();
   });
 
+  test(lang + ' unfiltered lake and coast, no quiz in copy or metadata', async ({ page }) => {
+    await page.goto(path(lang));
+    expect.soft(await page.content()).not.toMatch(/정답|선명|흐림|초점|보정|sharper|focus challenge|check focus|blur|show answer|before and after|ピント|ぼかし|くっきり|答えを見る/i);
+    expect.soft(await page.locator('#answer').count()).toBe(0);
+    expect.soft(await page.locator('.frame img').evaluateAll(images => images.map(img => img.getAttribute('src'))))
+      .toEqual(['/still/assets/sample/sparks-lake.webp', '/still/assets/sample/pacific-coast.webp']);
+    for (const element of await page.locator('.pair, .pane, .frame, .frame img').all()) {
+      expect.soft(await element.evaluate(el => getComputedStyle(el).filter)).toBe('none');
+    }
+    await expect(page.locator('#instructions')).toContainText(/드래그|drag|ドラッグ/);
+    for (const key of ['title', 'description', 'image:alt']) {
+      const value = await page.locator('meta[property="og:' + key + '"]').getAttribute('content');
+      expect(value).toMatch(/확대|zoom|拡大/i);
+      await expect(page.locator('meta[name="twitter:' + key + '"]')).toHaveAttribute('content', value!);
+    }
+  });
+
+  test(lang + ' both card URLs show the two original landscapes', async ({ page, request }) => {
+    await page.goto(path(lang));
+    const base = '/still/assets/compare/';
+    // Compare the actual JPEG pixels with the two cover crops in render-still-compare.cjs.
+    // Sample away from the rounded corners and central link, allowing JPEG loss.
+    const errors = await page.evaluate(async url => {
+      const load = async (src: string) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        return img;
+      };
+      const card = await load(url);
+      if (card.naturalWidth !== 1200 || card.naturalHeight !== 630) throw new Error('Invalid card size');
+      const canvas = document.createElement('canvas');
+      canvas.width = 544;
+      canvas.height = 408;
+      const ctx = canvas.getContext('2d')!;
+      const pixels = () => ctx.getImageData(60, 30, 424, 348).data;
+      return Promise.all(['sparks-lake', 'pacific-coast'].map(async (file, i) => {
+        const photo = await load('/still/assets/sample/' + file + '.webp');
+        const h = photo.naturalHeight * 544 / photo.naturalWidth;
+        ctx.drawImage(photo, 0, (408 - h) * .38, 544, h);
+        const reference = pixels();
+        ctx.drawImage(card, -48 - i * 560, -180);
+        const rendered = pixels();
+        let delta = 0;
+        for (let j = 0; j < rendered.length; j++) delta += Math.abs(rendered[j]! - reference[j]!);
+        return delta / rendered.length;
+      }));
+    }, base + lang + '.jpg');
+    for (const error of errors) expect.soft(error).toBeLessThan(6);
+    const linked = await request.get(base + 'linked-' + lang + '.jpg');
+    expect(linked.ok()).toBe(true);
+    expect((await linked.body()).equals(await (await request.get(base + lang + '.jpg')).body())).toBe(true);
+  });
+
   test(lang + ' samples, touch, bounds, compact widths and reset', async ({ browser }) => {
     const page = await browser.newPage({ hasTouch: true, isMobile: true });
     const errors: string[] = [];
@@ -82,6 +142,10 @@ for (const [lang, country] of Object.entries(regions)) {
       await expect(page.locator('#in')).toBeInViewport();
       await expect(page.locator('.pane').last()).toBeInViewport();
       expect(await page.evaluate(() => Array.from(document.images).every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+      for (const ratio of await page.locator('.frame img').evaluateAll(images => images.map(img => {
+        const rect = img.getBoundingClientRect();
+        return rect.width / rect.height;
+      }))) expect(ratio).toBeCloseTo(439 / 587, 3);
       await page.locator('.pane').last().tap();
       expect((await projection(page)).z).toBeCloseTo(3);
       await page.locator('#out').tap();
@@ -90,88 +154,90 @@ for (const [lang, country] of Object.entries(regions)) {
       await expect(page.locator('#out')).toBeDisabled();
       expect(await projection(page)).toEqual({ z: 1, x: 0, y: 0 });
     }
-    await page.locator('#answer summary').click();
-    await expect(page.locator('#answer p')).toContainText('B');
+    await expect(page.locator('#sample')).toBeVisible();
     expect(errors).toEqual([]);
     await page.close();
   });
+
+  test(lang + ' linked mouse and keyboard transforms stay inside both frame edges', async ({ page }) => {
+    await page.goto(path(lang));
+    const pane = page.locator('.pane').first();
+    await pane.focus();
+    await page.keyboard.press('+');
+    const initial = await projection(page);
+    expect(initial.x).toBeCloseTo(-.5);
+    await page.keyboard.press('ArrowRight');
+    expect((await projection(page)).x).toBeCloseTo(-.65);
+    const box = (await pane.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x - box.width, box.y - box.height);
+    await page.mouse.up();
+    const edge = await projection(page);
+    expect(edge.x).toBeCloseTo(-1);
+    expect(edge.y).toBeCloseTo(-1);
+    for (let i = 0; i < 6; i++) await page.keyboard.press('=');
+    await expect(page.locator('#in')).toBeDisabled();
+    expect((await projection(page)).z).toBeCloseTo(6);
+    await page.keyboard.press('Home');
+    expect(await projection(page)).toEqual({ z: 1, x: 0, y: 0 });
+  });
+
+  test(lang + ' two-finger pinch and one-finger pan move both views', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Multitouch input uses the Chromium protocol.');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path(lang));
+    const session = await page.context().newCDPSession(page);
+    const rect = (await page.locator('.pane').first().boundingBox())!;
+    const point = (dx: number, id: number) => ({ x: rect.x + rect.width / 2 + dx, y: rect.y + rect.height / 2, id });
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(-30, 1), point(30, 2)] });
+    await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(-75, 1), point(75, 2)] });
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    const pinch = await projection(page);
+    expect(pinch.z).toBeCloseTo(2.5, 1);
+    expect(pinch.x).toBeCloseTo(-.75, 1);
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(0, 1)] });
+    await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(80, 1)] });
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    expect((await projection(page)).x).toBeGreaterThan(pinch.x);
+  });
+
+  test(lang + ' local pair, no network or storage, explicit canonical share and memory cleanup', async ({ page, context }) => {
+    const calls: unknown[] = [];
+    await page.exposeFunction('mockShare', (args: unknown) => calls.push(args));
+    await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: Reflect.get(window, 'mockShare') }));
+    const requests: string[] = [];
+    page.on('request', request => requests.push(request.url()));
+    await page.goto(path(lang) + '?source=discard#discard');
+    expect(requests.every(url => url.startsWith('http://127.0.0.1:8080/still/'))).toBe(true);
+    await expect(page.locator('meta[http-equiv]')).toHaveAttribute('content', /connect-src 'none'/);
+    requests.length = 0;
+    await page.locator('#local summary').click();
+    const chooser = page.waitForEvent('filechooser');
+    await page.locator('#choose').click();
+    await (await chooser).setFiles([jpg, png]);
+    await expect(page.locator('canvas')).toHaveCount(2);
+    await expect(page.locator('#sample')).toBeHidden();
+    await expect(page.locator('input')).toHaveValue('');
+    expect(await page.content()).not.toContain('private-name');
+    const canvases = await page.locator('canvas').elementHandles();
+    await page.locator('#in').click();
+    expect((await projection(page)).x).toBeCloseTo(-.5);
+    await page.locator('.pane').last().press('ArrowRight');
+    expect((await projection(page)).x).toBeCloseTo(-.65);
+    expect(calls).toEqual([]);
+    await page.locator('#share').click();
+    await expect.poll(() => calls).toEqual([{ url: origin + path(lang) }]);
+    await page.locator('#reset').click();
+    await expect(page.locator('.frame img')).toHaveCount(2);
+    for (const canvas of canvases) {
+      expect(await canvas.evaluate(el => [(el as HTMLCanvasElement).width, (el as HTMLCanvasElement).height, el.isConnected])).toEqual([0, 0, false]);
+    }
+    expect(requests).toEqual([]);
+    expect(await context.cookies()).toEqual([]);
+    expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
+  });
 }
-
-test('linked mouse and keyboard transforms stay inside both frame edges', async ({ page }) => {
-  await page.goto(path('en'));
-  const pane = page.locator('.pane').first();
-  await pane.focus();
-  await page.keyboard.press('+');
-  const initial = await projection(page);
-  expect(initial.x).toBeCloseTo(-.5);
-  await page.keyboard.press('ArrowRight');
-  expect((await projection(page)).x).toBeCloseTo(-.65);
-  const box = (await pane.boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box.x - box.width, box.y - box.height);
-  await page.mouse.up();
-  const edge = await projection(page);
-  expect(edge.x).toBeCloseTo(-1);
-  expect(edge.y).toBeCloseTo(-1);
-  for (let i = 0; i < 6; i++) await page.keyboard.press('=');
-  await expect(page.locator('#in')).toBeDisabled();
-  expect((await projection(page)).z).toBeCloseTo(6);
-  await page.keyboard.press('Home');
-  expect(await projection(page)).toEqual({ z: 1, x: 0, y: 0 });
-});
-
-test('two-finger pinch and one-finger pan move both views', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'Multitouch input uses the Chromium protocol.');
-  await page.goto(path('ko'));
-  const session = await page.context().newCDPSession(page);
-  const rect = (await page.locator('.pane').first().boundingBox())!;
-  const point = (dx: number, id: number) => ({ x: rect.x + rect.width / 2 + dx, y: rect.y + rect.height / 2, id });
-  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(-30, 1), point(30, 2)] });
-  await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(-75, 1), point(75, 2)] });
-  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  const pinch = await projection(page);
-  expect(pinch.z).toBeCloseTo(2.5, 1);
-  expect(pinch.x).toBeCloseTo(-.75, 1);
-  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(0, 1)] });
-  await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(80, 1)] });
-  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  expect((await projection(page)).x).toBeGreaterThan(pinch.x);
-});
-
-test('local pair, no network or storage, explicit canonical share and memory cleanup', async ({ page, context }) => {
-  const calls: unknown[] = [];
-  await page.exposeFunction('mockShare', (args: unknown) => calls.push(args));
-  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: Reflect.get(window, 'mockShare') }));
-  const requests: string[] = [];
-  page.on('request', request => requests.push(request.url()));
-  await page.goto(path('ja') + '?source=discard#discard');
-  expect(requests.every(url => url.startsWith('http://127.0.0.1:8080/still/'))).toBe(true);
-  await expect(page.locator('meta[http-equiv]')).toHaveAttribute('content', /connect-src 'none'/);
-  requests.length = 0;
-  await page.locator('#local summary').click();
-  const chooser = page.waitForEvent('filechooser');
-  await page.locator('#choose').click();
-  await (await chooser).setFiles([jpg, png]);
-  await expect(page.locator('canvas')).toHaveCount(2);
-  await expect(page.locator('#sample')).toBeHidden();
-  await expect(page.locator('input')).toHaveValue('');
-  expect(await page.content()).not.toContain('private-name');
-  const canvases = await page.locator('canvas').elementHandles();
-  await page.locator('#in').click();
-  expect((await projection(page)).x).toBeCloseTo(-.5);
-  expect(calls).toEqual([]);
-  await page.locator('#share').click();
-  await expect.poll(() => calls).toEqual([{ url: origin + path('ja') }]);
-  await page.locator('#reset').click();
-  await expect(page.locator('.frame img')).toHaveCount(2);
-  for (const canvas of canvases) {
-    expect(await canvas.evaluate(el => [(el as HTMLCanvasElement).width, (el as HTMLCanvasElement).height, el.isConnected])).toEqual([0, 0, false]);
-  }
-  expect(requests).toEqual([]);
-  expect(await context.cookies()).toEqual([]);
-  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
-});
 
 test('copy fallback never uses incoming query strings or the fragment', async ({ page }) => {
   const copied: string[] = [];

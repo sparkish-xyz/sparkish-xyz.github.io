@@ -839,32 +839,98 @@
     "compare/ko.jpg": {
       "source": [
         "sample/sparks-lake.webp",
+        "sample/pacific-coast.webp",
         "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
+        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "6b7ba5a0da1e06fed2eae73b7a560886633add5e034a7177365efe93d50a0854",
-      "description": "Localized focus challenge. The approved lake sample appears twice, with CSS blur on A."
+      "sha256": "586a71f204265f88f9ae52ddce725c1bf95c364c23318af50263af1f8623be90",
+      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
     },
     "compare/en.jpg": {
       "source": [
         "sample/sparks-lake.webp",
+        "sample/pacific-coast.webp",
         "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
+        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "cb6f248d5c2d039d9b5387c1d9b2467b1a1d9cbaab624d72701cc60da9abf59c",
-      "description": "Localized focus challenge. The approved lake sample appears twice, with CSS blur on A."
+      "sha256": "270484ee1563a3be058026e6c9f5b767f834fb4b482d2f0ec5c27e2bb839d226",
+      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
     },
     "compare/ja.jpg": {
       "source": [
         "sample/sparks-lake.webp",
+        "sample/pacific-coast.webp",
         "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
+        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "5c877b09d077d08b32c9deb1a539d8e143459045e1a2c6895ae1e6352ffc349a",
-      "description": "Localized focus challenge. The approved lake sample appears twice, with CSS blur on A."
+      "sha256": "f134c7e3a149214dda199f10a3c33072b411280df65ee0994b6f03c9a1f0baf6",
+      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+    },
+    "compare/linked-ko.jpg": {
+      "source": [
+        "sample/sparks-lake.webp",
+        "sample/pacific-coast.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
+        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "586a71f204265f88f9ae52ddce725c1bf95c364c23318af50263af1f8623be90",
+      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+    },
+    "compare/linked-en.jpg": {
+      "source": [
+        "sample/sparks-lake.webp",
+        "sample/pacific-coast.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
+        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "270484ee1563a3be058026e6c9f5b767f834fb4b482d2f0ec5c27e2bb839d226",
+      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+    },
+    "compare/linked-ja.jpg": {
+      "source": [
+        "sample/sparks-lake.webp",
+        "sample/pacific-coast.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
+        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "f134c7e3a149214dda199f10a3c33072b411280df65ee0994b6f03c9a1f0baf6",
+      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
     }
   },
   "legacySourceCommit": "167702a",
@@ -1115,19 +1181,19 @@
   "content": {
     "ko": {
       "page": "/still/ko/",
-      "sha256": "9ce807ce9af6386dd22958c9e6e6771853f21ee7b79b58b0c119ee2c6c942463",
+      "sha256": "ad0975b35f1f1a84c0ea06f4ec93d6895aa7cff0873bd41fa2c7d2fa6e1f903b",
       "publicListing": "https://apps.apple.com/kr/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     },
     "en": {
       "page": "/still/en/",
-      "sha256": "f57464c1986f4dea5c366b02f68f2bc548d52e7bf3142231e7a780209e2ccb23",
+      "sha256": "485548a6c68a216895c0307fd59417eef4ac1ca5c0a4e5c248fbb60a3a42cd5b",
       "publicListing": "https://apps.apple.com/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     },
     "ja": {
       "page": "/still/ja/",
-      "sha256": "25b67bbf9ca66241129547a0dd8eab7b8ecb782534fc6037f378eb18135904fe",
+      "sha256": "b52bff4eff0bd9e8bc664b24cc2ded340844d1feb1177647e05d2092e7c5caa3",
       "publicListing": "https://apps.apple.com/jp/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     }

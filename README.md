@@ -67,7 +67,7 @@ page links to its existing Apple Standard EULA on Apple's official website.
 
 [STILL on the App Store](https://apps.apple.com/app/id6840361114) is free. The localized home pages use Korean, country-neutral and Japanese links. The comparison pages link to KR, US and JP respectively. Keep release numbers out of evergreen copy. See `still/assets/provenance.json` for the approved samples and screenshots.
 
-The comparison pages load only local assets, with no analytics. A CSS blur on one copy of the approved lake sample simulates a missed focus. Optional JPEG/PNG pairs are checked and decoded in memory, then cleared on reset or page exit. Share only the canonical demo URL. Run `npx playwright test tests/still-compare.spec.ts` after generation. See `tests/still-compare/` for the zoom and replacement specifications.
+The comparison pages load only local assets, with no analytics. The two approved landscapes show the full lake and coast compositions at 1×. Both use the same zoom and pan gestures. Optional JPEG/PNG pairs are checked and decoded in memory, then cleared on reset or page exit. Share only the canonical demo URL. Run `node tools/render-still-compare.cjs` on macOS with Playwright Chromium to rebuild the localized cards, their legacy URL copies and provenance after site generation. Run `npx playwright test tests/still-compare.spec.ts` to verify the demo. See `tests/still-compare/` for the zoom and replacement specifications.
 
 ### Lookfold — Closet & Outfit Journal
 

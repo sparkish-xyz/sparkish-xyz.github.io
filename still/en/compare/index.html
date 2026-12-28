@@ -5,8 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to compare two photos side by side on iPhone and iPad | STILL</title>
-  <meta name="description" content="Zoom and pan two photos together to check focus. Try the sample or open your own photos in your browser, then learn how to compare EXIF and select favorites in STILL.">
+  <title>Compare two photos with linked zoom | STILL</title>
+  <meta name="description" content="Compare two landscapes or pick your own JPEG or PNG files. Zoom and pan both photos together in your browser, then learn how to mark a favorite in STILL on iPhone and iPad.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#141416">
   <link rel="canonical" href="https://sparking.win/still/en/compare/">
@@ -20,22 +20,22 @@
   <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://sparking.win/still/en/compare/">
-  <meta property="og:title" content="Compare two photos side by side | STILL">
-  <meta property="og:description" content="Which shot has sharper branches? Tap either photo to zoom, then drag to move both together.">
-  <meta property="og:image" content="https://sparking.win/still/assets/compare/en.jpg">
+  <meta property="og:title" content="Compare two photos with linked zoom | STILL">
+  <meta property="og:description" content="Tap either photo to zoom in on both. Then drag one to move them together.">
+  <meta property="og:image" content="https://sparking.win/still/assets/compare/linked-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Two views of a mountain lake in STILL’s side-by-side focus challenge">
+  <meta property="og:image:alt" content="A link icon between a mountain lake and a rocky coast shows that the two photos zoom and pan together.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Compare two photos side by side | STILL">
-  <meta name="twitter:description" content="Which shot has sharper branches? Tap either photo to zoom, then drag to move both together.">
-  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/en.jpg">
-  <meta name="twitter:image:alt" content="Two views of a mountain lake in STILL’s side-by-side focus challenge">
+  <meta name="twitter:title" content="Compare two photos with linked zoom | STILL">
+  <meta name="twitter:description" content="Tap either photo to zoom in on both. Then drag one to move them together.">
+  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/linked-en.jpg">
+  <meta name="twitter:image:alt" content="A link icon between a mountain lake and a rocky coast shows that the two photos zoom and pan together.">
   <link rel="icon" sizes="64x64" href="/still/assets/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/still/assets/app-icon.png?v=3fbb4c5f">
   <link rel="stylesheet" href="/still/assets/still.css?v=charcoal-2">
-  <link rel="stylesheet" href="/still/assets/compare.css">
-  <script defer src="/still/assets/compare.js"></script>
+  <link rel="stylesheet" href="/still/assets/compare.css?v=linked-1">
+  <script defer src="/still/assets/compare.js?v=linked-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -50,62 +50,54 @@
 
   <main class="shell" id="main">
     <section aria-labelledby="title">
-      <h1 id="title">Compare two photos side by side</h1>
-      <p id="instructions" data-local="Tap either photo to zoom, then drag to inspect the same spot in both shots.">Which shot has sharper branches? Tap either photo to zoom, then drag to move both together.</p>
+      <h1 id="title">Zoom in on <span>two photos</span> at once</h1>
+      <p id="instructions">Tap either photo to zoom in on both. Then drag one to move them together.</p>
       <p id="shortcuts" class="sr-only">Use plus and minus to zoom, arrow keys to pan and Home to reset the view.</p>
       <div class="pair" data-local="Photo selected on this device">
-        <div class="pane" role="group" aria-label="A" aria-describedby="instructions shortcuts">
+        <div class="pane" role="group" aria-label="Left photo" aria-describedby="instructions shortcuts">
           <div class="frame">
-            <img src="/still/assets/sample/sparks-lake.webp" alt="Trees by a lake beneath a snowy peak A" width="439" height="587" draggable="false" fetchpriority="high">
+            <img src="/still/assets/sample/sparks-lake.webp" alt="Snowy peak and pines reflected in a lake" width="439" height="587" draggable="false" fetchpriority="high">
           </div>
-          <span aria-hidden="true">A</span>
         </div>
-        <div class="pane" role="group" aria-label="B" aria-describedby="instructions shortcuts">
+        <div class="pane" role="group" aria-label="Right photo" aria-describedby="instructions shortcuts">
           <div class="frame">
-            <img src="/still/assets/sample/sparks-lake.webp" alt="Trees by a lake beneath a snowy peak B" width="439" height="587" draggable="false" fetchpriority="high">
+            <img src="/still/assets/sample/pacific-coast.webp" alt="Rocky cliffs above the blue ocean" width="439" height="587" draggable="false" fetchpriority="high">
           </div>
-          <span aria-hidden="true">B</span>
         </div>
       </div>
       <noscript><p>Turn on JavaScript to zoom both photos together.</p></noscript>
       <div class="tools" hidden>
         <div class="zoom">
-          <button id="out" aria-label="Zoom out"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+          <button id="out" aria-label="Zoom out on both photos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
           <output aria-live="polite">1×</output>
-          <button id="in" aria-label="Zoom in"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button id="in" aria-label="Zoom in on both photos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
         </div>
-        <button id="reset"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Reset</button>
+        <button id="reset" aria-label="Reset and return to the sample photos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Reset</button>
       </div>
       <div class="result">
-        <div id="sample">
-          <p>Simulated focus difference.</p>
-          <details id="answer">
-            <summary>Show answer</summary>
-            <p>Look at the branches on the left. They’re sharper in B. Both views use the same sample image, with a blur applied only to A.</p>
-          </details>
-        </div>
-        <button id="share" data-copy="Copy sample link" data-done="Sample link copied." data-manual="Copy this link." hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg><span>Share sample link</span></button>
+        <p id="sample">Compare how the ridge and the cliffs frame the water.</p>
+        <button id="share" data-copy="Copy demo link" data-done="Demo link copied." data-manual="Copy this link." hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg><span>Share demo link</span></button>
       </div>
       <p role="status" id="feedback"></p>
       <details id="local" hidden>
-        <summary>Compare your own photos</summary>
+        <summary>Compare your own photos in this browser</summary>
         <p id="limits">Choose two JPEG or PNG images, each up to 12 MiB, 16 megapixels and 8,192 px on the longest side.</p>
         <p>Photos open only in this browser. This page never saves or sends them. Reset clears both and brings back the sample.</p>
         <input type="file" accept="image/jpeg,image/png" multiple hidden>
-        <button id="choose" aria-describedby="limits">Choose two photos</button>
+        <button id="choose" aria-describedby="limits">Choose two photos on this device</button>
       </details>
       <p role="status" id="message" data-loading="Opening photos on this device…" data-loaded="Your two photos are open." data-error="Couldn’t open that pair. Check the format and size, then choose two photos again." data-cancel="Selection canceled."></p>
     </section>
     <section class="guide" aria-labelledby="guide-title">
       <div>
-        <h2 id="guide-title">Compare photos on iPhone and iPad</h2>
+        <h2 id="guide-title">Compare in the STILL app on iPhone and iPad</h2>
         <p>Photos you pick here stay in the browser. Open STILL and choose your photos again in the app.</p>
       </div>
       <a class="download" href="https://apps.apple.com/us/app/id6840361114">Get it free on the App Store<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       <ol>
         <li>In the <strong>Photos</strong> tab, tap <strong>Select</strong>. Pick two photos and tap <strong>Compare</strong>.</li>
-        <li>Link zoom and pan, then zoom in on one photo to check focus in both. Compare shutter speed and ISO in the photo info.</li>
-        <li>Tap the heart on a keeper, then choose <strong>Select Favorites Only</strong> to leave just your favorites selected.</li>
+        <li>Tap the <strong>link icon</strong>. Zoom in or drag on either photo. Both views follow your gestures.</li>
+        <li>Tap the <strong>heart</strong> on the photo you like to add it to Favorites.</li>
       </ol>
     </section>
   </main>

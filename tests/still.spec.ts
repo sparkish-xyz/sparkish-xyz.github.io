@@ -12,9 +12,9 @@ const emblem = '/still/assets/app-icon-128.webp?v=3fbb4c5f';
 const favicon = '/still/assets/favicon-64.png';
 const colors = ['deep-teal', 'cobalt-blue', 'sky-blue', 'forest-green', 'sage', 'butter-yellow', 'burgundy', 'lavender', 'dusty-rose'];
 const releaseCopy = {
-  ko: { map: /지도에서 핀/, note: /사진 두 장 나란히 비교해 보기/, features: [/차콜/, /오렌지/, /휴지통을 한 번/, /바로 지워지지 않고 삭제 후보/, /목록 아래에서/, /남길 사진을 뺀 뒤/, /한꺼번에 지울/, /설정에서/, /아홉 가지 앱 아이콘/] },
-  en: { map: /pin on the map/, note: /Try comparing two photos side by side/, features: [/charcoal/, /orange/, /trash icon once/, /without deleting it/, /Review marked photos at the bottom of the list/, /unmark/, /delete the rest together/, /nine app icons in Settings/] },
-  ja: { map: /地図のピン/, note: /写真を2枚並べて比較してみる/, features: [/チャコール/, /オレンジ/, /ゴミ箱を一度/, /すぐには消えず、削除候補/, /一覧の下で/, /残したい写真を外して/, /一度に削除/, /設定では/, /9種類のアプリアイコン/] },
+  ko: { map: /지도에서 핀/, note: /사진 두 장 함께 확대해 보기/, features: [/차콜/, /오렌지/, /휴지통을 한 번/, /바로 지워지지 않고 삭제 후보/, /목록 아래에서/, /남길 사진을 뺀 뒤/, /한꺼번에 지울/, /설정에서/, /아홉 가지 앱 아이콘/] },
+  en: { map: /pin on the map/, note: /Try zooming in on two photos at once/, features: [/charcoal/, /orange/, /trash icon once/, /without deleting it/, /Review marked photos at the bottom of the list/, /unmark/, /delete the rest together/, /nine app icons in Settings/] },
+  ja: { map: /地図のピン/, note: /2枚の写真を同時に拡大してみる/, features: [/チャコール/, /オレンジ/, /ゴミ箱を一度/, /すぐには消えず、削除候補/, /一覧の下で/, /残したい写真を外して/, /一度に削除/, /設定では/, /9種類のアプリアイコン/] },
 };
 const contact = 'mailto:alarmcrew.support@gmail.com';
 const prohibited = /itunes\.apple\.com|testflight\.apple\.com|href="tel:|\{\{[^}]+\}\}|0\.3\.0\s*\(\d+\)|9268597|b946557|015c6193|167702a|75b981f|f1952a2|b24b2b0|9521989|77a1bcc|a9fe0dc|432fba23|432fba2|8c55ecd|dc4096b|c640e4c|63d9fdd|c13eebd|0a462b3|368d60b|7ccc6ce|bd469de|0dd78a3|21e11877|21e1187|75ffaca|458e07c|d19bbae0|d19bbae/i;

@@ -5,8 +5,6 @@
   const panes = [...pair.querySelectorAll('.pane')];
   const frames = panes.map(pane => pane.querySelector('.frame'));
   const samples = frames.map(frame => frame.firstElementChild);
-  const instructions = find('#instructions');
-  const hint = instructions.textContent;
   const pointers = new Map();
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
   let zoom = 1, x = 0, y = 0;
@@ -158,8 +156,6 @@
       frame.style.removeProperty('--ratio');
     });
     pair.classList.remove('local');
-    instructions.textContent = hint;
-    find('#answer').open = false;
     find('#sample').hidden = false;
     message.textContent = feedback.textContent = '';
     view(1, 0, 0);
@@ -198,7 +194,6 @@
       });
       pair.classList.add('local');
       find('#sample').hidden = true;
-      instructions.textContent = instructions.dataset.local;
       message.textContent = message.dataset.loaded;
       endGesture();
       view(1, 0, 0);
