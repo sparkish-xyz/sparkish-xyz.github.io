@@ -142,7 +142,7 @@ nav a, footer > a { min-height: 44px; font-size: .9375rem; }
 .screen img { width: 100%; border-radius: inherit; }
 .hero-stage .screen { flex: 1; }
 .hero-stage .grid { flex: .9; }
-.hero-stage .portrait { box-shadow: 0 22px 58px #0006; }
+.hero-stage .month { box-shadow: 0 22px 58px #0006; }
 .hint { grid-column: 2; text-align: center; font-size: .875rem; color: var(--muted); }
 .hint span + span { display: none; }
 .chapter { padding-block: var(--space); }

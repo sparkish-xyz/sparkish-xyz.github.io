@@ -15,7 +15,7 @@
   "charcoal": {
     "status": "Published features",
     "description": "Localized app screens with the approved photo set. Capture dates and sources are recorded per file.",
-    "encoding": "WebP quality 89, method 6, sharp YUV, metadata removed. Screens retain their original proportions. The 1200 × 630 JPEGs present the localized headline, icon, editor and grid screenshots.",
+    "encoding": "WebP quality 89, method 6, sharp YUV, metadata removed. Screens retain their original proportions. The 1200 × 630 JPEGs present the localized headline, icon, calendar and grid screenshots.",
     "assets": {
       "charcoal/en/brush.webp": {
         "source": "en/brush.png",
@@ -121,18 +121,20 @@
         "width": 864,
         "height": 1878
       },
-      "charcoal/en/portrait.webp": {
-        "source": "en/portrait.png",
-        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
-        "device": "iPhone 17 Pro Max",
-        "locale": "en_US",
-        "captured": "2026-12-25",
-        "source_sha256": "b15a9b4bdb3fad3d4b42264fd92aa0e2841ed230e8b6178a8f3b342658c6ce64",
-        "sourceWidth": 1320,
-        "sourceHeight": 2868,
-        "sha256": "dc9fc3d6173334a153b02ddd56f4ac73af186419ef5852382958edce406f03aa",
-        "width": 864,
-        "height": 1878
+      "charcoal/en/library.jpg": {
+        "source": [
+          "charcoal/en/calendar.webp",
+          "charcoal/en/grid.webp",
+          "charcoal/icons/deep-teal.webp"
+        ],
+        "source_sha256": [
+          "1c76ea40018dd7e5065b59158cd7a561e97e87d1cae7a569ac199f9671d50fb0",
+          "3e1c460a36a68f07d7376ffbdffb9c2d8179f1ed71937feea1214b2ab202cc34",
+          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "6e38901930313037b98f26c6c060fabd53fb5b629cc3c4b0f2f748cb8533b232"
       },
       "charcoal/en/queue.webp": {
         "source": "en/queue.png",
@@ -146,21 +148,6 @@
         "sha256": "d8e49786a02b7c8277a218561573de89daf5b2c10392e998a309f626fb23c10e",
         "width": 864,
         "height": 1878
-      },
-      "charcoal/en/share.jpg": {
-        "source": [
-          "charcoal/en/portrait.webp",
-          "charcoal/en/grid.webp",
-          "charcoal/icons/deep-teal.webp"
-        ],
-        "source_sha256": [
-          "dc9fc3d6173334a153b02ddd56f4ac73af186419ef5852382958edce406f03aa",
-          "3e1c460a36a68f07d7376ffbdffb9c2d8179f1ed71937feea1214b2ab202cc34",
-          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
-        ],
-        "width": 1200,
-        "height": 630,
-        "sha256": "cf80d3e81e43d812a152228ac7974a436d53f455832e42e0add02e654ae22ec1"
       },
       "charcoal/en/tablet.webp": {
         "source": "en/tablet.png",
@@ -279,18 +266,20 @@
         "width": 864,
         "height": 1878
       },
-      "charcoal/ja/portrait.webp": {
-        "source": "ja/portrait.png",
-        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
-        "device": "iPhone 17 Pro Max",
-        "locale": "ja_JP",
-        "captured": "2026-12-25",
-        "source_sha256": "8a9e75f5017f445651e62a9fb62a9bab7631755cd9e265cadbd5f63775e2a963",
-        "sourceWidth": 1320,
-        "sourceHeight": 2868,
-        "sha256": "2eb2515bcccdf1a8c725424a7de9a91cc29f26b2c30a319754ae0b2e940fdcfe",
-        "width": 864,
-        "height": 1878
+      "charcoal/ja/library.jpg": {
+        "source": [
+          "charcoal/ja/calendar.webp",
+          "charcoal/ja/grid.webp",
+          "charcoal/icons/deep-teal.webp"
+        ],
+        "source_sha256": [
+          "addac3634a0e21e473bfe6c35d7fe1b5dc2a31d1267aad535f9d2195c2d5328f",
+          "4a1f6f7cb02e0598393213cdb17ec7795ed6e16b822d8a09faaed3aeb2211c94",
+          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "e700ac313ac87d4f23a3e8075b8e836d9e595f58bb79fa9136e87e0728e2ca46"
       },
       "charcoal/ja/queue.webp": {
         "source": "ja/queue.png",
@@ -304,21 +293,6 @@
         "sha256": "2b8dbb20d45a5989de564db678a3dcdc644cc6e7299fb74ba604a49be15f1572",
         "width": 864,
         "height": 1878
-      },
-      "charcoal/ja/share.jpg": {
-        "source": [
-          "charcoal/ja/portrait.webp",
-          "charcoal/ja/grid.webp",
-          "charcoal/icons/deep-teal.webp"
-        ],
-        "source_sha256": [
-          "2eb2515bcccdf1a8c725424a7de9a91cc29f26b2c30a319754ae0b2e940fdcfe",
-          "4a1f6f7cb02e0598393213cdb17ec7795ed6e16b822d8a09faaed3aeb2211c94",
-          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
-        ],
-        "width": 1200,
-        "height": 630,
-        "sha256": "56042b0cf835af87b01d556990b80bda14008f8975289f9f6ddce9be09e88c27"
       },
       "charcoal/ja/tablet.webp": {
         "source": "ja/tablet.png",
@@ -437,18 +411,20 @@
         "width": 864,
         "height": 1878
       },
-      "charcoal/ko/portrait.webp": {
-        "source": "ko/portrait.png",
-        "sourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332",
-        "device": "iPhone 17 Pro Max",
-        "locale": "ko_KR",
-        "captured": "2026-12-25",
-        "source_sha256": "e185becd1b105eb33557d5f2525504f444824015ea378666c628f499ccdf2795",
-        "sourceWidth": 1320,
-        "sourceHeight": 2868,
-        "sha256": "404238cd8a9f9efbdb81f693dc423c61bda89c5a479a8e80c92c75ef66e45733",
-        "width": 864,
-        "height": 1878
+      "charcoal/ko/library.jpg": {
+        "source": [
+          "charcoal/ko/calendar.webp",
+          "charcoal/ko/grid.webp",
+          "charcoal/icons/deep-teal.webp"
+        ],
+        "source_sha256": [
+          "d2d515640be4dd7b01eb376e678016f0847507b57c2e88cefc90210d7bcf612e",
+          "754a2a2c26d41c63b4c2783216673894e5d0afb6ffd19c58326dd934cf7b1f4d",
+          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+        ],
+        "width": 1200,
+        "height": 630,
+        "sha256": "0d50e914fe55bf2b0dc2d124e8bebb3311969c1d98b4edb303997ec2ac8524fd"
       },
       "charcoal/ko/queue.webp": {
         "source": "ko/queue.png",
@@ -462,21 +438,6 @@
         "sha256": "86f3a90682c020111e0c5aa0a9d9473bfee1236277e9ef462d6c644313922766",
         "width": 864,
         "height": 1878
-      },
-      "charcoal/ko/share.jpg": {
-        "source": [
-          "charcoal/ko/portrait.webp",
-          "charcoal/ko/grid.webp",
-          "charcoal/icons/deep-teal.webp"
-        ],
-        "source_sha256": [
-          "404238cd8a9f9efbdb81f693dc423c61bda89c5a479a8e80c92c75ef66e45733",
-          "754a2a2c26d41c63b4c2783216673894e5d0afb6ffd19c58326dd934cf7b1f4d",
-          "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
-        ],
-        "width": 1200,
-        "height": 630,
-        "sha256": "688b4847c239a67d443ddf83a050388bccb68f017517c5250fc313275c8c3b0f"
       },
       "charcoal/ko/tablet.webp": {
         "source": "ko/tablet.png",
@@ -929,7 +890,7 @@
     "version": "0.4.9 (35)",
     "appStore": "https://apps.apple.com/app/id6840361114",
     "captured": "2026-12-20",
-    "encoding": "cwebp -q 89 -m 6 -metadata none, aspect ratio preserved without cropping. Social previews are JPEG browser captures of the gallery and editor with the localized headline and app mark.",
+    "encoding": "cwebp -q 89 -m 6 -metadata none, aspect ratio preserved without cropping.",
     "assets": {
       "release-049/en/brush.webp": {
         "source": "en/phone-forest-brush.png",
@@ -986,24 +947,6 @@
         "sha256": "a84d30ee7b3b0c752d6a6f65c71edd0eba88bd455680b2f4210d6bca52c3999c",
         "width": 864,
         "height": 1878
-      },
-      "release-049/en/portrait.webp": {
-        "source": "en/phone-editor.png",
-        "device": "iPhone 17 Pro Max",
-        "source_sha256": "86b5a0163f06128025d8c1b3abd5434326354169a86ffb24bce5149e8d866e6a",
-        "sha256": "314e02e98085cb7dcf0cfab75a731c13fd229202d27cde8b3240a889b49de428",
-        "width": 864,
-        "height": 1878
-      },
-      "release-049/en/share.jpg": {
-        "source": [
-          "en/portrait.webp",
-          "en/grid.webp",
-          "app-icon-128.webp"
-        ],
-        "width": 1200,
-        "height": 630,
-        "sha256": "d453d480c18a3f5fe799e76c34cdf3e29baa001018bc6055579ac45726cf7162"
       },
       "release-049/en/tablet.webp": {
         "source": "en/pad-calendar.png",
@@ -1069,24 +1012,6 @@
         "width": 864,
         "height": 1878
       },
-      "release-049/ja/portrait.webp": {
-        "source": "ja/phone-editor.png",
-        "device": "iPhone 17 Pro Max",
-        "source_sha256": "8c9a3df4083cca7845737858359ee3ef188fd5dbdc8365e0086d3f7399c17fd0",
-        "sha256": "d70250b24a5c86f017607a0318d00e2cf7ad4365597767a6a2ae9c61249a471f",
-        "width": 864,
-        "height": 1878
-      },
-      "release-049/ja/share.jpg": {
-        "source": [
-          "ja/portrait.webp",
-          "ja/grid.webp",
-          "app-icon-128.webp"
-        ],
-        "width": 1200,
-        "height": 630,
-        "sha256": "6782e7886ef992263e875d44007d8d31c52bacf39c8fe932e1174b9aa88a8e8f"
-      },
       "release-049/ja/tablet.webp": {
         "source": "ja/pad-calendar.png",
         "device": "iPad Pro 13-inch (M5)",
@@ -1151,24 +1076,6 @@
         "width": 864,
         "height": 1878
       },
-      "release-049/ko/portrait.webp": {
-        "source": "ko/phone-editor.png",
-        "device": "iPhone 17 Pro Max",
-        "source_sha256": "eba8e22cb63358db916187865343cb428978981840627fd1c1cfe685c100fdcf",
-        "sha256": "eb493aa958a8d7bf1647fc3b4d32786f7ffe0779c58141e16c51c3353628b0e0",
-        "width": 864,
-        "height": 1878
-      },
-      "release-049/ko/share.jpg": {
-        "source": [
-          "ko/portrait.webp",
-          "ko/grid.webp",
-          "app-icon-128.webp"
-        ],
-        "width": 1200,
-        "height": 630,
-        "sha256": "e87f043a5dcc791542a22de0443fc433edacbf54358f689da159bae65020e3bf"
-      },
       "release-049/ko/tablet.webp": {
         "source": "ko/pad-calendar.png",
         "device": "iPad Pro 13-inch (M5)",
@@ -1208,19 +1115,19 @@
   "content": {
     "ko": {
       "page": "/still/ko/",
-      "sha256": "35209b4330cc21dbb56a48b66385170ca6be16c71e66e9a40f6a1aff22c99d6c",
+      "sha256": "9ce807ce9af6386dd22958c9e6e6771853f21ee7b79b58b0c119ee2c6c942463",
       "publicListing": "https://apps.apple.com/kr/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     },
     "en": {
       "page": "/still/en/",
-      "sha256": "77e3a448cd9a5e1e3c249cd73d94933b92b9775e3e62e2ea478533f3ccbcb72c",
+      "sha256": "f57464c1986f4dea5c366b02f68f2bc548d52e7bf3142231e7a780209e2ccb23",
       "publicListing": "https://apps.apple.com/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     },
     "ja": {
       "page": "/still/ja/",
-      "sha256": "a5615917bed5fcf59b21124bc330257f48cbfa82a8483e2e6e7bfe37e29e52fe",
+      "sha256": "25b67bbf9ca66241129547a0dd8eab7b8ecb782534fc6037f378eb18135904fe",
       "publicListing": "https://apps.apple.com/jp/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     }

@@ -66,8 +66,8 @@ const requiredAssetFiles = [
   'still/assets/app-icon-128.webp',
   'still/assets/favicon-64.png',
   ...['ko', 'en', 'ja'].flatMap(lang =>
-    ['portrait.webp', 'grid.webp', 'calendar.webp', 'tablet.webp', 'filter.webp',
-      'circle.webp', 'brush.webp', 'card.webp', 'card-wide.webp', 'queue.webp', 'icons.webp', 'share.jpg']
+    ['grid.webp', 'calendar.webp', 'tablet.webp', 'filter.webp',
+      'circle.webp', 'brush.webp', 'card.webp', 'card-wide.webp', 'queue.webp', 'icons.webp', 'library.jpg']
       .map(file => `still/assets/charcoal/${lang}/${file}`)),
   'still/assets/still.css',
   'still/assets/still.js',

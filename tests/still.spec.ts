@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const locales = ['ko', 'en', 'ja'] as const;
 const privacyLocales = ['ko', 'en', 'ja', 'fr', 'de', 'es', 'it'] as const;
@@ -98,7 +98,7 @@ test('STILL discovery metadata and Sparkish hub entry match the public App Store
   expect(cover).toContain('href="' + favicon + '"');
   expect(cover).toContain('href="' + icon + '"');
   expect(cover).not.toMatch(staleRelease);
-  expect(cover).toContain(origin + '/still/assets/charcoal/en/share.jpg');
+  expect(cover).toContain(origin + '/still/assets/charcoal/en/library.jpg');
   for (const locale of locales) {
     expect(cover).toContain('href="/still/' + locale + '/"');
     for (const suffix of ['', ...docs.map(doc => doc + '/')]) {
@@ -150,7 +150,7 @@ test('STILL discovery metadata and Sparkish hub entry match the public App Store
   expect(app.item).not.toHaveProperty('softwareVersion');
   expect(app.item.image).toBe(origin + icon);
   expect(hub).toContain('src="' + emblem + '"');
-  expect(hub).toContain('/still/assets/charcoal/en/portrait.webp');
+  expect(hub).toContain('/still/assets/charcoal/en/grid.webp');
   expect(hub).not.toMatch(staleRelease);
   expect(app.item.operatingSystem).not.toMatch(unreleased);
   for (const property of ['offers', 'downloadUrl', 'aggregateRating']) {
@@ -244,15 +244,15 @@ for (const locale of locales) {
         await expect(updateScreens.nth(index)).toHaveAccessibleName(/.+/);
         expect((await request.get(assets + screen + '.webp')).ok()).toBe(true);
       }
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', origin + assets + 'share.jpg');
-      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', origin + assets + 'share.jpg');
-      expect((await request.get(assets + 'share.jpg')).ok()).toBe(true);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', origin + assets + 'library.jpg');
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', origin + assets + 'library.jpg');
+      expect((await request.get(assets + 'library.jpg')).ok()).toBe(true);
       const share = await page.evaluate(async (src) => {
         const image = new Image();
         image.src = src;
         await image.decode();
         return [image.naturalWidth, image.naturalHeight];
-      }, assets + 'share.jpg');
+      }, assets + 'library.jpg');
       expect(share).toEqual([1200, 630]);
       expect((await request.get(favicon)).ok()).toBe(true);
       expect((await request.get(icon)).ok()).toBe(true);
@@ -265,7 +265,7 @@ for (const locale of locales) {
 
       const screens = page.locator('.screen img');
       const sources = await screens.evaluateAll(images => images.map(image => image.getAttribute('src')));
-      expect(sources).toEqual(['portrait', 'grid', 'calendar', 'filter', 'circle', 'brush', 'card']
+      expect(sources).toEqual(['calendar', 'grid', 'calendar', 'filter', 'circle', 'brush', 'card']
         .map(name => assets + name + '.webp'));
       for (const screen of await screens.all()) {
         await screen.scrollIntoViewIfNeeded();
@@ -340,21 +340,21 @@ for (const locale of locales) {
         await expect(page.locator('.skip')).toBeFocused();
         const metrics = await page.evaluate(() => {
           const controls = Array.from(document.querySelectorAll('.download, .langs a, .footlinks a, .brand'));
-          const editor = document.querySelector('.portrait')!.getBoundingClientRect();
+          const firstScreen = document.querySelector('.hero-stage .screen')!.getBoundingClientRect();
           const cta = document.querySelector('.hero .download')!.getBoundingClientRect();
           return {
             overflow: document.documentElement.scrollWidth - window.innerWidth,
             clipped: controls.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
-            editor: { left: editor.left, top: editor.top, width: editor.width, right: editor.right },
+            firstScreen: { left: firstScreen.left, top: firstScreen.top, width: firstScreen.width, right: firstScreen.right },
             ctaBottom: cta.bottom,
           };
         });
         expect(metrics.overflow, locale + ' ' + width).toBe(0);
         expect(metrics.clipped).toEqual([]);
-        expect(metrics.editor.left).toBeGreaterThanOrEqual(0);
-        expect(metrics.editor.right).toBeLessThanOrEqual(width);
-        expect(metrics.editor.width).toBeGreaterThanOrEqual(width < 500 ? width * .68 : 190);
-        expect(metrics.editor.top).toBeLessThan(480);
+        expect(metrics.firstScreen.left).toBeGreaterThanOrEqual(0);
+        expect(metrics.firstScreen.right).toBeLessThanOrEqual(width);
+        expect(metrics.firstScreen.width).toBeGreaterThanOrEqual(width < 500 ? width * .68 : 190);
+        expect(metrics.firstScreen.top).toBeLessThan(480);
         expect(metrics.ctaBottom).toBeLessThan(720);
       }
       await page.setViewportSize({ width: 1280, height: 800 });
@@ -410,6 +410,7 @@ for (const locale of locales) {
       await page.keyboard.press('Enter');
       const dialog = page.getByRole('dialog');
       await expect(dialog).toBeVisible();
+      await expect(dialog.locator('img')).toHaveAttribute('src', await shots.last().locator('img').evaluate((img: HTMLImageElement) => img.currentSrc));
       await expect(dialog.locator('#preview-caption')).toHaveText((await shots.last().locator('img').getAttribute('alt'))!);
       const zoom = dialog.locator('[data-zoom]');
       await zoom.click();
@@ -624,20 +625,28 @@ test('STILL media files match recorded provenance hashes', () => {
     expect(copy.screenSourceCommit).toBe(provenance.appSourceCommit);
     expect(copy.sha256).toBe(createHash('sha256').update(readFileSync('still/' + locale + '/index.html')).digest('hex'));
   }
-  const captures = ['portrait', 'grid', 'calendar', 'tablet', 'filter', 'circle', 'brush', 'card', 'card-wide'];
+  const captures = ['grid', 'calendar', 'tablet', 'filter', 'circle', 'brush', 'card', 'card-wide'];
   const published = locales.flatMap(locale =>
-    [...captures.map(name => name + '.webp'), 'share.jpg'].map(file => 'release-049/' + locale + '/' + file));
+    captures.map(name => 'release-049/' + locale + '/' + name + '.webp'));
   expect(Object.keys(provenance.previousRelease.assets).sort()).toEqual(published.sort());
   const charcoalFiles = locales.flatMap(locale =>
     [...captures, 'queue', 'icons'].map(name => 'charcoal/' + locale + '/' + name + '.webp')
-      .concat('charcoal/' + locale + '/share.jpg'));
+      .concat('charcoal/' + locale + '/library.jpg'));
   expect(Object.keys(provenance.charcoal.assets).sort()).toEqual(charcoalFiles.sort());
   const allAssets = { ...provenance.sources, ...provenance.previousRelease.assets, ...provenance.charcoal.assets };
+  for (const collection of ['charcoal', 'release-049']) {
+    for (const locale of locales) {
+      const directory = collection + '/' + locale + '/';
+      const expected = Object.keys(allAssets).filter(name => name.startsWith(directory));
+      const actual = readdirSync('still/assets/' + directory).map(file => directory + file);
+      expect(actual.sort()).toEqual(expected.sort());
+    }
+  }
   for (const [name, entry] of Object.entries(provenance.charcoal.assets)) {
-    if (name.endsWith('share.jpg')) {
+    if (name.endsWith('library.jpg')) {
       expect([entry.width, entry.height]).toEqual([1200, 630]);
-      const directory = name.slice(0, -'share.jpg'.length);
-      const sources = [directory + 'portrait.webp', directory + 'grid.webp', 'charcoal/icons/deep-teal.webp'];
+      const directory = name.slice(0, -'library.jpg'.length);
+      const sources = [directory + 'calendar.webp', directory + 'grid.webp', 'charcoal/icons/deep-teal.webp'];
       expect(entry.source).toEqual(sources);
       expect(entry.source_sha256).toEqual(sources.map(file => allAssets[file]!.sha256));
     } else {
