@@ -60,7 +60,7 @@ for (const [lang, country] of Object.entries(regions)) {
     await expect(page.locator('.frame img')).toHaveCount(2);
     await expect(page.locator('.tools')).toBeHidden();
     await expect(page.locator('#local')).toBeHidden();
-    const asset = '/still/assets/compare/linked-' + lang + '.jpg';
+    const asset = '/still/assets/compare/robin-' + lang + '.jpg';
     for (const meta of ['[property="og:image"]', '[name="twitter:image"]']) {
       await expect(page.locator('meta' + meta)).toHaveAttribute('content', origin + asset);
     }
@@ -76,12 +76,17 @@ for (const [lang, country] of Object.entries(regions)) {
     await page.close();
   });
 
-  test(lang + ' unfiltered lake and coast, no quiz in copy or metadata', async ({ page }) => {
+  test(lang + ' unfiltered robin pair, no quiz in copy or metadata', async ({ page, request }) => {
     await page.goto(path(lang));
-    expect.soft(await page.content()).not.toMatch(/정답|선명|흐림|초점|보정|sharper|focus challenge|check focus|blur|show answer|before and after|ピント|ぼかし|くっきり|答えを見る/i);
+    expect.soft(await page.content()).not.toMatch(/sparks-lake|pacific-coast|호수|해안|절벽|산과|바위|landscapes?|rocky coast|mountain lake|海岸|山と湖|稜線|正解|정답|선명|흐림|초점|보정|sharper|focus challenge|check focus|blur|show answer|before and after|ピント|ぼかし|くっきり|答えを見る/i);
     expect.soft(await page.locator('#answer').count()).toBe(0);
-    expect.soft(await page.locator('.frame img').evaluateAll(images => images.map(img => img.getAttribute('src'))))
-      .toEqual(['/still/assets/sample/sparks-lake.webp', '/still/assets/sample/pacific-coast.webp']);
+    const sources = await page.locator('.frame img').evaluateAll(images => images.map(img => (img as HTMLImageElement).src));
+    expect.soft(sources.map(src => new URL(src).pathname)).toEqual(['/still/assets/compare/robin-up.webp', '/still/assets/compare/robin-down.webp']);
+    const photos = await Promise.all(sources.map(async src => (await request.get(src)).body()));
+    expect.soft(photos[0]!.equals(photos[1]!)).toBe(false);
+    await expect(page.locator('#sample')).toContainText(/고개를 든 순간|Head up or beak down|顔を上げた瞬間/);
+    await expect(page.locator('#sample a')).toHaveAttribute('href', 'https://www.inaturalist.org/observations/337669716');
+    await expect(page.locator('#sample a')).toHaveText('Timotej Velkov · CC0');
     for (const element of await page.locator('.pair, .pane, .frame, .frame img').all()) {
       expect.soft(await element.evaluate(el => getComputedStyle(el).filter)).toBe('none');
     }
@@ -93,31 +98,27 @@ for (const [lang, country] of Object.entries(regions)) {
     }
   });
 
-  test(lang + ' both card URLs show the two original landscapes', async ({ page, request }) => {
-    await page.goto(path(lang));
+  test(lang + ' all card URLs show both robin poses', async ({ page, request }) => {
     const base = '/still/assets/compare/';
+    // Decode the response bytes in a separate image document, outside the demo's network sandbox.
+    await page.goto(base + lang + '.jpg');
     // Compare the actual JPEG pixels with the two cover crops in render-still-compare.cjs.
     // Sample away from the rounded corners and central link, allowing JPEG loss.
     const errors = await page.evaluate(async url => {
-      const load = async (src: string) => {
-        const img = new Image();
-        img.src = src;
-        await img.decode();
-        return img;
-      };
+      const load = async (src: string) => createImageBitmap(await (await fetch(src)).blob());
       const card = await load(url);
-      if (card.naturalWidth !== 1200 || card.naturalHeight !== 630) throw new Error('Invalid card size');
+      if (card.width !== 1200 || card.height !== 630) throw new Error('Invalid card size');
       const canvas = document.createElement('canvas');
-      canvas.width = 544;
+      canvas.width = 480;
       canvas.height = 408;
       const ctx = canvas.getContext('2d')!;
-      const pixels = () => ctx.getImageData(60, 30, 424, 348).data;
-      return Promise.all(['sparks-lake', 'pacific-coast'].map(async (file, i) => {
-        const photo = await load('/still/assets/sample/' + file + '.webp');
-        const h = photo.naturalHeight * 544 / photo.naturalWidth;
-        ctx.drawImage(photo, 0, (408 - h) * .38, 544, h);
+      const pixels = () => ctx.getImageData(60, 30, 360, 348).data;
+      return Promise.all(['up', 'down'].map(async (pose, i) => {
+        const photo = await load('/still/assets/compare/robin-' + pose + '.webp');
+        const w = photo.width * 408 / photo.height;
+        ctx.drawImage(photo, (480 - w) * .41, 0, w, 408);
         const reference = pixels();
-        ctx.drawImage(card, -48 - i * 560, -180);
+        ctx.drawImage(card, -112 - i * 496, -180);
         const rendered = pixels();
         let delta = 0;
         for (let j = 0; j < rendered.length; j++) delta += Math.abs(rendered[j]! - reference[j]!);
@@ -125,9 +126,13 @@ for (const [lang, country] of Object.entries(regions)) {
       }));
     }, base + lang + '.jpg');
     for (const error of errors) expect.soft(error).toBeLessThan(6);
-    const linked = await request.get(base + 'linked-' + lang + '.jpg');
-    expect(linked.ok()).toBe(true);
-    expect((await linked.body()).equals(await (await request.get(base + lang + '.jpg')).body())).toBe(true);
+    const current = await request.get(base + 'robin-' + lang + '.jpg');
+    expect(current.ok()).toBe(true);
+    for (const prefix of ['', 'linked-']) {
+      const legacy = await request.get(base + prefix + lang + '.jpg');
+      expect(legacy.ok()).toBe(true);
+      expect((await current.body()).equals(await legacy.body())).toBe(true);
+    }
   });
 
   test(lang + ' samples, touch, bounds, compact widths and reset', async ({ browser }) => {
@@ -142,10 +147,17 @@ for (const [lang, country] of Object.entries(regions)) {
       await expect(page.locator('#in')).toBeInViewport();
       await expect(page.locator('.pane').last()).toBeInViewport();
       expect(await page.evaluate(() => Array.from(document.images).every(image => image.complete && image.naturalWidth > 0))).toBe(true);
-      for (const ratio of await page.locator('.frame img').evaluateAll(images => images.map(img => {
+      for (const photo of await page.locator('.frame img').evaluateAll(images => images.map(element => {
+        const img = element as HTMLImageElement;
         const rect = img.getBoundingClientRect();
-        return rect.width / rect.height;
-      }))) expect(ratio).toBeCloseTo(439 / 587, 3);
+        const style = getComputedStyle(img);
+        return { ratio: rect.width / rect.height, size: [img.naturalWidth, img.naturalHeight], fit: style.objectFit, position: style.objectPosition };
+      }))) {
+        expect(photo.ratio).toBeCloseTo(439 / 587, 3);
+        expect(photo.size).toEqual([2048, 1536]);
+        expect(photo.fit).toBe('cover');
+        expect(photo.position).toBe('41% 50%');
+      }
       await page.locator('.pane').last().tap();
       expect((await projection(page)).z).toBeCloseTo(3);
       await page.locator('#out').tap();

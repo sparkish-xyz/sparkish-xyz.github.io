@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>사진 두 장 함께 확대하고 비교하기 | STILL</title>
-  <meta name="description" content="웹에서 예시나 내 JPEG·PNG 사진 두 장을 나란히 놓고 함께 확대하고 움직여 보세요. iPhone과 iPad용 STILL 앱에서 비교하고 하트를 누르는 방법도 알아보세요.">
+  <meta name="description" content="같은 가지에 앉은 새가 고개를 들고 숙인 두 순간을 함께 확대해 보세요. 웹에서 내 JPEG·PNG 사진 두 장을 비교하거나 iPhone과 iPad용 STILL 앱에서 마음에 드는 컷에 하트를 누를 수 있어요.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#141416">
   <link rel="canonical" href="https://sparking.win/still/ko/compare/">
@@ -21,20 +21,20 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://sparking.win/still/ko/compare/">
   <meta property="og:title" content="사진 두 장 함께 확대하고 비교하기 | STILL">
-  <meta property="og:description" content="한쪽 사진을 누르면 두 장이 함께 확대돼요. 그다음 한쪽을 드래그하면 다른 사진도 함께 움직여요.">
-  <meta property="og:image" content="https://sparking.win/still/assets/compare/linked-ko.jpg">
+  <meta property="og:description" content="고개를 든 순간과 숙인 순간, 어느 쪽을 남길까요? 두 사진을 함께 확대해 새의 눈과 부리를 비교해 보세요.">
+  <meta property="og:image" content="https://sparking.win/still/assets/compare/robin-ko.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="호수와 해안 사진 사이의 연결 아이콘이 두 장을 함께 확대하고 이동할 수 있음을 보여 줍니다.">
+  <meta property="og:image:alt" content="같은 가지에서 고개를 든 새와 숙인 새의 두 사진 사이에 함께 확대하고 이동하는 기능을 나타내는 연결 아이콘이 있습니다.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="사진 두 장 함께 확대하고 비교하기 | STILL">
-  <meta name="twitter:description" content="한쪽 사진을 누르면 두 장이 함께 확대돼요. 그다음 한쪽을 드래그하면 다른 사진도 함께 움직여요.">
-  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/linked-ko.jpg">
-  <meta name="twitter:image:alt" content="호수와 해안 사진 사이의 연결 아이콘이 두 장을 함께 확대하고 이동할 수 있음을 보여 줍니다.">
+  <meta name="twitter:description" content="고개를 든 순간과 숙인 순간, 어느 쪽을 남길까요? 두 사진을 함께 확대해 새의 눈과 부리를 비교해 보세요.">
+  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/robin-ko.jpg">
+  <meta name="twitter:image:alt" content="같은 가지에서 고개를 든 새와 숙인 새의 두 사진 사이에 함께 확대하고 이동하는 기능을 나타내는 연결 아이콘이 있습니다.">
   <link rel="icon" sizes="64x64" href="/still/assets/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/still/assets/app-icon.png?v=3fbb4c5f">
   <link rel="stylesheet" href="/still/assets/still.css?v=charcoal-2">
-  <link rel="stylesheet" href="/still/assets/compare.css?v=linked-1">
+  <link rel="stylesheet" href="/still/assets/compare.css?v=robin-1">
   <script defer src="/still/assets/compare.js?v=linked-1"></script>
 </head>
 <body>
@@ -56,12 +56,12 @@
       <div class="pair" data-local="이 기기에서 선택한 사진">
         <div class="pane" role="group" aria-label="왼쪽 사진" aria-describedby="instructions shortcuts">
           <div class="frame">
-            <img src="/still/assets/sample/sparks-lake.webp" alt="눈 덮인 산과 소나무가 비치는 호수" width="439" height="587" draggable="false" fetchpriority="high">
+            <img src="/still/assets/compare/robin-up.webp" alt="이끼 낀 가지에 앉아 고개를 들고 오른쪽을 바라보는 주황색 가슴의 새" width="2048" height="1536" draggable="false" fetchpriority="high">
           </div>
         </div>
         <div class="pane" role="group" aria-label="오른쪽 사진" aria-describedby="instructions shortcuts">
           <div class="frame">
-            <img src="/still/assets/sample/pacific-coast.webp" alt="푸른 바다를 따라 이어지는 바위 절벽" width="439" height="587" draggable="false" fetchpriority="high">
+            <img src="/still/assets/compare/robin-down.webp" alt="같은 가지에 앉아 고개를 숙이고 부리를 아래로 기울인 새" width="2048" height="1536" draggable="false" fetchpriority="high">
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@
         <button id="reset" aria-label="초기화하고 예시로 돌아가기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>초기화</button>
       </div>
       <div class="result">
-        <p id="sample">산과 절벽의 구도, 나무와 바위의 질감을 비교해 보세요.</p>
+        <p id="sample">고개를 든 순간과 숙인 순간, 어느 쪽을 남길까요?<small><a href="https://www.inaturalist.org/observations/337669716" rel="noreferrer">Timotej Velkov · CC0</a></small></p>
         <button id="share" data-copy="비교 체험 링크 복사" data-done="비교 체험 링크를 복사했어요." data-manual="이 주소를 복사하세요." hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg><span>비교 체험 링크 공유</span></button>
       </div>
       <p role="status" id="feedback"></p>

@@ -838,99 +838,177 @@
     },
     "compare/ko.jpg": {
       "source": [
-        "sample/sparks-lake.webp",
-        "sample/pacific-coast.webp",
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
         "charcoal/icons/deep-teal.webp"
       ],
       "source_sha256": [
-        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
-        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
         "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "586a71f204265f88f9ae52ddce725c1bf95c364c23318af50263af1f8623be90",
-      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+      "sha256": "573fbe62e455f0fb54d86141010e0311ab9e12c6c4d9acb6217ba807b04a9edf",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
     },
     "compare/en.jpg": {
       "source": [
-        "sample/sparks-lake.webp",
-        "sample/pacific-coast.webp",
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
         "charcoal/icons/deep-teal.webp"
       ],
       "source_sha256": [
-        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
-        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
         "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "270484ee1563a3be058026e6c9f5b767f834fb4b482d2f0ec5c27e2bb839d226",
-      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+      "sha256": "0e7813a52f0ed2a46cee373866b16dfb4f23f5a831266ec131fdd754ec2d92f3",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
     },
     "compare/ja.jpg": {
       "source": [
-        "sample/sparks-lake.webp",
-        "sample/pacific-coast.webp",
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
         "charcoal/icons/deep-teal.webp"
       ],
       "source_sha256": [
-        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
-        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
         "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "f134c7e3a149214dda199f10a3c33072b411280df65ee0994b6f03c9a1f0baf6",
-      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+      "sha256": "8ead755c90b6e627d9dfd7040e9b76ea147bc572148f39e9b3aa94617ce91f50",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
     },
     "compare/linked-ko.jpg": {
       "source": [
-        "sample/sparks-lake.webp",
-        "sample/pacific-coast.webp",
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
         "charcoal/icons/deep-teal.webp"
       ],
       "source_sha256": [
-        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
-        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
         "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "586a71f204265f88f9ae52ddce725c1bf95c364c23318af50263af1f8623be90",
-      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+      "sha256": "573fbe62e455f0fb54d86141010e0311ab9e12c6c4d9acb6217ba807b04a9edf",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
     },
     "compare/linked-en.jpg": {
       "source": [
-        "sample/sparks-lake.webp",
-        "sample/pacific-coast.webp",
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
         "charcoal/icons/deep-teal.webp"
       ],
       "source_sha256": [
-        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
-        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
         "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "270484ee1563a3be058026e6c9f5b767f834fb4b482d2f0ec5c27e2bb839d226",
-      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+      "sha256": "0e7813a52f0ed2a46cee373866b16dfb4f23f5a831266ec131fdd754ec2d92f3",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
     },
     "compare/linked-ja.jpg": {
       "source": [
-        "sample/sparks-lake.webp",
-        "sample/pacific-coast.webp",
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
         "charcoal/icons/deep-teal.webp"
       ],
       "source_sha256": [
-        "d07526654fb9f793971b3205e6b75b66e41e578f91a9a6d7dbe9034186be3e51",
-        "251e4be8c896469bce33bcdecf67d50ce0ce2a4ee7cea12f4406a31f7d0f091f",
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
         "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
       ],
       "width": 1200,
       "height": 630,
-      "sha256": "f134c7e3a149214dda199f10a3c33072b411280df65ee0994b6f03c9a1f0baf6",
-      "description": "Mountain lake and rocky coast with a link icon for synchronized zoom and pan."
+      "sha256": "8ead755c90b6e627d9dfd7040e9b76ea147bc572148f39e9b3aa94617ce91f50",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
+    },
+    "compare/robin-up.webp": {
+      "source": "https://www.inaturalist.org/photos/613895837",
+      "author": "Timotej Velkov (timotej2)",
+      "observation": "https://www.inaturalist.org/observations/337669716",
+      "license": "CC0 1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-29",
+      "licenseEvidence": "https://api.inaturalist.org/v1/observations/337669716",
+      "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/613895837/original.jpg",
+      "source_sha256": "72721c0e4b2090de46bb79bbc85d9a013f55c3664b4bb683b46dbf561f38efe6",
+      "sha256": "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+      "width": 2048,
+      "height": 1536,
+      "description": "European robin on a mossy branch, head up. Full photo converted with cwebp -q 90 -m 6 -sharp_yuv -metadata none."
+    },
+    "compare/robin-down.webp": {
+      "source": "https://www.inaturalist.org/photos/613895849",
+      "author": "Timotej Velkov (timotej2)",
+      "observation": "https://www.inaturalist.org/observations/337669716",
+      "license": "CC0 1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-29",
+      "licenseEvidence": "https://api.inaturalist.org/v1/observations/337669716",
+      "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/613895849/original.jpg",
+      "source_sha256": "44643cc6f913fdca60d789eff64c6d8ad0c98656c867855939dbf809df195f52",
+      "sha256": "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
+      "width": 2048,
+      "height": 1536,
+      "description": "European robin on a mossy branch, head down. Full photo converted with cwebp -q 90 -m 6 -sharp_yuv -metadata none."
+    },
+    "compare/robin-ko.jpg": {
+      "source": [
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "573fbe62e455f0fb54d86141010e0311ab9e12c6c4d9acb6217ba807b04a9edf",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
+    },
+    "compare/robin-en.jpg": {
+      "source": [
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "0e7813a52f0ed2a46cee373866b16dfb4f23f5a831266ec131fdd754ec2d92f3",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
+    },
+    "compare/robin-ja.jpg": {
+      "source": [
+        "compare/robin-up.webp",
+        "compare/robin-down.webp",
+        "charcoal/icons/deep-teal.webp"
+      ],
+      "source_sha256": [
+        "a9137d0497450b6bab441e5732052a00de891a2c8f0284ac55c32e164cc33433",
+        "f3ee64dc4f51d65e1edb77036522b39807d6506e5d6ea8fdc251787226774cf6",
+        "63a4938eb9c3b0b06a5175e6baab32c6ed0c625eef8ecf4a45c0b676474e4c22"
+      ],
+      "width": 1200,
+      "height": 630,
+      "sha256": "8ead755c90b6e627d9dfd7040e9b76ea147bc572148f39e9b3aa94617ce91f50",
+      "description": "Two poses of the same European robin with a link icon for synchronized zoom and pan."
     }
   },
   "legacySourceCommit": "167702a",
@@ -1181,19 +1259,19 @@
   "content": {
     "ko": {
       "page": "/still/ko/",
-      "sha256": "ad0975b35f1f1a84c0ea06f4ec93d6895aa7cff0873bd41fa2c7d2fa6e1f903b",
+      "sha256": "b2c753ac813ab323d55229f5a19355ab96b2fb0a8fe839857e9bfd52a72c1049",
       "publicListing": "https://apps.apple.com/kr/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     },
     "en": {
       "page": "/still/en/",
-      "sha256": "485548a6c68a216895c0307fd59417eef4ac1ca5c0a4e5c248fbb60a3a42cd5b",
+      "sha256": "eeeb1d13cb732534b22272cfeef1b15aaf39a946429dd3b2eff1fac9ea10e146",
       "publicListing": "https://apps.apple.com/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     },
     "ja": {
       "page": "/still/ja/",
-      "sha256": "b52bff4eff0bd9e8bc664b24cc2ded340844d1feb1177647e05d2092e7c5caa3",
+      "sha256": "07c00eb305615e66abd18d086a6cb39c6ff1c1cc60b977767e56f3cb20556118",
       "publicListing": "https://apps.apple.com/jp/app/id6840361114",
       "screenSourceCommit": "72dba86d6332585ba5a50de4b2a90d23a87af332"
     }

@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>写真を2枚並べて同時に拡大・比較 | STILL</title>
-  <meta name="description" content="作例やお手持ちのJPEG・PNG写真を2枚並べて、ブラウザで同時に拡大・移動できます。iPhone・iPadのSTILLアプリで見比べて、お気に入りに追加する手順も紹介します。">
+  <meta name="description" content="同じ枝で小鳥が顔を上げた瞬間とうつむいた瞬間を見比べてみましょう。ブラウザで手元のJPEG・PNG写真を2枚同時に拡大する方法と、iPhone・iPadのSTILLアプリでお気に入りに追加する手順を紹介します。">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#141416">
   <link rel="canonical" href="https://sparking.win/still/ja/compare/">
@@ -21,20 +21,20 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://sparking.win/still/ja/compare/">
   <meta property="og:title" content="写真を2枚並べて同時に拡大・比較 | STILL">
-  <meta property="og:description" content="片方をタップすると2枚とも拡大し、ドラッグすると一緒に動きます。">
-  <meta property="og:image" content="https://sparking.win/still/assets/compare/linked-ja.jpg">
+  <meta property="og:description" content="顔を上げた瞬間とうつむいた瞬間、どちらを残しますか？ 2枚を同時に拡大して、小鳥の目元とくちばしを見比べてみましょう。">
+  <meta property="og:image" content="https://sparking.win/still/assets/compare/robin-ja.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="山と湖の写真と海岸の写真の間に、2枚を同時に拡大・移動できることを示すリンクアイコン。">
+  <meta property="og:image:alt" content="同じ枝で小鳥が顔を上げた写真とうつむいた写真。中央のリンクアイコンは2枚を同時に拡大・移動できることを示しています。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="写真を2枚並べて同時に拡大・比較 | STILL">
-  <meta name="twitter:description" content="片方をタップすると2枚とも拡大し、ドラッグすると一緒に動きます。">
-  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/linked-ja.jpg">
-  <meta name="twitter:image:alt" content="山と湖の写真と海岸の写真の間に、2枚を同時に拡大・移動できることを示すリンクアイコン。">
+  <meta name="twitter:description" content="顔を上げた瞬間とうつむいた瞬間、どちらを残しますか？ 2枚を同時に拡大して、小鳥の目元とくちばしを見比べてみましょう。">
+  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/robin-ja.jpg">
+  <meta name="twitter:image:alt" content="同じ枝で小鳥が顔を上げた写真とうつむいた写真。中央のリンクアイコンは2枚を同時に拡大・移動できることを示しています。">
   <link rel="icon" sizes="64x64" href="/still/assets/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/still/assets/app-icon.png?v=3fbb4c5f">
   <link rel="stylesheet" href="/still/assets/still.css?v=charcoal-2">
-  <link rel="stylesheet" href="/still/assets/compare.css?v=linked-1">
+  <link rel="stylesheet" href="/still/assets/compare.css?v=robin-1">
   <script defer src="/still/assets/compare.js?v=linked-1"></script>
 </head>
 <body>
@@ -56,12 +56,12 @@
       <div class="pair" data-local="この端末で選んだ写真">
         <div class="pane" role="group" aria-label="左の写真" aria-describedby="instructions shortcuts">
           <div class="frame">
-            <img src="/still/assets/sample/sparks-lake.webp" alt="雪を頂いた山と針葉樹が映る湖" width="439" height="587" draggable="false" fetchpriority="high">
+            <img src="/still/assets/compare/robin-up.webp" alt="苔むした枝にとまり、顔を上げて右を見る胸のオレンジ色の小鳥" width="2048" height="1536" draggable="false" fetchpriority="high">
           </div>
         </div>
         <div class="pane" role="group" aria-label="右の写真" aria-describedby="instructions shortcuts">
           <div class="frame">
-            <img src="/still/assets/sample/pacific-coast.webp" alt="青い海に面した岩だらけの崖" width="439" height="587" draggable="false" fetchpriority="high">
+            <img src="/still/assets/compare/robin-down.webp" alt="同じ枝の上でうつむき、くちばしを下に向けた小鳥" width="2048" height="1536" draggable="false" fetchpriority="high">
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@
         <button id="reset" aria-label="リセットして作例に戻る"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>リセット</button>
       </div>
       <div class="result">
-        <p id="sample">山の稜線と海岸の崖に注目して、構図を見比べてみましょう。</p>
+        <p id="sample">顔を上げた瞬間とうつむいた瞬間、どちらを残しますか？<small><a href="https://www.inaturalist.org/observations/337669716" rel="noreferrer">Timotej Velkov · CC0</a></small></p>
         <button id="share" data-copy="体験ページのリンクをコピー" data-done="体験ページのリンクをコピーしました。" data-manual="このリンクをコピーしてください。" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg><span>体験ページのリンクを共有</span></button>
       </div>
       <p role="status" id="feedback"></p>

@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare two photos with linked zoom | STILL</title>
-  <meta name="description" content="Compare two landscapes or pick your own JPEG or PNG files. Zoom and pan both photos together in your browser, then learn how to mark a favorite in STILL on iPhone and iPad.">
+  <meta name="description" content="Compare two shots of a robin on the same branch or open your own JPEG or PNG pair. Zoom and pan together in your browser, then learn how to mark a favorite in STILL on iPhone and iPad.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#141416">
   <link rel="canonical" href="https://sparking.win/still/en/compare/">
@@ -21,20 +21,20 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://sparking.win/still/en/compare/">
   <meta property="og:title" content="Compare two photos with linked zoom | STILL">
-  <meta property="og:description" content="Tap either photo to zoom in on both. Then drag one to move them together.">
-  <meta property="og:image" content="https://sparking.win/still/assets/compare/linked-en.jpg">
+  <meta property="og:description" content="Which shot would you keep? Zoom in on both photos to see the robin lift its head in one and dip its beak in the other.">
+  <meta property="og:image" content="https://sparking.win/still/assets/compare/robin-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A link icon between a mountain lake and a rocky coast shows that the two photos zoom and pan together.">
+  <meta property="og:image:alt" content="Two shots of a robin on the same branch, head raised and head lowered. A link icon shows that the photos zoom and pan together.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Compare two photos with linked zoom | STILL">
-  <meta name="twitter:description" content="Tap either photo to zoom in on both. Then drag one to move them together.">
-  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/linked-en.jpg">
-  <meta name="twitter:image:alt" content="A link icon between a mountain lake and a rocky coast shows that the two photos zoom and pan together.">
+  <meta name="twitter:description" content="Which shot would you keep? Zoom in on both photos to see the robin lift its head in one and dip its beak in the other.">
+  <meta name="twitter:image" content="https://sparking.win/still/assets/compare/robin-en.jpg">
+  <meta name="twitter:image:alt" content="Two shots of a robin on the same branch, head raised and head lowered. A link icon shows that the photos zoom and pan together.">
   <link rel="icon" sizes="64x64" href="/still/assets/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/still/assets/app-icon.png?v=3fbb4c5f">
   <link rel="stylesheet" href="/still/assets/still.css?v=charcoal-2">
-  <link rel="stylesheet" href="/still/assets/compare.css?v=linked-1">
+  <link rel="stylesheet" href="/still/assets/compare.css?v=robin-1">
   <script defer src="/still/assets/compare.js?v=linked-1"></script>
 </head>
 <body>
@@ -56,12 +56,12 @@
       <div class="pair" data-local="Photo selected on this device">
         <div class="pane" role="group" aria-label="Left photo" aria-describedby="instructions shortcuts">
           <div class="frame">
-            <img src="/still/assets/sample/sparks-lake.webp" alt="Snowy peak and pines reflected in a lake" width="439" height="587" draggable="false" fetchpriority="high">
+            <img src="/still/assets/compare/robin-up.webp" alt="An orange-breasted robin looking to the right with its head raised on a mossy branch" width="2048" height="1536" draggable="false" fetchpriority="high">
           </div>
         </div>
         <div class="pane" role="group" aria-label="Right photo" aria-describedby="instructions shortcuts">
           <div class="frame">
-            <img src="/still/assets/sample/pacific-coast.webp" alt="Rocky cliffs above the blue ocean" width="439" height="587" draggable="false" fetchpriority="high">
+            <img src="/still/assets/compare/robin-down.webp" alt="The same robin tilting its beak down toward the branch" width="2048" height="1536" draggable="false" fetchpriority="high">
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@
         <button id="reset" aria-label="Reset and return to the sample photos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Reset</button>
       </div>
       <div class="result">
-        <p id="sample">Compare how the ridge and the cliffs frame the water.</p>
+        <p id="sample">Head up or beak down? Which shot would you keep?<small><a href="https://www.inaturalist.org/observations/337669716" rel="noreferrer">Timotej Velkov · CC0</a></small></p>
         <button id="share" data-copy="Copy demo link" data-done="Demo link copied." data-manual="Copy this link." hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg><span>Share demo link</span></button>
       </div>
       <p role="status" id="feedback"></p>
